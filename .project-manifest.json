@@ -1,0 +1,229 @@
+{
+  "name": "solo-0073-spacing-proof",
+  "product_title": "字距校样房",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "typecase/font.js",
+      "path": "typecase/font.js",
+      "symbols": [
+        "compileFont"
+      ]
+    },
+    {
+      "id": "typecase/metrics.js",
+      "path": "typecase/metrics.js",
+      "symbols": [
+        "metrics"
+      ]
+    },
+    {
+      "id": "typecase/glyphs.js",
+      "path": "typecase/glyphs.js",
+      "symbols": [
+        "glyphs"
+      ]
+    },
+    {
+      "id": "typecase/outline-input.js",
+      "path": "typecase/outline-input.js",
+      "symbols": [
+        "contours"
+      ]
+    },
+    {
+      "id": "typecase/pairs.js",
+      "path": "typecase/pairs.js",
+      "symbols": [
+        "pairs"
+      ]
+    },
+    {
+      "id": "typecase/position.js",
+      "path": "typecase/position.js",
+      "symbols": [
+        "placeLine"
+      ]
+    },
+    {
+      "id": "typecase/align.js",
+      "path": "typecase/align.js",
+      "symbols": [
+        "alignLine"
+      ]
+    },
+    {
+      "id": "typecase/layout.js",
+      "path": "typecase/layout.js",
+      "symbols": [
+        "layout"
+      ]
+    },
+    {
+      "id": "typecase/resolve.js",
+      "path": "typecase/resolve.js",
+      "symbols": [
+        "resolve"
+      ]
+    },
+    {
+      "id": "typecase/collisions.js",
+      "path": "typecase/collisions.js",
+      "symbols": [
+        "collisions"
+      ]
+    },
+    {
+      "id": "typecase/polygons.js",
+      "path": "typecase/polygons.js",
+      "symbols": [
+        "flatten"
+      ]
+    },
+    {
+      "id": "typecase/contact.js",
+      "path": "typecase/contact.js",
+      "symbols": [
+        "contact"
+      ]
+    },
+    {
+      "id": "typecase/bounds.js",
+      "path": "typecase/bounds.js",
+      "symbols": [
+        "bounds"
+      ]
+    },
+    {
+      "id": "typecase/guides-svg.js",
+      "path": "typecase/guides-svg.js",
+      "symbols": [
+        "guidesSvg"
+      ]
+    },
+    {
+      "id": "typecase/path-svg.js",
+      "path": "typecase/path-svg.js",
+      "symbols": [
+        "pathSvg"
+      ]
+    },
+    {
+      "id": "typecase/proof-svg.js",
+      "path": "typecase/proof-svg.js",
+      "symbols": [
+        "proofSvg"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "import",
+      "name": "编译轮廓字库",
+      "entry": "浏览器中的「编译轮廓字库」流程",
+      "success": "校验度量与轮廓命令，构造可排版索引",
+      "failure": "重复非法字形或不合法坐标会拒绝导入",
+      "verification": "node tools/preview-check.js import",
+      "steps": [
+        "typecase/font.js (compileFont)",
+        "typecase/metrics.js (metrics)",
+        "typecase/glyphs.js (glyphs)",
+        "typecase/outline-input.js (contours)"
+      ],
+      "module_ids": [
+        "typecase/font.js",
+        "typecase/metrics.js",
+        "typecase/glyphs.js",
+        "typecase/outline-input.js"
+      ]
+    },
+    {
+      "id": "position",
+      "name": "排版及字偶调整",
+      "entry": "浏览器中的「排版及字偶调整」流程",
+      "success": "组合字符推进宽度与字偶变化，计算行内位置",
+      "failure": "忽略字偶会错移后续字形",
+      "verification": "node tools/preview-check.js position",
+      "steps": [
+        "typecase/pairs.js (pairs)",
+        "typecase/position.js (placeLine)",
+        "typecase/align.js (alignLine)",
+        "typecase/layout.js (layout)"
+      ],
+      "module_ids": [
+        "typecase/pairs.js",
+        "typecase/position.js",
+        "typecase/align.js",
+        "typecase/layout.js"
+      ]
+    },
+    {
+      "id": "fallback",
+      "name": "处理缺字",
+      "entry": "浏览器中的「处理缺字」流程",
+      "success": "以约定的替补轮廓参与排版并保存来源字符",
+      "failure": "无法把替补字误当原字无声消失",
+      "verification": "node tools/preview-check.js fallback",
+      "steps": [
+        "typecase/font.js (compileFont)",
+        "typecase/resolve.js (resolve)",
+        "typecase/position.js (placeLine)",
+        "typecase/layout.js (layout)"
+      ],
+      "module_ids": [
+        "typecase/font.js",
+        "typecase/resolve.js",
+        "typecase/position.js",
+        "typecase/layout.js"
+      ]
+    },
+    {
+      "id": "contours",
+      "name": "检查相邻轮廓",
+      "entry": "浏览器中的「检查相邻轮廓」流程",
+      "success": "将曲线近似成轮廓，检测字形交叉与包含",
+      "failure": "单靠边界矩形会误报真实间隙",
+      "verification": "node tools/preview-check.js contours",
+      "steps": [
+        "typecase/collisions.js (collisions)",
+        "typecase/polygons.js (flatten)",
+        "typecase/contact.js (contact)",
+        "typecase/bounds.js (bounds)"
+      ],
+      "module_ids": [
+        "typecase/collisions.js",
+        "typecase/polygons.js",
+        "typecase/contact.js",
+        "typecase/bounds.js"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "输出可审阅的矢量校样",
+      "entry": "浏览器中的「输出可审阅的矢量校样」流程",
+      "success": "把当前字形位置和可选基线冻结成 SVG",
+      "failure": "去掉引导时轮廓位置保持不动",
+      "verification": "node tools/preview-check.js export",
+      "steps": [
+        "typecase/layout.js (layout)",
+        "typecase/guides-svg.js (guidesSvg)",
+        "typecase/path-svg.js (pathSvg)",
+        "typecase/proof-svg.js (proofSvg)"
+      ],
+      "module_ids": [
+        "typecase/layout.js",
+        "typecase/guides-svg.js",
+        "typecase/path-svg.js",
+        "typecase/proof-svg.js"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "policy_rules",
+      "lineage",
+      "export_freeze"
+    ]
+  }
+}
