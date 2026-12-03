@@ -32,6 +32,10 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "plate",
+      "command": "node tools/preview-check.js plate"
     }
   ]
 }

@@ -114,6 +114,102 @@
       "symbols": [
         "proofSvg"
       ]
+    },
+    {
+      "id": "typecase/plate-geo.js",
+      "path": "typecase/plate-geo.js",
+      "symbols": [
+        "parityAt",
+        "ringClosest",
+        "clusterPoints",
+        "PlateImportError",
+        "DEFAULT_PLATE_OPTIONS"
+      ]
+    },
+    {
+      "id": "typecase/plate-flatten.js",
+      "path": "typecase/plate-flatten.js",
+      "symbols": [
+        "flattenGlyphContours",
+        "flattenContour"
+      ]
+    },
+    {
+      "id": "typecase/plate-arrange.js",
+      "path": "typecase/plate-arrange.js",
+      "symbols": [
+        "buildArrangement",
+        "throwIfBlocked"
+      ]
+    },
+    {
+      "id": "typecase/plate-normalize.js",
+      "path": "typecase/plate-normalize.js",
+      "symbols": [
+        "normalizePlateFont",
+        "normalizeGlyph",
+        "validateSimpleRing"
+      ]
+    },
+    {
+      "id": "typecase/plate-policy.js",
+      "path": "typecase/plate-policy.js",
+      "symbols": [
+        "applySmallFacePolicy",
+        "listSmallFaceCandidates",
+        "evaluateOuterFace"
+      ]
+    },
+    {
+      "id": "typecase/plate-overprint.js",
+      "path": "typecase/plate-overprint.js",
+      "symbols": [
+        "scanOverprint",
+        "scanGlyphOverprint"
+      ]
+    },
+    {
+      "id": "typecase/plate-export.js",
+      "path": "typecase/plate-export.js",
+      "symbols": [
+        "buildPlateDocument",
+        "plateCutSvg",
+        "PLATE_FORMAT"
+      ]
+    },
+    {
+      "id": "typecase/plate-proof-svg.js",
+      "path": "typecase/plate-proof-svg.js",
+      "symbols": [
+        "plateProofSvg"
+      ]
+    },
+    {
+      "id": "typecase/plate-verify.js",
+      "path": "typecase/plate-verify.js",
+      "symbols": [
+        "verifyGlyphFill",
+        "probeEquivalence",
+        "scanlineArea"
+      ]
+    },
+    {
+      "id": "typecase/plate-job.js",
+      "path": "typecase/plate-job.js",
+      "symbols": [
+        "runPlateJob",
+        "hashFile"
+      ]
+    },
+    {
+      "id": "typecase/plate-sample.js",
+      "path": "typecase/plate-sample.js",
+      "symbols": [
+        "plateSampleFont",
+        "badToleranceFont",
+        "plateSamplePolicy",
+        "engineerApproval"
+      ]
     }
   ],
   "workflows": [
@@ -216,6 +312,40 @@
         "typecase/path-svg.js",
         "typecase/proof-svg.js"
       ]
+    },
+    {
+      "id": "plate",
+      "name": "旧字模制版轮廓整理与核对",
+      "entry": "node tools/plate-check.js（或 node tools/preview-check.js plate）",
+      "success": "按原稿奇偶填充重建无自交、不重走的闭合内外圈，点触墨块分刀、共边消去、孔归属与先切孔顺序正确，样本核对一致",
+      "failure": "超出可判容差的接触区定位并拒绝制版，原字库与上次制版文件保持不变",
+      "verification": "node tools/preview-check.js plate",
+      "steps": [
+        "typecase/plate-sample.js (plateSampleFont)",
+        "typecase/plate-flatten.js (flattenGlyphContours)",
+        "typecase/plate-arrange.js (buildArrangement)",
+        "typecase/plate-normalize.js (normalizePlateFont)",
+        "typecase/plate-policy.js (applySmallFacePolicy)",
+        "typecase/plate-overprint.js (scanOverprint)",
+        "typecase/plate-export.js (buildPlateDocument)",
+        "typecase/plate-verify.js (verifyGlyphFill)",
+        "typecase/plate-job.js (runPlateJob)",
+        "tools/plate-check.js (runPlateCheck)"
+      ],
+      "module_ids": [
+        "typecase/plate-geo.js",
+        "typecase/plate-flatten.js",
+        "typecase/plate-arrange.js",
+        "typecase/plate-normalize.js",
+        "typecase/plate-policy.js",
+        "typecase/plate-overprint.js",
+        "typecase/plate-export.js",
+        "typecase/plate-proof-svg.js",
+        "typecase/plate-verify.js",
+        "typecase/plate-job.js",
+        "typecase/plate-sample.js",
+        "tools/plate-check.js"
+      ]
     }
   ],
   "complexity": {
@@ -223,7 +353,9 @@
       "state_machine",
       "policy_rules",
       "lineage",
-      "export_freeze"
+      "export_freeze",
+      "planar_arrangement",
+      "tolerance_guard"
     ]
   }
 }

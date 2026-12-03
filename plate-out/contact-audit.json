@@ -1,0 +1,1616 @@
+{
+  "findings": [
+    {
+      "glyph": "版",
+      "zoneId": "Z56",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        0,
+        2
+      ],
+      "location": [
+        150,
+        611.8224299065421,
+        150,
+        611.8224299065421
+      ],
+      "locationPoint": [
+        150,
+        611.8224299065421
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R0",
+        "R1"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z65",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        0,
+        2
+      ],
+      "location": [
+        186.64383992270123,
+        619.4766959294604,
+        186.64383992270123,
+        619.4766959294604
+      ],
+      "locationPoint": [
+        186.64383992270123,
+        619.4766959294604
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R1",
+        "R2"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z201",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        0,
+        2
+      ],
+      "location": [
+        178.77747551686616,
+        61.338275299238305,
+        178.77747551686616,
+        61.338275299238305
+      ],
+      "locationPoint": [
+        178.77747551686616,
+        61.338275299238305
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R2",
+        "R3"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z208",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        0,
+        2
+      ],
+      "location": [
+        150,
+        68.17757009345794,
+        150,
+        68.17757009345794
+      ],
+      "locationPoint": [
+        150,
+        68.17757009345794
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R0",
+        "R3"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z302",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        1,
+        2
+      ],
+      "location": [
+        150,
+        441.9620253164557,
+        150,
+        441.9620253164557
+      ],
+      "locationPoint": [
+        150,
+        441.9620253164557
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R0",
+        "R4"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z342",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        1,
+        2
+      ],
+      "location": [
+        232.0745723062895,
+        453.86117277450916,
+        232.0745723062895,
+        453.86117277450916
+      ],
+      "locationPoint": [
+        232.0745723062895,
+        453.86117277450916
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R2",
+        "R4"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z444",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        1,
+        2
+      ],
+      "location": [
+        228.46024526463526,
+        224.68212813032838,
+        228.46024526463526,
+        224.68212813032838
+      ],
+      "locationPoint": [
+        228.46024526463526,
+        224.68212813032838
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R2",
+        "R4"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z482",
+      "zoneKind": "cross",
+      "contourIndexes": [
+        1,
+        2
+      ],
+      "location": [
+        150,
+        238.0379746835443,
+        150,
+        238.0379746835443
+      ],
+      "locationPoint": [
+        150,
+        238.0379746835443
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "arrangement-crossing-resolved",
+      "verdict": "crossing-resolved",
+      "ringIds": [
+        "R0",
+        "R4"
+      ],
+      "evidence": "crossing-split-into-arrangement",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z654",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        620,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R5"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z655",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        620,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R5"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z657",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        460
+      ],
+      "locationPoint": [
+        580,
+        460
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R6"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z658",
+      "zoneKind": "overlap-edge",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": [
+        [
+          580,
+          620
+        ],
+        [
+          580,
+          460
+        ]
+      ],
+      "gap": 0,
+      "classification": "eliminated-shared-edge",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [],
+      "evidence": "span-interior-not-on-any-retained-ring",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z659",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        620,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R5"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z661",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        460
+      ],
+      "locationPoint": [
+        580,
+        460
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R6"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z662",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        3,
+        3
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        460
+      ],
+      "locationPoint": [
+        580,
+        460
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R6"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z735",
+      "zoneKind": "tangent",
+      "contourIndexes": [
+        4,
+        5
+      ],
+      "location": [
+        1040,
+        300,
+        1040,
+        300
+      ],
+      "locationPoint": [
+        1040,
+        300
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R7",
+        "R8"
+      ],
+      "curve": {
+        "contourIndex": 4,
+        "cmdIndex": 2,
+        "end": "end",
+        "tangent": [
+          120,
+          0
+        ]
+      },
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "版",
+      "zoneId": "Z737",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        4,
+        5
+      ],
+      "location": [
+        1040,
+        300,
+        1040,
+        300
+      ],
+      "locationPoint": [
+        1040,
+        300
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R7",
+        "R8"
+      ],
+      "curve": null,
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z5",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        620,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z6",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        620,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z8",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        460
+      ],
+      "locationPoint": [
+        580,
+        460
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R1"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z9",
+      "zoneKind": "overlap-edge",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": [
+        [
+          580,
+          620
+        ],
+        [
+          580,
+          460
+        ]
+      ],
+      "gap": 0,
+      "classification": "eliminated-shared-edge",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [],
+      "evidence": "span-interior-not-on-any-retained-ring",
+      "actionable": false
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z10",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        620,
+        580,
+        620
+      ],
+      "locationPoint": [
+        580,
+        620
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z12",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        460
+      ],
+      "locationPoint": [
+        580,
+        460
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R1"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "孔",
+      "zoneId": "Z13",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        0
+      ],
+      "location": [
+        580,
+        460,
+        580,
+        460
+      ],
+      "locationPoint": [
+        580,
+        460
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "intra-contour-encoding",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [
+        "R1"
+      ],
+      "evidence": "intra-contour-junction-of-old-matrix",
+      "actionable": false
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z3",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        100,
+        500,
+        100
+      ],
+      "locationPoint": [
+        500,
+        100
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-outer-contact",
+      "verdict": "retained-outer-contact",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "contact-on-retained-outer",
+      "actionable": true
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z4",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        100,
+        500,
+        100
+      ],
+      "locationPoint": [
+        500,
+        100
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-outer-contact",
+      "verdict": "retained-outer-contact",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "contact-on-retained-outer",
+      "actionable": true
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z6",
+      "zoneKind": "overlap-edge",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        100,
+        500,
+        500
+      ],
+      "locationPoint": [
+        500,
+        100
+      ],
+      "span": [
+        [
+          500,
+          100
+        ],
+        [
+          500,
+          500
+        ]
+      ],
+      "gap": 0,
+      "classification": "eliminated-shared-edge",
+      "verdict": "sweep-eliminated-shared-edge",
+      "ringIds": [],
+      "evidence": "span-interior-not-on-any-retained-ring",
+      "actionable": false
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z7",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        100,
+        500,
+        100
+      ],
+      "locationPoint": [
+        500,
+        100
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-outer-contact",
+      "verdict": "retained-outer-contact",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "contact-on-retained-outer",
+      "actionable": true
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z8",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "locationPoint": [
+        500,
+        500
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-outer-contact",
+      "verdict": "retained-outer-contact",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "contact-on-retained-outer",
+      "actionable": true
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z10",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "locationPoint": [
+        500,
+        500
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-outer-contact",
+      "verdict": "retained-outer-contact",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "contact-on-retained-outer",
+      "actionable": true
+    },
+    {
+      "glyph": "共",
+      "zoneId": "Z11",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "locationPoint": [
+        500,
+        500
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-outer-contact",
+      "verdict": "retained-outer-contact",
+      "ringIds": [
+        "R0"
+      ],
+      "evidence": "contact-on-retained-outer",
+      "actionable": true
+    },
+    {
+      "glyph": "切",
+      "zoneId": "Z67",
+      "zoneKind": "tangent",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        380,
+        300,
+        380,
+        300
+      ],
+      "locationPoint": [
+        380,
+        300
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R0",
+        "R1"
+      ],
+      "curve": {
+        "contourIndex": 0,
+        "cmdIndex": 2,
+        "end": "end",
+        "tangent": [
+          120,
+          0
+        ]
+      },
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "切",
+      "zoneId": "Z69",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        1
+      ],
+      "location": [
+        380,
+        300,
+        380,
+        300
+      ],
+      "locationPoint": [
+        380,
+        300
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R0",
+        "R1"
+      ],
+      "curve": null,
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "套",
+      "zoneId": "Z7",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        1,
+        2
+      ],
+      "location": [
+        500,
+        300,
+        500,
+        300
+      ],
+      "locationPoint": [
+        500,
+        300
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-hole-edge-contact",
+      "verdict": "contact-retained-hole-edge",
+      "ringIds": [
+        "R1",
+        "R2"
+      ],
+      "evidence": "contact-point-on-retained-hole",
+      "actionable": true
+    },
+    {
+      "glyph": "套",
+      "zoneId": "Z8",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        1,
+        2
+      ],
+      "location": [
+        500,
+        300,
+        500,
+        300
+      ],
+      "locationPoint": [
+        500,
+        300
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-hole-edge-contact",
+      "verdict": "contact-retained-hole-edge",
+      "ringIds": [
+        "R1",
+        "R2"
+      ],
+      "evidence": "contact-point-on-retained-hole",
+      "actionable": true
+    },
+    {
+      "glyph": "小",
+      "zoneId": "Z4",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        5
+      ],
+      "location": [
+        300,
+        700,
+        300,
+        700
+      ],
+      "locationPoint": [
+        300,
+        700
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R0",
+        "R5"
+      ],
+      "curve": null,
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "小",
+      "zoneId": "Z5",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        5
+      ],
+      "location": [
+        300,
+        700,
+        300,
+        700
+      ],
+      "locationPoint": [
+        300,
+        700
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R0",
+        "R5"
+      ],
+      "curve": null,
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "小",
+      "zoneId": "Z7",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        5
+      ],
+      "location": [
+        300,
+        700,
+        300,
+        700
+      ],
+      "locationPoint": [
+        300,
+        700
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R0",
+        "R5"
+      ],
+      "curve": null,
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "小",
+      "zoneId": "Z8",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        0,
+        5
+      ],
+      "location": [
+        300,
+        700,
+        300,
+        700
+      ],
+      "locationPoint": [
+        300,
+        700
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "point-contact-separate-blocks",
+      "verdict": "point-contact-separate-cuts",
+      "ringIds": [
+        "R0",
+        "R5"
+      ],
+      "curve": null,
+      "evidence": "two-outer-rings-meet-at-point",
+      "actionable": true
+    },
+    {
+      "glyph": "小",
+      "zoneId": "Z15",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        2,
+        6
+      ],
+      "location": [
+        170,
+        130,
+        170,
+        130
+      ],
+      "locationPoint": [
+        170,
+        130
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-hole-edge-contact",
+      "verdict": "contact-retained-hole-edge",
+      "ringIds": [
+        "R2",
+        "R6"
+      ],
+      "evidence": "contact-point-on-retained-hole",
+      "actionable": true
+    },
+    {
+      "glyph": "小",
+      "zoneId": "Z16",
+      "zoneKind": "touch-point",
+      "contourIndexes": [
+        2,
+        6
+      ],
+      "location": [
+        170,
+        130,
+        170,
+        130
+      ],
+      "locationPoint": [
+        170,
+        130
+      ],
+      "span": null,
+      "gap": 0,
+      "classification": "retained-hole-edge-contact",
+      "verdict": "contact-retained-hole-edge",
+      "ringIds": [
+        "R2",
+        "R6"
+      ],
+      "evidence": "contact-point-on-retained-hole",
+      "actionable": true
+    }
+  ],
+  "sites": [
+    {
+      "siteId": "版-S1",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z56"
+      ],
+      "ringIds": [
+        "R0",
+        "R1"
+      ],
+      "point": [
+        150,
+        611.8224299065421
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S10",
+      "glyph": "版",
+      "verdict": "point-contact-separate-cuts",
+      "classification": "point-contact-separate-blocks",
+      "actionable": true,
+      "zoneIds": [
+        "Z735",
+        "Z737"
+      ],
+      "ringIds": [
+        "R7",
+        "R8"
+      ],
+      "point": [
+        1040,
+        300
+      ],
+      "span": null,
+      "tangent": true,
+      "observations": 2
+    },
+    {
+      "siteId": "版-S2",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z65"
+      ],
+      "ringIds": [
+        "R1",
+        "R2"
+      ],
+      "point": [
+        186.64383992270123,
+        619.4766959294604
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S3",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z201"
+      ],
+      "ringIds": [
+        "R2",
+        "R3"
+      ],
+      "point": [
+        178.77747551686616,
+        61.338275299238305
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S4",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z208"
+      ],
+      "ringIds": [
+        "R0",
+        "R3"
+      ],
+      "point": [
+        150,
+        68.17757009345794
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S5",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z302"
+      ],
+      "ringIds": [
+        "R0",
+        "R4"
+      ],
+      "point": [
+        150,
+        441.9620253164557
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S6",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z342"
+      ],
+      "ringIds": [
+        "R2",
+        "R4"
+      ],
+      "point": [
+        232.0745723062895,
+        453.86117277450916
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S7",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z444"
+      ],
+      "ringIds": [
+        "R2",
+        "R4"
+      ],
+      "point": [
+        228.46024526463526,
+        224.68212813032838
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S8",
+      "glyph": "版",
+      "verdict": "crossing-resolved",
+      "classification": "arrangement-crossing-resolved",
+      "actionable": true,
+      "zoneIds": [
+        "Z482"
+      ],
+      "ringIds": [
+        "R0",
+        "R4"
+      ],
+      "point": [
+        150,
+        238.0379746835443
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 1
+    },
+    {
+      "siteId": "版-S9",
+      "glyph": "版",
+      "verdict": "sweep-eliminated-shared-edge",
+      "classification": "intra-contour-encoding",
+      "actionable": false,
+      "zoneIds": [
+        "Z654",
+        "Z655",
+        "Z657",
+        "Z658",
+        "Z659",
+        "Z661",
+        "Z662"
+      ],
+      "ringIds": [
+        "R5",
+        "R6"
+      ],
+      "point": [
+        580,
+        620
+      ],
+      "span": [
+        [
+          580,
+          620
+        ],
+        [
+          580,
+          460
+        ]
+      ],
+      "tangent": false,
+      "observations": 7
+    },
+    {
+      "siteId": "孔-S1",
+      "glyph": "孔",
+      "verdict": "sweep-eliminated-shared-edge",
+      "classification": "intra-contour-encoding",
+      "actionable": false,
+      "zoneIds": [
+        "Z5",
+        "Z6",
+        "Z8",
+        "Z9",
+        "Z10",
+        "Z12",
+        "Z13"
+      ],
+      "ringIds": [
+        "R0",
+        "R1"
+      ],
+      "point": [
+        580,
+        620
+      ],
+      "span": [
+        [
+          580,
+          620
+        ],
+        [
+          580,
+          460
+        ]
+      ],
+      "tangent": false,
+      "observations": 7
+    },
+    {
+      "siteId": "共-S1",
+      "glyph": "共",
+      "verdict": "sweep-eliminated-shared-edge",
+      "classification": "eliminated-shared-edge",
+      "actionable": false,
+      "zoneIds": [
+        "Z3",
+        "Z4",
+        "Z6",
+        "Z7",
+        "Z8",
+        "Z10",
+        "Z11"
+      ],
+      "ringIds": [
+        "R0"
+      ],
+      "point": [
+        500,
+        100
+      ],
+      "span": [
+        [
+          500,
+          100
+        ],
+        [
+          500,
+          500
+        ]
+      ],
+      "tangent": false,
+      "observations": 7
+    },
+    {
+      "siteId": "切-S1",
+      "glyph": "切",
+      "verdict": "point-contact-separate-cuts",
+      "classification": "point-contact-separate-blocks",
+      "actionable": true,
+      "zoneIds": [
+        "Z67",
+        "Z69"
+      ],
+      "ringIds": [
+        "R0",
+        "R1"
+      ],
+      "point": [
+        380,
+        300
+      ],
+      "span": null,
+      "tangent": true,
+      "observations": 2
+    },
+    {
+      "siteId": "套-S1",
+      "glyph": "套",
+      "verdict": "contact-retained-hole-edge",
+      "classification": "retained-hole-edge-contact",
+      "actionable": true,
+      "zoneIds": [
+        "Z7",
+        "Z8"
+      ],
+      "ringIds": [
+        "R1",
+        "R2"
+      ],
+      "point": [
+        500,
+        300
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 2
+    },
+    {
+      "siteId": "小-S1",
+      "glyph": "小",
+      "verdict": "point-contact-separate-cuts",
+      "classification": "point-contact-separate-blocks",
+      "actionable": true,
+      "zoneIds": [
+        "Z4",
+        "Z5",
+        "Z7",
+        "Z8"
+      ],
+      "ringIds": [
+        "R0",
+        "R5"
+      ],
+      "point": [
+        300,
+        700
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 4
+    },
+    {
+      "siteId": "小-S2",
+      "glyph": "小",
+      "verdict": "contact-retained-hole-edge",
+      "classification": "retained-hole-edge-contact",
+      "actionable": true,
+      "zoneIds": [
+        "Z15",
+        "Z16"
+      ],
+      "ringIds": [
+        "R2",
+        "R6"
+      ],
+      "point": [
+        170,
+        130
+      ],
+      "span": null,
+      "tangent": false,
+      "observations": 2
+    }
+  ],
+  "summary": {
+    "rawZones": 41,
+    "contactSites": 16,
+    "sweptEliminatedSharedEdges": 3,
+    "retainedHoleEdgeContacts": 2,
+    "pointContactSeparateCuts": 3,
+    "crossingResolved": 8,
+    "retainedOuterContacts": 0,
+    "actionableSites": 13
+  }
+}
