@@ -1,0 +1,1619 @@
+{
+  "ok": true,
+  "code": "ok",
+  "solution": {
+    "score": 12,
+    "tieMaskText": "2",
+    "selectedGroupIds": [
+      "G_12"
+    ],
+    "selectedGroups": [
+      {
+        "id": "G_12",
+        "columnId": "C_PRODUCT",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_PRODUCT#0",
+          "C_PRODUCT#1"
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "required": false,
+        "priority": 12,
+        "note": "三位数前两位，优先值较高"
+      }
+    ],
+    "planByColumn": {
+      "C_PRODUCT": {
+        "columnId": "C_PRODUCT",
+        "selectedGroupIds": [
+          "G_12"
+        ],
+        "score": 12,
+        "slotCount": 10,
+        "valid": true,
+        "issues": [],
+        "blocks": [
+          {
+            "id": "block:G_12:0",
+            "kind": "group",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 0,
+            "groupId": "G_12",
+            "tokenIds": [
+              "C_PRODUCT#0",
+              "C_PRODUCT#1"
+            ],
+            "sourceIndices": [
+              0,
+              1
+            ],
+            "chars": [
+              "1",
+              "2"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "horizontal-pair",
+              "label": "组内保持原文左到右并套用横向字偶",
+              "symbol": "⇄"
+            },
+            "bounds": [
+              95.44,
+              11.439999999999998,
+              100.56,
+              16.56
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#2:1",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 1,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#2"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "chars": [
+              "3"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              19.439999999999998,
+              99.75999999999999,
+              24.56
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#3:2",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 2,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#3"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "chars": [
+              "-"
+            ],
+            "orientation": {
+              "mode": "rotate",
+              "angle": 90,
+              "code": "cw",
+              "label": "顺时针转向 90°",
+              "symbol": "↻"
+            },
+            "bounds": [
+              97.68,
+              28.48,
+              98.32000000000001,
+              31.52
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#4:3",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 3,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#4"
+            ],
+            "sourceIndices": [
+              4
+            ],
+            "chars": [
+              "4"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              36.16,
+              99.75999999999999,
+              39.839999999999996
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#5:4",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 4,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#5"
+            ],
+            "sourceIndices": [
+              5
+            ],
+            "chars": [
+              "5"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              43.44,
+              99.75999999999999,
+              48.56
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#6:5",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 5,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#6"
+            ],
+            "sourceIndices": [
+              6
+            ],
+            "chars": [
+              "-"
+            ],
+            "orientation": {
+              "mode": "rotate",
+              "angle": 90,
+              "code": "cw",
+              "label": "顺时针转向 90°",
+              "symbol": "↻"
+            },
+            "bounds": [
+              97.68,
+              52.480000000000004,
+              98.32000000000001,
+              55.52
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#7:6",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 6,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#7"
+            ],
+            "sourceIndices": [
+              7
+            ],
+            "chars": [
+              "2"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              59.440000000000005,
+              99.75999999999999,
+              64.56
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#8:7",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 7,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#8"
+            ],
+            "sourceIndices": [
+              8
+            ],
+            "chars": [
+              "0"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              67.44000000000001,
+              99.75999999999999,
+              72.56
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#9:8",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 8,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#9"
+            ],
+            "sourceIndices": [
+              9
+            ],
+            "chars": [
+              "2"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              75.44000000000001,
+              99.75999999999999,
+              80.56
+            ]
+          },
+          {
+            "id": "block:C_PRODUCT#10:9",
+            "kind": "single",
+            "columnId": "C_PRODUCT",
+            "slotIndex": 9,
+            "groupId": null,
+            "tokenIds": [
+              "C_PRODUCT#10"
+            ],
+            "sourceIndices": [
+              10
+            ],
+            "chars": [
+              "4"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              96.24,
+              84.16000000000001,
+              99.75999999999999,
+              87.84
+            ]
+          }
+        ]
+      }
+    },
+    "blocks": [
+      {
+        "id": "block:G_12:0",
+        "kind": "group",
+        "columnId": "C_PRODUCT",
+        "groupId": "G_12",
+        "slotIndex": 0,
+        "tokenIds": [
+          "C_PRODUCT#0",
+          "C_PRODUCT#1"
+        ],
+        "sourceIndices": [
+          0,
+          1
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "horizontal-pair",
+          "label": "组内保持原文左到右并套用横向字偶",
+          "symbol": "⇄"
+        },
+        "scale": 0.008,
+        "digits": [
+          {
+            "tokenId": "C_PRODUCT#0",
+            "sourceIndex": 0,
+            "ch": "1",
+            "penXUnits": 0,
+            "adjustUnits": 0,
+            "advanceUnits": 620,
+            "penXMm": 0,
+            "adjustMm": 0,
+            "advanceMm": 4.96
+          },
+          {
+            "tokenId": "C_PRODUCT#1",
+            "sourceIndex": 1,
+            "ch": "2",
+            "penXUnits": 550,
+            "adjustUnits": -70,
+            "advanceUnits": 620,
+            "penXMm": 4.4,
+            "adjustMm": -0.56,
+            "advanceMm": 4.96
+          }
+        ],
+        "kerningWidthUnits": 1170,
+        "kerningWidthMm": 9.36,
+        "polygons": [
+          [
+            [
+              95.44,
+              13.479999999999999
+            ],
+            [
+              96.16,
+              13.479999999999999
+            ],
+            [
+              96.16,
+              12.16
+            ],
+            [
+              95.44,
+              12.16
+            ]
+          ],
+          [
+            [
+              95.44,
+              15.84
+            ],
+            [
+              96.16,
+              15.84
+            ],
+            [
+              96.16,
+              14.2
+            ],
+            [
+              95.44,
+              14.2
+            ]
+          ],
+          [
+            [
+              97.04,
+              12.16
+            ],
+            [
+              100.56,
+              12.16
+            ],
+            [
+              100.56,
+              11.439999999999998
+            ],
+            [
+              97.04,
+              11.439999999999998
+            ]
+          ],
+          [
+            [
+              97.04,
+              14.2
+            ],
+            [
+              100.56,
+              14.2
+            ],
+            [
+              100.56,
+              13.479999999999999
+            ],
+            [
+              97.04,
+              13.479999999999999
+            ]
+          ],
+          [
+            [
+              97.04,
+              16.56
+            ],
+            [
+              100.56,
+              16.56
+            ],
+            [
+              100.56,
+              15.84
+            ],
+            [
+              97.04,
+              15.84
+            ]
+          ],
+          [
+            [
+              99.84,
+              13.479999999999999
+            ],
+            [
+              100.56,
+              13.479999999999999
+            ],
+            [
+              100.56,
+              12.16
+            ],
+            [
+              99.84,
+              12.16
+            ]
+          ],
+          [
+            [
+              97.04,
+              15.84
+            ],
+            [
+              97.76,
+              15.84
+            ],
+            [
+              97.76,
+              14.2
+            ],
+            [
+              97.04,
+              14.2
+            ]
+          ]
+        ],
+        "bounds": [
+          95.44,
+          11.439999999999998,
+          100.56,
+          16.56
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#2:1",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 1,
+        "tokenIds": [
+          "C_PRODUCT#2"
+        ],
+        "sourceIndices": [
+          2
+        ],
+        "chars": [
+          "3"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              20.16
+            ],
+            [
+              99.75999999999999,
+              20.16
+            ],
+            [
+              99.75999999999999,
+              19.439999999999998
+            ],
+            [
+              96.24,
+              19.439999999999998
+            ]
+          ],
+          [
+            [
+              96.24,
+              22.2
+            ],
+            [
+              99.75999999999999,
+              22.2
+            ],
+            [
+              99.75999999999999,
+              21.48
+            ],
+            [
+              96.24,
+              21.48
+            ]
+          ],
+          [
+            [
+              96.24,
+              24.56
+            ],
+            [
+              99.75999999999999,
+              24.56
+            ],
+            [
+              99.75999999999999,
+              23.84
+            ],
+            [
+              96.24,
+              23.84
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              21.48
+            ],
+            [
+              99.75999999999999,
+              21.48
+            ],
+            [
+              99.75999999999999,
+              20.16
+            ],
+            [
+              99.03999999999999,
+              20.16
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              23.84
+            ],
+            [
+              99.75999999999999,
+              23.84
+            ],
+            [
+              99.75999999999999,
+              22.2
+            ],
+            [
+              99.03999999999999,
+              22.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          19.439999999999998,
+          99.75999999999999,
+          24.56
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#3:2",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 2,
+        "tokenIds": [
+          "C_PRODUCT#3"
+        ],
+        "sourceIndices": [
+          3
+        ],
+        "chars": [
+          "-"
+        ],
+        "orientation": {
+          "mode": "rotate",
+          "angle": 90,
+          "code": "cw",
+          "label": "顺时针转向 90°",
+          "symbol": "↻"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              97.68,
+              28.48
+            ],
+            [
+              97.68,
+              31.52
+            ],
+            [
+              98.32000000000001,
+              31.52
+            ],
+            [
+              98.32000000000001,
+              28.48
+            ]
+          ]
+        ],
+        "bounds": [
+          97.68,
+          28.48,
+          98.32000000000001,
+          31.52
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#4:3",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 3,
+        "tokenIds": [
+          "C_PRODUCT#4"
+        ],
+        "sourceIndices": [
+          4
+        ],
+        "chars": [
+          "4"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              38.2
+            ],
+            [
+              99.75999999999999,
+              38.2
+            ],
+            [
+              99.75999999999999,
+              37.48
+            ],
+            [
+              96.24,
+              37.48
+            ]
+          ],
+          [
+            [
+              96.24,
+              37.48
+            ],
+            [
+              96.96,
+              37.48
+            ],
+            [
+              96.96,
+              36.16
+            ],
+            [
+              96.24,
+              36.16
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              37.48
+            ],
+            [
+              99.75999999999999,
+              37.48
+            ],
+            [
+              99.75999999999999,
+              36.16
+            ],
+            [
+              99.03999999999999,
+              36.16
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              39.839999999999996
+            ],
+            [
+              99.75999999999999,
+              39.839999999999996
+            ],
+            [
+              99.75999999999999,
+              38.2
+            ],
+            [
+              99.03999999999999,
+              38.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          36.16,
+          99.75999999999999,
+          39.839999999999996
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#5:4",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 4,
+        "tokenIds": [
+          "C_PRODUCT#5"
+        ],
+        "sourceIndices": [
+          5
+        ],
+        "chars": [
+          "5"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              44.16
+            ],
+            [
+              99.75999999999999,
+              44.16
+            ],
+            [
+              99.75999999999999,
+              43.44
+            ],
+            [
+              96.24,
+              43.44
+            ]
+          ],
+          [
+            [
+              96.24,
+              46.2
+            ],
+            [
+              99.75999999999999,
+              46.2
+            ],
+            [
+              99.75999999999999,
+              45.48
+            ],
+            [
+              96.24,
+              45.48
+            ]
+          ],
+          [
+            [
+              96.24,
+              48.56
+            ],
+            [
+              99.75999999999999,
+              48.56
+            ],
+            [
+              99.75999999999999,
+              47.839999999999996
+            ],
+            [
+              96.24,
+              47.839999999999996
+            ]
+          ],
+          [
+            [
+              96.24,
+              45.48
+            ],
+            [
+              96.96,
+              45.48
+            ],
+            [
+              96.96,
+              44.16
+            ],
+            [
+              96.24,
+              44.16
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              47.839999999999996
+            ],
+            [
+              99.75999999999999,
+              47.839999999999996
+            ],
+            [
+              99.75999999999999,
+              46.2
+            ],
+            [
+              99.03999999999999,
+              46.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          43.44,
+          99.75999999999999,
+          48.56
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#6:5",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 5,
+        "tokenIds": [
+          "C_PRODUCT#6"
+        ],
+        "sourceIndices": [
+          6
+        ],
+        "chars": [
+          "-"
+        ],
+        "orientation": {
+          "mode": "rotate",
+          "angle": 90,
+          "code": "cw",
+          "label": "顺时针转向 90°",
+          "symbol": "↻"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              97.68,
+              52.480000000000004
+            ],
+            [
+              97.68,
+              55.52
+            ],
+            [
+              98.32000000000001,
+              55.52
+            ],
+            [
+              98.32000000000001,
+              52.480000000000004
+            ]
+          ]
+        ],
+        "bounds": [
+          97.68,
+          52.480000000000004,
+          98.32000000000001,
+          55.52
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#7:6",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 6,
+        "tokenIds": [
+          "C_PRODUCT#7"
+        ],
+        "sourceIndices": [
+          7
+        ],
+        "chars": [
+          "2"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              60.160000000000004
+            ],
+            [
+              99.75999999999999,
+              60.160000000000004
+            ],
+            [
+              99.75999999999999,
+              59.440000000000005
+            ],
+            [
+              96.24,
+              59.440000000000005
+            ]
+          ],
+          [
+            [
+              96.24,
+              62.2
+            ],
+            [
+              99.75999999999999,
+              62.2
+            ],
+            [
+              99.75999999999999,
+              61.480000000000004
+            ],
+            [
+              96.24,
+              61.480000000000004
+            ]
+          ],
+          [
+            [
+              96.24,
+              64.56
+            ],
+            [
+              99.75999999999999,
+              64.56
+            ],
+            [
+              99.75999999999999,
+              63.84
+            ],
+            [
+              96.24,
+              63.84
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              61.480000000000004
+            ],
+            [
+              99.75999999999999,
+              61.480000000000004
+            ],
+            [
+              99.75999999999999,
+              60.160000000000004
+            ],
+            [
+              99.03999999999999,
+              60.160000000000004
+            ]
+          ],
+          [
+            [
+              96.24,
+              63.84
+            ],
+            [
+              96.96,
+              63.84
+            ],
+            [
+              96.96,
+              62.2
+            ],
+            [
+              96.24,
+              62.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          59.440000000000005,
+          99.75999999999999,
+          64.56
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#8:7",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 7,
+        "tokenIds": [
+          "C_PRODUCT#8"
+        ],
+        "sourceIndices": [
+          8
+        ],
+        "chars": [
+          "0"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              68.16000000000001
+            ],
+            [
+              99.75999999999999,
+              68.16000000000001
+            ],
+            [
+              99.75999999999999,
+              67.44000000000001
+            ],
+            [
+              96.24,
+              67.44000000000001
+            ]
+          ],
+          [
+            [
+              96.24,
+              72.56
+            ],
+            [
+              99.75999999999999,
+              72.56
+            ],
+            [
+              99.75999999999999,
+              71.84
+            ],
+            [
+              96.24,
+              71.84
+            ]
+          ],
+          [
+            [
+              96.24,
+              69.48
+            ],
+            [
+              96.96,
+              69.48
+            ],
+            [
+              96.96,
+              68.16000000000001
+            ],
+            [
+              96.24,
+              68.16000000000001
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              69.48
+            ],
+            [
+              99.75999999999999,
+              69.48
+            ],
+            [
+              99.75999999999999,
+              68.16000000000001
+            ],
+            [
+              99.03999999999999,
+              68.16000000000001
+            ]
+          ],
+          [
+            [
+              96.24,
+              71.84
+            ],
+            [
+              96.96,
+              71.84
+            ],
+            [
+              96.96,
+              70.2
+            ],
+            [
+              96.24,
+              70.2
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              71.84
+            ],
+            [
+              99.75999999999999,
+              71.84
+            ],
+            [
+              99.75999999999999,
+              70.2
+            ],
+            [
+              99.03999999999999,
+              70.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          67.44000000000001,
+          99.75999999999999,
+          72.56
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#9:8",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 8,
+        "tokenIds": [
+          "C_PRODUCT#9"
+        ],
+        "sourceIndices": [
+          9
+        ],
+        "chars": [
+          "2"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              76.16000000000001
+            ],
+            [
+              99.75999999999999,
+              76.16000000000001
+            ],
+            [
+              99.75999999999999,
+              75.44000000000001
+            ],
+            [
+              96.24,
+              75.44000000000001
+            ]
+          ],
+          [
+            [
+              96.24,
+              78.2
+            ],
+            [
+              99.75999999999999,
+              78.2
+            ],
+            [
+              99.75999999999999,
+              77.48
+            ],
+            [
+              96.24,
+              77.48
+            ]
+          ],
+          [
+            [
+              96.24,
+              80.56
+            ],
+            [
+              99.75999999999999,
+              80.56
+            ],
+            [
+              99.75999999999999,
+              79.84
+            ],
+            [
+              96.24,
+              79.84
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              77.48
+            ],
+            [
+              99.75999999999999,
+              77.48
+            ],
+            [
+              99.75999999999999,
+              76.16000000000001
+            ],
+            [
+              99.03999999999999,
+              76.16000000000001
+            ]
+          ],
+          [
+            [
+              96.24,
+              79.84
+            ],
+            [
+              96.96,
+              79.84
+            ],
+            [
+              96.96,
+              78.2
+            ],
+            [
+              96.24,
+              78.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          75.44000000000001,
+          99.75999999999999,
+          80.56
+        ]
+      },
+      {
+        "id": "block:C_PRODUCT#10:9",
+        "kind": "single",
+        "columnId": "C_PRODUCT",
+        "slotIndex": 9,
+        "tokenIds": [
+          "C_PRODUCT#10"
+        ],
+        "sourceIndices": [
+          10
+        ],
+        "chars": [
+          "4"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              96.24,
+              86.2
+            ],
+            [
+              99.75999999999999,
+              86.2
+            ],
+            [
+              99.75999999999999,
+              85.48
+            ],
+            [
+              96.24,
+              85.48
+            ]
+          ],
+          [
+            [
+              96.24,
+              85.48
+            ],
+            [
+              96.96,
+              85.48
+            ],
+            [
+              96.96,
+              84.16000000000001
+            ],
+            [
+              96.24,
+              84.16000000000001
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              85.48
+            ],
+            [
+              99.75999999999999,
+              85.48
+            ],
+            [
+              99.75999999999999,
+              84.16000000000001
+            ],
+            [
+              99.03999999999999,
+              84.16000000000001
+            ]
+          ],
+          [
+            [
+              99.03999999999999,
+              87.84
+            ],
+            [
+              99.75999999999999,
+              87.84
+            ],
+            [
+              99.75999999999999,
+              86.2
+            ],
+            [
+              99.03999999999999,
+              86.2
+            ]
+          ]
+        ],
+        "bounds": [
+          96.24,
+          84.16000000000001,
+          99.75999999999999,
+          87.84
+        ]
+      }
+    ],
+    "slotCounts": {
+      "C_PRODUCT": 10
+    },
+    "combinationsEvaluated": 2
+  },
+  "diagnostics": [],
+  "audit": [
+    {
+      "groupId": "G_12",
+      "status": "selected",
+      "priority": 12,
+      "required": false,
+      "reason": "候选组已选，优先值 12 计入总和。"
+    },
+    {
+      "groupId": "G_23",
+      "priority": 9,
+      "required": false,
+      "sourceOrder": 1,
+      "conflictsWithSelected": [
+        "G_12"
+      ],
+      "status": "not-selected-conflict",
+      "reasonCode": "character-contention",
+      "reason": "与已选组 G_12 共用原文数字；每字符最多一组。强制本组的最优优先值为 9，主解为 12。",
+      "forcedScore": 9
+    }
+  ],
+  "modelSummary": {
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 100
+    },
+    "typography": {
+      "size": 8,
+      "pitch": 8
+    },
+    "turns": {
+      "-": "cw",
+      "/": "cw",
+      ".": "cw",
+      ":": "ccw",
+      "、": "cw",
+      "，": "cw",
+      "。": "upright"
+    },
+    "columns": [
+      {
+        "id": "C_PRODUCT",
+        "rtlOrder": 0,
+        "rect": {
+          "x": 88,
+          "y": 10,
+          "width": 20,
+          "height": 82
+        },
+        "text": "123-45-2024",
+        "tokens": [
+          {
+            "id": "C_PRODUCT#0",
+            "sourceIndex": 0,
+            "ch": "1"
+          },
+          {
+            "id": "C_PRODUCT#1",
+            "sourceIndex": 1,
+            "ch": "2"
+          },
+          {
+            "id": "C_PRODUCT#2",
+            "sourceIndex": 2,
+            "ch": "3"
+          },
+          {
+            "id": "C_PRODUCT#3",
+            "sourceIndex": 3,
+            "ch": "-"
+          },
+          {
+            "id": "C_PRODUCT#4",
+            "sourceIndex": 4,
+            "ch": "4"
+          },
+          {
+            "id": "C_PRODUCT#5",
+            "sourceIndex": 5,
+            "ch": "5"
+          },
+          {
+            "id": "C_PRODUCT#6",
+            "sourceIndex": 6,
+            "ch": "-"
+          },
+          {
+            "id": "C_PRODUCT#7",
+            "sourceIndex": 7,
+            "ch": "2"
+          },
+          {
+            "id": "C_PRODUCT#8",
+            "sourceIndex": 8,
+            "ch": "0"
+          },
+          {
+            "id": "C_PRODUCT#9",
+            "sourceIndex": 9,
+            "ch": "2"
+          },
+          {
+            "id": "C_PRODUCT#10",
+            "sourceIndex": 10,
+            "ch": "4"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "G_12",
+        "columnId": "C_PRODUCT",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_PRODUCT#0",
+          "C_PRODUCT#1"
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "required": false,
+        "priority": 12,
+        "note": "三位数前两位，优先值较高"
+      },
+      {
+        "id": "G_23",
+        "columnId": "C_PRODUCT",
+        "start": 1,
+        "end": 3,
+        "memberIndices": [
+          1,
+          2
+        ],
+        "memberIds": [
+          "C_PRODUCT#1",
+          "C_PRODUCT#2"
+        ],
+        "chars": [
+          "2",
+          "3"
+        ],
+        "required": false,
+        "priority": 9,
+        "note": "三位数后两位，与 G_12 争用字符 2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "ok": true,
+  "code": "ok",
+  "solution": {
+    "score": 8,
+    "tieMaskText": "2",
+    "selectedGroupIds": [
+      "G_EARLY_12"
+    ],
+    "selectedGroups": [
+      {
+        "id": "G_EARLY_12",
+        "columnId": "C_TIE",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_TIE#0",
+          "C_TIE#1"
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "required": false,
+        "priority": 8,
+        "note": ""
+      }
+    ],
+    "planByColumn": {
+      "C_TIE": {
+        "columnId": "C_TIE",
+        "selectedGroupIds": [
+          "G_EARLY_12"
+        ],
+        "score": 8,
+        "slotCount": 2,
+        "valid": true,
+        "issues": [],
+        "blocks": [
+          {
+            "id": "block:G_EARLY_12:0",
+            "kind": "group",
+            "columnId": "C_TIE",
+            "slotIndex": 0,
+            "groupId": "G_EARLY_12",
+            "tokenIds": [
+              "C_TIE#0",
+              "C_TIE#1"
+            ],
+            "sourceIndices": [
+              0,
+              1
+            ],
+            "chars": [
+              "1",
+              "2"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "horizontal-pair",
+              "label": "组内保持原文左到右并套用横向字偶",
+              "symbol": "⇄"
+            },
+            "bounds": [
+              67.44,
+              9.439999999999998,
+              72.56,
+              14.559999999999999
+            ]
+          },
+          {
+            "id": "block:C_TIE#2:1",
+            "kind": "single",
+            "columnId": "C_TIE",
+            "slotIndex": 1,
+            "groupId": null,
+            "tokenIds": [
+              "C_TIE#2"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "chars": [
+              "3"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              68.24,
+              17.439999999999998,
+              71.75999999999999,
+              22.56
+            ]
+          }
+        ]
+      }
+    },
+    "blocks": [
+      {
+        "id": "block:G_EARLY_12:0",
+        "kind": "group",
+        "columnId": "C_TIE",
+        "groupId": "G_EARLY_12",
+        "slotIndex": 0,
+        "tokenIds": [
+          "C_TIE#0",
+          "C_TIE#1"
+        ],
+        "sourceIndices": [
+          0,
+          1
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "horizontal-pair",
+          "label": "组内保持原文左到右并套用横向字偶",
+          "symbol": "⇄"
+        },
+        "scale": 0.008,
+        "digits": [
+          {
+            "tokenId": "C_TIE#0",
+            "sourceIndex": 0,
+            "ch": "1",
+            "penXUnits": 0,
+            "adjustUnits": 0,
+            "advanceUnits": 620,
+            "penXMm": 0,
+            "adjustMm": 0,
+            "advanceMm": 4.96
+          },
+          {
+            "tokenId": "C_TIE#1",
+            "sourceIndex": 1,
+            "ch": "2",
+            "penXUnits": 550,
+            "adjustUnits": -70,
+            "advanceUnits": 620,
+            "penXMm": 4.4,
+            "adjustMm": -0.56,
+            "advanceMm": 4.96
+          }
+        ],
+        "kerningWidthUnits": 1170,
+        "kerningWidthMm": 9.36,
+        "polygons": [
+          [
+            [
+              67.44,
+              11.479999999999999
+            ],
+            [
+              68.16,
+              11.479999999999999
+            ],
+            [
+              68.16,
+              10.16
+            ],
+            [
+              67.44,
+              10.16
+            ]
+          ],
+          [
+            [
+              67.44,
+              13.84
+            ],
+            [
+              68.16,
+              13.84
+            ],
+            [
+              68.16,
+              12.2
+            ],
+            [
+              67.44,
+              12.2
+            ]
+          ],
+          [
+            [
+              69.04,
+              10.16
+            ],
+            [
+              72.56,
+              10.16
+            ],
+            [
+              72.56,
+              9.439999999999998
+            ],
+            [
+              69.04,
+              9.439999999999998
+            ]
+          ],
+          [
+            [
+              69.04,
+              12.2
+            ],
+            [
+              72.56,
+              12.2
+            ],
+            [
+              72.56,
+              11.479999999999999
+            ],
+            [
+              69.04,
+              11.479999999999999
+            ]
+          ],
+          [
+            [
+              69.04,
+              14.559999999999999
+            ],
+            [
+              72.56,
+              14.559999999999999
+            ],
+            [
+              72.56,
+              13.84
+            ],
+            [
+              69.04,
+              13.84
+            ]
+          ],
+          [
+            [
+              71.84,
+              11.479999999999999
+            ],
+            [
+              72.56,
+              11.479999999999999
+            ],
+            [
+              72.56,
+              10.16
+            ],
+            [
+              71.84,
+              10.16
+            ]
+          ],
+          [
+            [
+              69.04,
+              13.84
+            ],
+            [
+              69.76,
+              13.84
+            ],
+            [
+              69.76,
+              12.2
+            ],
+            [
+              69.04,
+              12.2
+            ]
+          ]
+        ],
+        "bounds": [
+          67.44,
+          9.439999999999998,
+          72.56,
+          14.559999999999999
+        ]
+      },
+      {
+        "id": "block:C_TIE#2:1",
+        "kind": "single",
+        "columnId": "C_TIE",
+        "slotIndex": 1,
+        "tokenIds": [
+          "C_TIE#2"
+        ],
+        "sourceIndices": [
+          2
+        ],
+        "chars": [
+          "3"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.008,
+        "polygons": [
+          [
+            [
+              68.24,
+              18.16
+            ],
+            [
+              71.75999999999999,
+              18.16
+            ],
+            [
+              71.75999999999999,
+              17.439999999999998
+            ],
+            [
+              68.24,
+              17.439999999999998
+            ]
+          ],
+          [
+            [
+              68.24,
+              20.2
+            ],
+            [
+              71.75999999999999,
+              20.2
+            ],
+            [
+              71.75999999999999,
+              19.48
+            ],
+            [
+              68.24,
+              19.48
+            ]
+          ],
+          [
+            [
+              68.24,
+              22.56
+            ],
+            [
+              71.75999999999999,
+              22.56
+            ],
+            [
+              71.75999999999999,
+              21.84
+            ],
+            [
+              68.24,
+              21.84
+            ]
+          ],
+          [
+            [
+              71.03999999999999,
+              19.48
+            ],
+            [
+              71.75999999999999,
+              19.48
+            ],
+            [
+              71.75999999999999,
+              18.16
+            ],
+            [
+              71.03999999999999,
+              18.16
+            ]
+          ],
+          [
+            [
+              71.03999999999999,
+              21.84
+            ],
+            [
+              71.75999999999999,
+              21.84
+            ],
+            [
+              71.75999999999999,
+              20.2
+            ],
+            [
+              71.03999999999999,
+              20.2
+            ]
+          ]
+        ],
+        "bounds": [
+          68.24,
+          17.439999999999998,
+          71.75999999999999,
+          22.56
+        ]
+      }
+    ],
+    "slotCounts": {
+      "C_TIE": 2
+    },
+    "combinationsEvaluated": 3
+  },
+  "diagnostics": [],
+  "audit": [
+    {
+      "groupId": "G_EARLY_12",
+      "status": "selected",
+      "priority": 8,
+      "required": false,
+      "reason": "候选组已选，优先值 8 计入总和。"
+    },
+    {
+      "groupId": "G_LATE_23",
+      "priority": 8,
+      "required": false,
+      "sourceOrder": 1,
+      "conflictsWithSelected": [
+        "G_EARLY_12"
+      ],
+      "status": "not-selected-tie",
+      "reasonCode": "source-order-tie",
+      "reason": "与已选组 G_EARLY_12 共用原文数字，且优先值总和并列；按原文组起点顺序选择起点更早的 G_EARLY_12。强制本组的最优优先值为 8。",
+      "forcedScore": 8
+    }
+  ],
+  "modelSummary": {
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "width": 90,
+      "height": 60
+    },
+    "typography": {
+      "size": 8,
+      "pitch": 8
+    },
+    "turns": {
+      "-": "cw",
+      "/": "cw",
+      ".": "cw",
+      ":": "ccw",
+      "、": "cw",
+      "，": "cw",
+      "。": "upright"
+    },
+    "columns": [
+      {
+        "id": "C_TIE",
+        "rtlOrder": 0,
+        "rect": {
+          "x": 62,
+          "y": 8,
+          "width": 16,
+          "height": 30
+        },
+        "text": "123",
+        "tokens": [
+          {
+            "id": "C_TIE#0",
+            "sourceIndex": 0,
+            "ch": "1"
+          },
+          {
+            "id": "C_TIE#1",
+            "sourceIndex": 1,
+            "ch": "2"
+          },
+          {
+            "id": "C_TIE#2",
+            "sourceIndex": 2,
+            "ch": "3"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "G_EARLY_12",
+        "columnId": "C_TIE",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_TIE#0",
+          "C_TIE#1"
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "required": false,
+        "priority": 8,
+        "note": ""
+      },
+      {
+        "id": "G_LATE_23",
+        "columnId": "C_TIE",
+        "start": 1,
+        "end": 3,
+        "memberIndices": [
+          1,
+          2
+        ],
+        "memberIds": [
+          "C_TIE#1",
+          "C_TIE#2"
+        ],
+        "chars": [
+          "2",
+          "3"
+        ],
+        "required": false,
+        "priority": 8,
+        "note": ""
+      }
+    ]
+  }
+}

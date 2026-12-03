@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="603" viewBox="0 0 180 159.65" role="img" aria-label="馆藏标签竖排分组校样">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#1c1c1a">核查三：高优先组省高度但横跨到隔壁标点</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">竖排分组校样 · 坐标单位 mm · 先最大化候选优先值，并列按原文组起点；虚线框为原列界</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="120" height="80" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="100" y="12" width="10" height="52" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="100" y="10.6" font-size="2.55" fill="#356a8c">C_RIGHT · 右→左第 1 列 · 列高 52</text>
+<rect x="100" y="12" width="10" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="100" y="24" width="10" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="100" y="36" width="10" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+<g class="column-guide">
+<rect x="90.8" y="12" width="8.2" height="52" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="90.8" y="10.6" font-size="2.55" fill="#356a8c">C_LEFT · 右→左第 2 列 · 列高 52</text>
+<rect x="90.8" y="12" width="8.2" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+
+<g class="ink-block" data-block-id="block:C_RIGHT#0:0" data-column="C_RIGHT" data-slot="0" data-token-ids="C_RIGHT#0" data-orientation="vertical-upright"><title>2｜原文第1位｜数字竖体，逐字竖向推进</title><path d="M102.36 15.24 L 107.64 15.24 L 107.64 14.16 L 102.36 14.16 Z M102.36 18.3 L 107.64 18.3 L 107.64 17.22 L 102.36 17.22 Z M102.36 21.84 L 107.64 21.84 L 107.64 20.76 L 102.36 20.76 Z M106.56 17.22 L 107.64 17.22 L 107.64 15.24 L 106.56 15.24 Z M102.36 20.76 L 103.44 20.76 L 103.44 18.3 L 102.36 18.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_RIGHT#1:1" data-column="C_RIGHT" data-slot="1" data-token-ids="C_RIGHT#1" data-orientation="vertical-upright"><title>0｜原文第2位｜数字竖体，逐字竖向推进</title><path d="M102.36 27.24 L 107.64 27.24 L 107.64 26.16 L 102.36 26.16 Z M102.36 33.84 L 107.64 33.84 L 107.64 32.76 L 102.36 32.76 Z M102.36 29.22 L 103.44 29.22 L 103.44 27.24 L 102.36 27.24 Z M106.56 29.22 L 107.64 29.22 L 107.64 27.24 L 106.56 27.24 Z M102.36 32.76 L 103.44 32.76 L 103.44 30.3 L 102.36 30.3 Z M106.56 32.76 L 107.64 32.76 L 107.64 30.3 L 106.56 30.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_RIGHT#2:2" data-column="C_RIGHT" data-slot="2" data-token-ids="C_RIGHT#2" data-orientation="vertical-upright"><title>2｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M102.36 39.24 L 107.64 39.24 L 107.64 38.16 L 102.36 38.16 Z M102.36 42.3 L 107.64 42.3 L 107.64 41.22 L 102.36 41.22 Z M102.36 45.84 L 107.64 45.84 L 107.64 44.76 L 102.36 44.76 Z M106.56 41.22 L 107.64 41.22 L 107.64 39.24 L 106.56 39.24 Z M102.36 44.76 L 103.44 44.76 L 103.44 42.3 L 102.36 42.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_LEFT#0:0" data-column="C_LEFT" data-slot="0" data-token-ids="C_LEFT#0" data-orientation="cw"><title>/｜原文第1位｜顺时针转向 90°</title><path d="M91.276 15.36 L 98.956 19.92 L 98.524 20.64 L 90.844 16.08 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<text class="trace-tag digit-tag" x="109.3" y="23.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#1</text>
+<text class="trace-tag digit-tag" x="109.3" y="35.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#2</text>
+<text class="trace-tag digit-tag" x="109.3" y="47.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#3</text>
+<text class="trace-tag digit-tag" x="98.3" y="23.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#1</text><text class="turn-tag" x="99.306" y="16.86" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">↻90°</text>
+<path class="unselected-link" d="M105 18 C105 24 105 24 105 30" fill="none" stroke="#b91c1c" stroke-width="0.28" stroke-dasharray="1.1 0.75" opacity="0.85"/>
+<text class="unselected-label" x="105.8" y="24" font-size="1.55" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.5" paint-order="stroke">G_HIGH_20 未选·物理</text>
+<path class="unselected-link" d="M105 30 C105 36 105 36 105 42" fill="none" stroke="#b91c1c" stroke-width="0.28" stroke-dasharray="1.1 0.75" opacity="0.85"/>
+<text class="unselected-label" x="105.8" y="36" font-size="1.55" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.5" paint-order="stroke">G_LOW_02 未选·物理</text>
+<g class="rejected-ghost" data-group="G_HIGH_20">
+<path d="M98.88 15.24 L 104.16 15.24 L 104.16 14.16 L 98.88 14.16 Z M98.88 18.3 L 104.16 18.3 L 104.16 17.22 L 98.88 17.22 Z M98.88 21.84 L 104.16 21.84 L 104.16 20.76 L 98.88 20.76 Z M103.08 17.22 L 104.16 17.22 L 104.16 15.24 L 103.08 15.24 Z M98.88 20.76 L 99.96 20.76 L 99.96 18.3 L 98.88 18.3 Z M105.84 15.24 L 111.12 15.24 L 111.12 14.16 L 105.84 14.16 Z M105.84 21.84 L 111.12 21.84 L 111.12 20.76 L 105.84 20.76 Z M105.84 17.22 L 106.92 17.22 L 106.92 15.24 L 105.84 15.24 Z M110.04 17.22 L 111.12 17.22 L 111.12 15.24 L 110.04 15.24 Z M105.84 20.76 L 106.92 20.76 L 106.92 18.3 L 105.84 18.3 Z M110.04 20.76 L 111.12 20.76 L 111.12 18.3 L 110.04 18.3 Z" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-width="0.32" stroke-dasharray="1.2 0.7"/>
+<text x="98.88" y="13.36" font-size="1.7" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_HIGH_20 假设位置（拦截）</text>
+<circle cx="94.9" cy="18" r="1.1" fill="none" stroke="#dc2626" stroke-width="0.35"/>
+</g>
+</g>
+<text x="30" y="126" font-size="3.4" font-weight="700" fill="#1c1c1a">回查台账：两位数字原文位置、标点转向、未获选组</text>
+<text x="30" y="134.5" font-size="2.75" fill="#3f3f46"><tspan fill="#b91c1c" font-weight="700">未获选·物理拦截</tspan>　G_HIGH_20　C_RIGHT 原文[1–2] “20” 候选优先值 100；物理限制见 JSON/报告</text>
+<text x="30" y="139.05" font-size="2.75" fill="#3f3f46"><tspan fill="#b91c1c" font-weight="700">未获选·物理拦截</tspan>　G_LOW_02　C_RIGHT 原文[2–3] “02” 候选优先值 1；物理限制见 JSON/报告</text>
+<text x="30" y="143.6" font-size="2.75" fill="#3f3f46"><tspan fill="#9a3412" font-weight="700">转向</tspan>　标点 “/”　C_LEFT 原文第 1 位 → 字库指定转向 顺时针 90°（↻）</text>
+</svg>

@@ -1,0 +1,116 @@
+{
+  "ok": false,
+  "code": "mandatory-group-conflict",
+  "diagnostics": [
+    {
+      "code": "mutually-obstructing-required-groups",
+      "severity": "error",
+      "tokenId": "C_CONFLICT#1",
+      "token": {
+        "columnId": "C_CONFLICT",
+        "sourceIndex": 1,
+        "ch": "2"
+      },
+      "groups": [
+        "G_REQ_12",
+        "G_REQ_23"
+      ],
+      "message": "无解：必选 组 G_REQ_12（C_CONFLICT 原文第 1–2 位「12」，必须成组） 与 组 G_REQ_23（C_CONFLICT 原文第 2–3 位「23」，必须成组） 共用 C_CONFLICT 原文第 2 位「2」；每个字符最多属于一组，两个原文组互相妨碍。"
+    }
+  ],
+  "modelSummary": {
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "width": 90,
+      "height": 60
+    },
+    "typography": {
+      "size": 8,
+      "pitch": 8
+    },
+    "turns": {
+      "-": "cw",
+      "/": "cw",
+      ".": "cw",
+      ":": "ccw",
+      "、": "cw",
+      "，": "cw",
+      "。": "upright"
+    },
+    "columns": [
+      {
+        "id": "C_CONFLICT",
+        "rtlOrder": 0,
+        "rect": {
+          "x": 62,
+          "y": 8,
+          "width": 16,
+          "height": 30
+        },
+        "text": "123",
+        "tokens": [
+          {
+            "id": "C_CONFLICT#0",
+            "sourceIndex": 0,
+            "ch": "1"
+          },
+          {
+            "id": "C_CONFLICT#1",
+            "sourceIndex": 1,
+            "ch": "2"
+          },
+          {
+            "id": "C_CONFLICT#2",
+            "sourceIndex": 2,
+            "ch": "3"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "G_REQ_12",
+        "columnId": "C_CONFLICT",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_CONFLICT#0",
+          "C_CONFLICT#1"
+        ],
+        "chars": [
+          "1",
+          "2"
+        ],
+        "required": true,
+        "priority": 0,
+        "note": ""
+      },
+      {
+        "id": "G_REQ_23",
+        "columnId": "C_CONFLICT",
+        "start": 1,
+        "end": 3,
+        "memberIndices": [
+          1,
+          2
+        ],
+        "memberIds": [
+          "C_CONFLICT#1",
+          "C_CONFLICT#2"
+        ],
+        "chars": [
+          "2",
+          "3"
+        ],
+        "required": true,
+        "priority": 0,
+        "note": ""
+      }
+    ]
+  }
+}

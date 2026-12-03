@@ -1,0 +1,837 @@
+{
+  "ok": true,
+  "code": "ok",
+  "solution": {
+    "score": 0,
+    "tieMaskText": "0",
+    "selectedGroupIds": [],
+    "selectedGroups": [],
+    "planByColumn": {
+      "C_RIGHT": {
+        "columnId": "C_RIGHT",
+        "selectedGroupIds": [],
+        "score": 0,
+        "slotCount": 3,
+        "valid": true,
+        "issues": [],
+        "blocks": [
+          {
+            "id": "block:C_RIGHT#0:0",
+            "kind": "single",
+            "columnId": "C_RIGHT",
+            "slotIndex": 0,
+            "groupId": null,
+            "tokenIds": [
+              "C_RIGHT#0"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "chars": [
+              "2"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              102.36,
+              14.160000000000002,
+              107.64,
+              21.840000000000003
+            ]
+          },
+          {
+            "id": "block:C_RIGHT#1:1",
+            "kind": "single",
+            "columnId": "C_RIGHT",
+            "slotIndex": 1,
+            "groupId": null,
+            "tokenIds": [
+              "C_RIGHT#1"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "chars": [
+              "0"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              102.36,
+              26.160000000000004,
+              107.64,
+              33.84
+            ]
+          },
+          {
+            "id": "block:C_RIGHT#2:2",
+            "kind": "single",
+            "columnId": "C_RIGHT",
+            "slotIndex": 2,
+            "groupId": null,
+            "tokenIds": [
+              "C_RIGHT#2"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "chars": [
+              "2"
+            ],
+            "orientation": {
+              "mode": "upright",
+              "angle": 0,
+              "code": "vertical-upright",
+              "label": "数字竖体，逐字竖向推进",
+              "symbol": "|"
+            },
+            "bounds": [
+              102.36,
+              38.160000000000004,
+              107.64,
+              45.84
+            ]
+          }
+        ]
+      },
+      "C_LEFT": {
+        "columnId": "C_LEFT",
+        "selectedGroupIds": [],
+        "score": 0,
+        "slotCount": 1,
+        "valid": true,
+        "issues": [],
+        "blocks": [
+          {
+            "id": "block:C_LEFT#0:0",
+            "kind": "single",
+            "columnId": "C_LEFT",
+            "slotIndex": 0,
+            "groupId": null,
+            "tokenIds": [
+              "C_LEFT#0"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "chars": [
+              "/"
+            ],
+            "orientation": {
+              "mode": "rotate",
+              "angle": 90,
+              "code": "cw",
+              "label": "顺时针转向 90°",
+              "symbol": "↻"
+            },
+            "bounds": [
+              90.844,
+              15.36,
+              98.95599999999999,
+              20.64
+            ]
+          }
+        ]
+      }
+    },
+    "blocks": [
+      {
+        "id": "block:C_RIGHT#0:0",
+        "kind": "single",
+        "columnId": "C_RIGHT",
+        "slotIndex": 0,
+        "tokenIds": [
+          "C_RIGHT#0"
+        ],
+        "sourceIndices": [
+          0
+        ],
+        "chars": [
+          "2"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.012,
+        "polygons": [
+          [
+            [
+              102.36,
+              15.240000000000002
+            ],
+            [
+              107.64,
+              15.240000000000002
+            ],
+            [
+              107.64,
+              14.160000000000002
+            ],
+            [
+              102.36,
+              14.160000000000002
+            ]
+          ],
+          [
+            [
+              102.36,
+              18.300000000000004
+            ],
+            [
+              107.64,
+              18.300000000000004
+            ],
+            [
+              107.64,
+              17.220000000000002
+            ],
+            [
+              102.36,
+              17.220000000000002
+            ]
+          ],
+          [
+            [
+              102.36,
+              21.840000000000003
+            ],
+            [
+              107.64,
+              21.840000000000003
+            ],
+            [
+              107.64,
+              20.76
+            ],
+            [
+              102.36,
+              20.76
+            ]
+          ],
+          [
+            [
+              106.56,
+              17.220000000000002
+            ],
+            [
+              107.64,
+              17.220000000000002
+            ],
+            [
+              107.64,
+              15.240000000000002
+            ],
+            [
+              106.56,
+              15.240000000000002
+            ]
+          ],
+          [
+            [
+              102.36,
+              20.76
+            ],
+            [
+              103.44000000000001,
+              20.76
+            ],
+            [
+              103.44000000000001,
+              18.300000000000004
+            ],
+            [
+              102.36,
+              18.300000000000004
+            ]
+          ]
+        ],
+        "bounds": [
+          102.36,
+          14.160000000000002,
+          107.64,
+          21.840000000000003
+        ]
+      },
+      {
+        "id": "block:C_RIGHT#1:1",
+        "kind": "single",
+        "columnId": "C_RIGHT",
+        "slotIndex": 1,
+        "tokenIds": [
+          "C_RIGHT#1"
+        ],
+        "sourceIndices": [
+          1
+        ],
+        "chars": [
+          "0"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.012,
+        "polygons": [
+          [
+            [
+              102.36,
+              27.240000000000002
+            ],
+            [
+              107.64,
+              27.240000000000002
+            ],
+            [
+              107.64,
+              26.160000000000004
+            ],
+            [
+              102.36,
+              26.160000000000004
+            ]
+          ],
+          [
+            [
+              102.36,
+              33.84
+            ],
+            [
+              107.64,
+              33.84
+            ],
+            [
+              107.64,
+              32.760000000000005
+            ],
+            [
+              102.36,
+              32.760000000000005
+            ]
+          ],
+          [
+            [
+              102.36,
+              29.220000000000002
+            ],
+            [
+              103.44000000000001,
+              29.220000000000002
+            ],
+            [
+              103.44000000000001,
+              27.240000000000002
+            ],
+            [
+              102.36,
+              27.240000000000002
+            ]
+          ],
+          [
+            [
+              106.56,
+              29.220000000000002
+            ],
+            [
+              107.64,
+              29.220000000000002
+            ],
+            [
+              107.64,
+              27.240000000000002
+            ],
+            [
+              106.56,
+              27.240000000000002
+            ]
+          ],
+          [
+            [
+              102.36,
+              32.760000000000005
+            ],
+            [
+              103.44000000000001,
+              32.760000000000005
+            ],
+            [
+              103.44000000000001,
+              30.300000000000004
+            ],
+            [
+              102.36,
+              30.300000000000004
+            ]
+          ],
+          [
+            [
+              106.56,
+              32.760000000000005
+            ],
+            [
+              107.64,
+              32.760000000000005
+            ],
+            [
+              107.64,
+              30.300000000000004
+            ],
+            [
+              106.56,
+              30.300000000000004
+            ]
+          ]
+        ],
+        "bounds": [
+          102.36,
+          26.160000000000004,
+          107.64,
+          33.84
+        ]
+      },
+      {
+        "id": "block:C_RIGHT#2:2",
+        "kind": "single",
+        "columnId": "C_RIGHT",
+        "slotIndex": 2,
+        "tokenIds": [
+          "C_RIGHT#2"
+        ],
+        "sourceIndices": [
+          2
+        ],
+        "chars": [
+          "2"
+        ],
+        "orientation": {
+          "mode": "upright",
+          "angle": 0,
+          "code": "vertical-upright",
+          "label": "数字竖体，逐字竖向推进",
+          "symbol": "|"
+        },
+        "scale": 0.012,
+        "polygons": [
+          [
+            [
+              102.36,
+              39.24
+            ],
+            [
+              107.64,
+              39.24
+            ],
+            [
+              107.64,
+              38.160000000000004
+            ],
+            [
+              102.36,
+              38.160000000000004
+            ]
+          ],
+          [
+            [
+              102.36,
+              42.300000000000004
+            ],
+            [
+              107.64,
+              42.300000000000004
+            ],
+            [
+              107.64,
+              41.22
+            ],
+            [
+              102.36,
+              41.22
+            ]
+          ],
+          [
+            [
+              102.36,
+              45.84
+            ],
+            [
+              107.64,
+              45.84
+            ],
+            [
+              107.64,
+              44.760000000000005
+            ],
+            [
+              102.36,
+              44.760000000000005
+            ]
+          ],
+          [
+            [
+              106.56,
+              41.22
+            ],
+            [
+              107.64,
+              41.22
+            ],
+            [
+              107.64,
+              39.24
+            ],
+            [
+              106.56,
+              39.24
+            ]
+          ],
+          [
+            [
+              102.36,
+              44.760000000000005
+            ],
+            [
+              103.44000000000001,
+              44.760000000000005
+            ],
+            [
+              103.44000000000001,
+              42.300000000000004
+            ],
+            [
+              102.36,
+              42.300000000000004
+            ]
+          ]
+        ],
+        "bounds": [
+          102.36,
+          38.160000000000004,
+          107.64,
+          45.84
+        ]
+      },
+      {
+        "id": "block:C_LEFT#0:0",
+        "kind": "single",
+        "columnId": "C_LEFT",
+        "slotIndex": 0,
+        "tokenIds": [
+          "C_LEFT#0"
+        ],
+        "sourceIndices": [
+          0
+        ],
+        "chars": [
+          "/"
+        ],
+        "orientation": {
+          "mode": "rotate",
+          "angle": 90,
+          "code": "cw",
+          "label": "顺时针转向 90°",
+          "symbol": "↻"
+        },
+        "scale": 0.012,
+        "polygons": [
+          [
+            [
+              91.276,
+              15.36
+            ],
+            [
+              98.95599999999999,
+              19.919999999999998
+            ],
+            [
+              98.524,
+              20.64
+            ],
+            [
+              90.844,
+              16.08
+            ]
+          ]
+        ],
+        "bounds": [
+          90.844,
+          15.36,
+          98.95599999999999,
+          20.64
+        ]
+      }
+    ],
+    "slotCounts": {
+      "C_RIGHT": 3,
+      "C_LEFT": 1
+    },
+    "combinationsEvaluated": 1
+  },
+  "diagnostics": [],
+  "audit": [
+    {
+      "groupId": "G_HIGH_20",
+      "priority": 100,
+      "required": false,
+      "sourceOrder": 0,
+      "conflictsWithSelected": [],
+      "status": "physical-rejected",
+      "reasonCode": "no-feasible-layout",
+      "reason": "强制选择该组后无可行排版：物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100）（列 C_RIGHT，竖格槽位 ，原文位置 1–2） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 1 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。",
+      "diagnostics": [
+        {
+          "code": "ink-outside-column",
+          "blockId": "block:G_HIGH_20:0",
+          "columnId": "C_RIGHT",
+          "groupId": "G_HIGH_20",
+          "tokenIds": [
+            "C_RIGHT#0",
+            "C_RIGHT#1"
+          ],
+          "chars": "20",
+          "overflowMm": {
+            "left": 1.1200000000000045,
+            "right": 1.1200000000000045
+          },
+          "overflow": {
+            "left": 1.1200000000000045,
+            "right": 1.1200000000000045,
+            "top": -2.160000000000002,
+            "bottom": -42.16
+          },
+          "columnRect": {
+            "x": 100,
+            "y": 12,
+            "width": 10,
+            "height": 52
+          },
+          "bounds": [
+            98.88,
+            14.160000000000002,
+            111.12,
+            21.840000000000003
+          ],
+          "severity": "error",
+          "message": "物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.12mm、右溢 1.12mm。"
+        },
+        {
+          "code": "cross-column-ink-contact",
+          "severity": "error",
+          "columns": [
+            "C_RIGHT",
+            "C_LEFT"
+          ],
+          "a": {
+            "blockId": "block:G_HIGH_20:0",
+            "columnId": "C_RIGHT",
+            "groupId": "G_HIGH_20",
+            "tokenIds": [
+              "C_RIGHT#0",
+              "C_RIGHT#1"
+            ],
+            "chars": "20",
+            "orientation": "horizontal-pair",
+            "bounds": [
+              98.88,
+              14.160000000000002,
+              111.12,
+              21.840000000000003
+            ]
+          },
+          "b": {
+            "blockId": "block:C_LEFT#0:0",
+            "columnId": "C_LEFT",
+            "groupId": null,
+            "tokenIds": [
+              "C_LEFT#0"
+            ],
+            "chars": "/",
+            "orientation": "cw",
+            "bounds": [
+              90.844,
+              15.36,
+              98.95599999999999,
+              20.64
+            ]
+          },
+          "message": "物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100）（列 C_RIGHT，竖格槽位 ，原文位置 1–2） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 1 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。"
+        }
+      ]
+    },
+    {
+      "groupId": "G_LOW_02",
+      "priority": 1,
+      "required": false,
+      "sourceOrder": 1,
+      "conflictsWithSelected": [],
+      "status": "physical-rejected",
+      "reasonCode": "no-feasible-layout",
+      "reason": "强制选择该组后无可行排版：物理限制：组 G_LOW_02（C_RIGHT 原文第 2–3 位「02」，优先值 1） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.18mm、右溢 1.18mm。",
+      "diagnostics": [
+        {
+          "code": "ink-outside-column",
+          "blockId": "block:G_LOW_02:1",
+          "columnId": "C_RIGHT",
+          "groupId": "G_LOW_02",
+          "tokenIds": [
+            "C_RIGHT#1",
+            "C_RIGHT#2"
+          ],
+          "chars": "02",
+          "overflowMm": {
+            "left": 1.1800000000000068,
+            "right": 1.1800000000000068
+          },
+          "overflow": {
+            "left": 1.1800000000000068,
+            "right": 1.1800000000000068,
+            "top": -14.160000000000004,
+            "bottom": -30.159999999999997
+          },
+          "columnRect": {
+            "x": 100,
+            "y": 12,
+            "width": 10,
+            "height": 52
+          },
+          "bounds": [
+            98.82,
+            26.160000000000004,
+            111.18,
+            33.84
+          ],
+          "severity": "error",
+          "message": "物理限制：组 G_LOW_02（C_RIGHT 原文第 2–3 位「02」，优先值 1） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.18mm、右溢 1.18mm。"
+        }
+      ]
+    }
+  ],
+  "modelSummary": {
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 80
+    },
+    "typography": {
+      "size": 12,
+      "pitch": 12
+    },
+    "turns": {
+      "-": "cw",
+      "/": "cw",
+      ".": "cw",
+      ":": "ccw",
+      "、": "cw",
+      "，": "cw",
+      "。": "upright"
+    },
+    "columns": [
+      {
+        "id": "C_RIGHT",
+        "rtlOrder": 0,
+        "rect": {
+          "x": 100,
+          "y": 12,
+          "width": 10,
+          "height": 52
+        },
+        "text": "202",
+        "tokens": [
+          {
+            "id": "C_RIGHT#0",
+            "sourceIndex": 0,
+            "ch": "2"
+          },
+          {
+            "id": "C_RIGHT#1",
+            "sourceIndex": 1,
+            "ch": "0"
+          },
+          {
+            "id": "C_RIGHT#2",
+            "sourceIndex": 2,
+            "ch": "2"
+          }
+        ]
+      },
+      {
+        "id": "C_LEFT",
+        "rtlOrder": 1,
+        "rect": {
+          "x": 90.8,
+          "y": 12,
+          "width": 8.2,
+          "height": 52
+        },
+        "text": "/",
+        "tokens": [
+          {
+            "id": "C_LEFT#0",
+            "sourceIndex": 0,
+            "ch": "/"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "G_HIGH_20",
+        "columnId": "C_RIGHT",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_RIGHT#0",
+          "C_RIGHT#1"
+        ],
+        "chars": [
+          "2",
+          "0"
+        ],
+        "required": false,
+        "priority": 100,
+        "note": "省一个竖格且优先值高，但物理上横跨邻列标点"
+      },
+      {
+        "id": "G_LOW_02",
+        "columnId": "C_RIGHT",
+        "start": 1,
+        "end": 3,
+        "memberIndices": [
+          1,
+          2
+        ],
+        "memberIds": [
+          "C_RIGHT#1",
+          "C_RIGHT#2"
+        ],
+        "chars": [
+          "0",
+          "2"
+        ],
+        "required": false,
+        "priority": 1,
+        "note": "另一争用组，同样超出窄列"
+      }
+    ]
+  }
+}

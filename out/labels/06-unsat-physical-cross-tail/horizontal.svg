@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="393" viewBox="0 0 120 104" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">无解诊断 B：列尾必选组既需省高度又横跨标点 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_RIGHT · 原横排 2020</text>
+<g transform="translate(14 28.8) scale(0.012 -0.012)"><g data-column="C_RIGHT" data-source-index="0" data-ch="2"><title>C_RIGHT 原文第 1 位「2」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="1" data-ch="0"><title>C_RIGHT 原文第 2 位「0」；横向字偶调整 -0.48mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(580 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="2" data-ch="2"><title>C_RIGHT 原文第 3 位「2」；横向字偶调整 -0.36mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(1170 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="3" data-ch="0"><title>C_RIGHT 原文第 4 位「0」；横向字偶调整 -0.48mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(1750 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="17.72" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="24.68" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="31.76" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text><text x="38.72" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">4</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="14.4" height="12.04" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 32.44 V33.44 H28.4 V32.44" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="21.2" y="36.04" text-anchor="middle" font-size="2.25" fill="#b45309">G_EARLY_20 P5</text>
+</g><g class="original-group">
+<rect x="28.04" y="19.2" width="14.4" height="12.04" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M28.04 36.64 V37.64 H42.44 V36.64" fill="none" stroke="#166534" stroke-width="0.28"/>
+<text x="35.24" y="40.24" text-anchor="middle" font-size="2.25" fill="#166534">G_TAIL_20 必选</text>
+</g>
+</g>
+<g>
+<text x="14" y="47" font-size="3.2" font-weight="700" fill="#1c1c1a">C_LEFT · 原横排 11/</text>
+<g transform="translate(14 62.8) scale(0.012 -0.012)"><g data-column="C_LEFT" data-source-index="0" data-ch="1"><title>C_LEFT 原文第 1 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_LEFT" data-source-index="1" data-ch="1"><title>C_LEFT 原文第 2 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(620 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_LEFT" data-source-index="2" data-ch="/"><title>C_LEFT 原文第 3 位「/」；横向字偶调整 0mm</title><path d="M 90 98 L 470 738 L 530 702 L 150 62 Z" transform="translate(1240 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="17.72" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="25.16" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="32.6" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text>
+
+</g>
+</svg>

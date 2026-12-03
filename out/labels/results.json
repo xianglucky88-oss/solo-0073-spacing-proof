@@ -1,0 +1,147 @@
+[
+  {
+    "id": "01-competing-triple",
+    "title": "核查一：三位数 123 中两组互相争用",
+    "feasible": true,
+    "code": "ok",
+    "score": 12,
+    "selected": [
+      "G_12"
+    ],
+    "diagnostics": [],
+    "audit": [
+      {
+        "groupId": "G_12",
+        "status": "selected",
+        "reason": "候选组已选，优先值 12 计入总和。"
+      },
+      {
+        "groupId": "G_23",
+        "status": "not-selected-conflict",
+        "reason": "与已选组 G_12 共用原文数字；每字符最多一组。强制本组的最优优先值为 9，主解为 12。"
+      }
+    ],
+    "files": [
+      "out/labels/01-competing-triple/result.json",
+      "out/labels/01-competing-triple/horizontal.svg",
+      "out/labels/01-competing-triple/proof.svg",
+      "out/labels/01-competing-triple/plate.svg"
+    ]
+  },
+  {
+    "id": "02-tail-must-group",
+    "title": "核查二：列尾年份 24 必须成组才能装入列高",
+    "feasible": true,
+    "code": "ok",
+    "score": 0,
+    "selected": [
+      "G_YEAR_24"
+    ],
+    "diagnostics": [],
+    "audit": [
+      {
+        "groupId": "G_YEAR_24",
+        "status": "required-selected",
+        "reason": "必选组已保留。"
+      }
+    ],
+    "files": [
+      "out/labels/02-tail-must-group/result.json",
+      "out/labels/02-tail-must-group/horizontal.svg",
+      "out/labels/02-tail-must-group/proof.svg",
+      "out/labels/02-tail-must-group/plate.svg"
+    ]
+  },
+  {
+    "id": "03-cross-boundary-punctuation",
+    "title": "核查三：高优先组省高度但横跨到隔壁标点",
+    "feasible": true,
+    "code": "ok",
+    "score": 0,
+    "selected": [],
+    "diagnostics": [],
+    "audit": [
+      {
+        "groupId": "G_HIGH_20",
+        "status": "physical-rejected",
+        "reason": "强制选择该组后无可行排版：物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100）（列 C_RIGHT，竖格槽位 ，原文位置 1–2） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 1 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。"
+      },
+      {
+        "groupId": "G_LOW_02",
+        "status": "physical-rejected",
+        "reason": "强制选择该组后无可行排版：物理限制：组 G_LOW_02（C_RIGHT 原文第 2–3 位「02」，优先值 1） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.18mm、右溢 1.18mm。"
+      }
+    ],
+    "files": [
+      "out/labels/03-cross-boundary-punctuation/result.json",
+      "out/labels/03-cross-boundary-punctuation/horizontal.svg",
+      "out/labels/03-cross-boundary-punctuation/proof.svg",
+      "out/labels/03-cross-boundary-punctuation/plate.svg"
+    ]
+  },
+  {
+    "id": "04-tie-source-order",
+    "title": "并列规则：同优先值按原文组起点选择",
+    "feasible": true,
+    "code": "ok",
+    "score": 8,
+    "selected": [
+      "G_EARLY_12"
+    ],
+    "diagnostics": [],
+    "audit": [
+      {
+        "groupId": "G_EARLY_12",
+        "status": "selected",
+        "reason": "候选组已选，优先值 8 计入总和。"
+      },
+      {
+        "groupId": "G_LATE_23",
+        "status": "not-selected-tie",
+        "reason": "与已选组 G_EARLY_12 共用原文数字，且优先值总和并列；按原文组起点顺序选择起点更早的 G_EARLY_12。强制本组的最优优先值为 8。"
+      }
+    ],
+    "files": [
+      "out/labels/04-tie-source-order/result.json",
+      "out/labels/04-tie-source-order/horizontal.svg",
+      "out/labels/04-tie-source-order/proof.svg",
+      "out/labels/04-tie-source-order/plate.svg"
+    ]
+  },
+  {
+    "id": "05-unsat-mandatory-group-conflict",
+    "title": "无解诊断 A：两个必选组在三位数中互相妨碍",
+    "feasible": false,
+    "code": "mandatory-group-conflict",
+    "score": null,
+    "selected": [],
+    "diagnostics": [
+      "无解：必选 组 G_REQ_12（C_CONFLICT 原文第 1–2 位「12」，必须成组） 与 组 G_REQ_23（C_CONFLICT 原文第 2–3 位「23」，必须成组） 共用 C_CONFLICT 原文第 2 位「2」；每个字符最多属于一组，两个原文组互相妨碍。"
+    ],
+    "audit": [],
+    "files": [
+      "out/labels/05-unsat-mandatory-group-conflict/result.json",
+      "out/labels/05-unsat-mandatory-group-conflict/horizontal.svg",
+      "out/labels/05-unsat-mandatory-group-conflict/diagnostic.svg"
+    ]
+  },
+  {
+    "id": "06-unsat-physical-cross-tail",
+    "title": "无解诊断 B：列尾必选组既需省高度又横跨标点",
+    "feasible": false,
+    "code": "no-feasible-layout",
+    "score": null,
+    "selected": [],
+    "diagnostics": [
+      "物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。",
+      "物理限制：组 G_EARLY_20（C_RIGHT 原文第 1–2 位「20」，优先值 5） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。",
+      "物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组）（列 C_RIGHT，竖格槽位 ，原文位置 3–4） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 3 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。"
+    ],
+    "audit": [],
+    "files": [
+      "out/labels/06-unsat-physical-cross-tail/result.json",
+      "out/labels/06-unsat-physical-cross-tail/horizontal.svg",
+      "out/labels/06-unsat-physical-cross-tail/diagnostic.svg"
+    ]
+  }
+]

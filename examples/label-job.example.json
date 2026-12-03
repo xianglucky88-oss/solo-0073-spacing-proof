@@ -1,0 +1,22 @@
+{
+  "id": "example-competing-triple",
+  "title": "示例：三位数 123 的两组互相争用",
+  "description": "G12 与 G23 共用数字 2；G12 优先值更高，应被选中。未提供 font，使用 labels/label-font.js 内置矢量字库。",
+  "plate": {"width": 120, "height": 90},
+  "typography": {"size": 8, "pitch": 8},
+  "layout": {
+    "columnCount": 1,
+    "columnWidth": 20,
+    "columnHeight": 72,
+    "columnGap": 0,
+    "margin": {"top": 10, "right": 12, "bottom": 8, "left": 12},
+    "columnIds": ["C1"]
+  },
+  "columns": [
+    {"id": "C1", "rtlOrder": 0, "text": "123-2024"}
+  ],
+  "groups": [
+    {"id": "G12", "column": "C1", "start": 0, "priority": 12},
+    {"id": "G23", "column": "C1", "start": 1, "priority": 9}
+  ]
+}

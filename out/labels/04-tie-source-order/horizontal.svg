@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="265" viewBox="0 0 120 70" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">并列规则：同优先值按原文组起点选择 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_TIE · 原横排 123</text>
+<g transform="translate(14 25.2) scale(0.008 -0.008)"><g data-column="C_TIE" data-source-index="0" data-ch="1"><title>C_TIE 原文第 1 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_TIE" data-source-index="1" data-ch="2"><title>C_TIE 原文第 2 位「2」；横向字偶调整 -0.56mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(550 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_TIE" data-source-index="2" data-ch="3"><title>C_TIE 原文第 3 位「3」；横向字偶调整 -0.4mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(1120 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="16.48" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="20.88" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="25.44" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="9.36" height="7.96" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 28.36 V29.36 H23.36 V28.36" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="18.68" y="31.96" text-anchor="middle" font-size="2.25" fill="#b45309">G_EARLY_12 P8</text>
+</g><g class="original-group">
+<rect x="18.4" y="19.2" width="9.52" height="7.96" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M18.4 32.56 V33.56 H27.92 V32.56" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="23.16" y="36.16" text-anchor="middle" font-size="2.25" fill="#b45309">G_LATE_23 P8</text>
+</g>
+</g>
+</svg>

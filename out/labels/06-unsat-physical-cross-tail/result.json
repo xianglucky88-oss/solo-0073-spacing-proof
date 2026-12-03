@@ -1,0 +1,248 @@
+{
+  "ok": false,
+  "code": "no-feasible-layout",
+  "diagnostics": [
+    {
+      "code": "ink-outside-column",
+      "blockId": "block:G_TAIL_20:2",
+      "columnId": "C_RIGHT",
+      "groupId": "G_TAIL_20",
+      "tokenIds": [
+        "C_RIGHT#2",
+        "C_RIGHT#3"
+      ],
+      "chars": "20",
+      "overflowMm": {
+        "left": 1.1200000000000045,
+        "right": 1.1200000000000045
+      },
+      "overflow": {
+        "left": 1.1200000000000045,
+        "right": 1.1200000000000045,
+        "top": -26.160000000000004,
+        "bottom": -0.1599999999999966
+      },
+      "columnRect": {
+        "x": 100,
+        "y": 12,
+        "width": 10,
+        "height": 34
+      },
+      "bounds": [
+        98.88,
+        38.160000000000004,
+        111.12,
+        45.84
+      ],
+      "severity": "error",
+      "message": "物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。"
+    },
+    {
+      "code": "ink-outside-column",
+      "blockId": "block:G_EARLY_20:0",
+      "columnId": "C_RIGHT",
+      "groupId": "G_EARLY_20",
+      "tokenIds": [
+        "C_RIGHT#0",
+        "C_RIGHT#1"
+      ],
+      "chars": "20",
+      "overflowMm": {
+        "left": 1.1200000000000045,
+        "right": 1.1200000000000045
+      },
+      "overflow": {
+        "left": 1.1200000000000045,
+        "right": 1.1200000000000045,
+        "top": -2.160000000000002,
+        "bottom": -24.159999999999997
+      },
+      "columnRect": {
+        "x": 100,
+        "y": 12,
+        "width": 10,
+        "height": 34
+      },
+      "bounds": [
+        98.88,
+        14.160000000000002,
+        111.12,
+        21.840000000000003
+      ],
+      "severity": "error",
+      "message": "物理限制：组 G_EARLY_20（C_RIGHT 原文第 1–2 位「20」，优先值 5） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。"
+    },
+    {
+      "code": "cross-column-ink-contact",
+      "severity": "error",
+      "columns": [
+        "C_RIGHT",
+        "C_LEFT"
+      ],
+      "a": {
+        "blockId": "block:G_TAIL_20:2",
+        "columnId": "C_RIGHT",
+        "groupId": "G_TAIL_20",
+        "tokenIds": [
+          "C_RIGHT#2",
+          "C_RIGHT#3"
+        ],
+        "chars": "20",
+        "orientation": "horizontal-pair",
+        "bounds": [
+          98.88,
+          38.160000000000004,
+          111.12,
+          45.84
+        ]
+      },
+      "b": {
+        "blockId": "block:C_LEFT#2:2",
+        "columnId": "C_LEFT",
+        "groupId": null,
+        "tokenIds": [
+          "C_LEFT#2"
+        ],
+        "chars": "/",
+        "orientation": "cw",
+        "bounds": [
+          90.844,
+          39.36,
+          98.95599999999999,
+          44.64
+        ]
+      },
+      "message": "物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组）（列 C_RIGHT，竖格槽位 ，原文位置 3–4） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 3 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。"
+    }
+  ],
+  "plansByColumn": {},
+  "combinationsEvaluated": 0,
+  "modelSummary": {
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 80
+    },
+    "typography": {
+      "size": 12,
+      "pitch": 12
+    },
+    "turns": {
+      "-": "cw",
+      "/": "cw",
+      ".": "cw",
+      ":": "ccw",
+      "、": "cw",
+      "，": "cw",
+      "。": "upright"
+    },
+    "columns": [
+      {
+        "id": "C_RIGHT",
+        "rtlOrder": 0,
+        "rect": {
+          "x": 100,
+          "y": 12,
+          "width": 10,
+          "height": 34
+        },
+        "text": "2020",
+        "tokens": [
+          {
+            "id": "C_RIGHT#0",
+            "sourceIndex": 0,
+            "ch": "2"
+          },
+          {
+            "id": "C_RIGHT#1",
+            "sourceIndex": 1,
+            "ch": "0"
+          },
+          {
+            "id": "C_RIGHT#2",
+            "sourceIndex": 2,
+            "ch": "2"
+          },
+          {
+            "id": "C_RIGHT#3",
+            "sourceIndex": 3,
+            "ch": "0"
+          }
+        ]
+      },
+      {
+        "id": "C_LEFT",
+        "rtlOrder": 1,
+        "rect": {
+          "x": 90.8,
+          "y": 12,
+          "width": 8.2,
+          "height": 52
+        },
+        "text": "11/",
+        "tokens": [
+          {
+            "id": "C_LEFT#0",
+            "sourceIndex": 0,
+            "ch": "1"
+          },
+          {
+            "id": "C_LEFT#1",
+            "sourceIndex": 1,
+            "ch": "1"
+          },
+          {
+            "id": "C_LEFT#2",
+            "sourceIndex": 2,
+            "ch": "/"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "G_EARLY_20",
+        "columnId": "C_RIGHT",
+        "start": 0,
+        "end": 2,
+        "memberIndices": [
+          0,
+          1
+        ],
+        "memberIds": [
+          "C_RIGHT#0",
+          "C_RIGHT#1"
+        ],
+        "chars": [
+          "2",
+          "0"
+        ],
+        "required": false,
+        "priority": 5,
+        "note": ""
+      },
+      {
+        "id": "G_TAIL_20",
+        "columnId": "C_RIGHT",
+        "start": 2,
+        "end": 4,
+        "memberIndices": [
+          2,
+          3
+        ],
+        "memberIds": [
+          "C_RIGHT#2",
+          "C_RIGHT#3"
+        ],
+        "chars": [
+          "2",
+          "0"
+        ],
+        "required": true,
+        "priority": 0,
+        "note": "列尾必须成组才能装入 34mm 列高"
+      }
+    ]
+  }
+}

@@ -1,0 +1,684 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>馆藏标签竖排分组校样报告</title>
+<style>
+:root{--ink:#20201d;--muted:#666;--line:#d8d2c4;--paper:#fffdf4;--green:#166534;--red:#b91c1c;--orange:#c2410c}
+#label-report{color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+#label-report .lead{color:#444;max-width:980px}
+#label-report .job{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 2px 10px #00000008}
+#label-report .job header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#label-report h2{font-size:21px;margin:0}
+#label-report h3{font-size:16px;margin:24px 0 8px;border-left:4px solid #356a8c;padding-left:8px}
+#label-report .desc{color:#555;margin:8px 0 0}
+#label-report .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+#label-report .badge.ok{background:#dcfce7;color:var(--green)}
+#label-report .badge.bad{background:#fee2e2;color:var(--red)}
+#label-report .badge.warn{background:#ffedd5;color:var(--orange)}
+#label-report table.data{width:100%;border-collapse:collapse;font-size:12.5px;display:block;overflow-x:auto}
+#label-report th,#label-report td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#label-report th{background:#efe8d8}
+#label-report .digits{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+#label-report .svg-frame{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:auto;padding:8px}
+#label-report .svg-frame svg{max-width:100%;height:auto;display:block;margin:0 auto}
+#label-report details{margin-top:14px}
+#label-report summary{cursor:pointer;font-weight:700;margin:8px 0}
+#label-report .diagnostics{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:12px 12px 12px 28px}
+#label-report .diagnostics li{margin:6px 0}
+#label-report .muted{color:var(--muted)}
+#label-report code{background:#eee7d7;padding:1px 4px;border-radius:4px;font-size:12px}
+
+body{margin:0;background:#f3efe4}
+main{max-width:1280px;margin:0 auto;padding:28px 22px 80px}
+#label-report h1{font-size:28px;margin:0 0 8px}
+</style></head><body><main>
+<style>
+:root{--ink:#20201d;--muted:#666;--line:#d8d2c4;--paper:#fffdf4;--green:#166534;--red:#b91c1c;--orange:#c2410c}
+#label-report{color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+#label-report .lead{color:#444;max-width:980px}
+#label-report .job{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 2px 10px #00000008}
+#label-report .job header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#label-report h2{font-size:21px;margin:0}
+#label-report h3{font-size:16px;margin:24px 0 8px;border-left:4px solid #356a8c;padding-left:8px}
+#label-report .desc{color:#555;margin:8px 0 0}
+#label-report .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+#label-report .badge.ok{background:#dcfce7;color:var(--green)}
+#label-report .badge.bad{background:#fee2e2;color:var(--red)}
+#label-report .badge.warn{background:#ffedd5;color:var(--orange)}
+#label-report table.data{width:100%;border-collapse:collapse;font-size:12.5px;display:block;overflow-x:auto}
+#label-report th,#label-report td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#label-report th{background:#efe8d8}
+#label-report .digits{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+#label-report .svg-frame{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:auto;padding:8px}
+#label-report .svg-frame svg{max-width:100%;height:auto;display:block;margin:0 auto}
+#label-report details{margin-top:14px}
+#label-report summary{cursor:pointer;font-weight:700;margin:8px 0}
+#label-report .diagnostics{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:12px 12px 12px 28px}
+#label-report .diagnostics li{margin:6px 0}
+#label-report .muted{color:var(--muted)}
+#label-report code{background:#eee7d7;padding:1px 4px;border-radius:4px;font-size:12px}
+</style><div id="label-report"><h1>馆藏标签固定列 · 两位数成组优化校样</h1>
+<p class="lead">从右到左固定列分段；必选组保留，候选组按“优先值总和最大、并列按原文组起点”求解。SVG 中可悬停/检查每个数字的原文序号、横向字偶、标点转向和未获选组；无解时给出互相妨碍的原文组与物理限制，原横排仍输出。</p>
+<section class="job">
+<header><h2>核查一：三位数 123 中两组互相争用</h2><span class="badge ok">竖排可行 · 优先值和 12</span></header>
+<p class="desc">产品号 123 的相邻两位窗口 G_12 与 G_23 共用数字 2；优先值不同，应选 G_12。</p>
+<h3>给定整版与固定列</h3><table class="data"><thead><tr><th>列</th><th>列序</th><th>原文</th><th>x mm</th><th>y mm</th><th>列宽</th><th>列高</th></tr></thead><tbody><tr><td>C_PRODUCT</td><td>右→左第 1</td><td>123-45-2024</td><td>88.00</td><td>10.00</td><td>20.00</td><td>82.00</td></tr></tbody></table>
+<h3>无解/约束诊断</h3><p class="muted">所有硬约束通过：必选组保留、墨迹在整版与原列界内、相邻列无接触。</p>
+<h3>候选组裁决与未获选组</h3><table class="data"><thead><tr><th>组 ID</th><th>列</th><th>原文位置</th><th>数字</th><th>必选/优先</th><th>裁决</th><th>回查原因</th></tr></thead><tbody><tr>
+<td>G_12</td>
+<td>C_PRODUCT</td>
+<td>1–2</td>
+<td class="digits">12</td>
+<td>12</td>
+<td><span class="badge ok">已选</span></td>
+<td>候选组已选，优先值 12 计入总和。</td>
+</tr><tr>
+<td>G_23</td>
+<td>C_PRODUCT</td>
+<td>2–3</td>
+<td class="digits">23</td>
+<td>9</td>
+<td><span class="badge warn">未获选：字符争用</span></td>
+<td>与已选组 G_12 共用原文数字；每字符最多一组。强制本组的最优优先值为 9，主解为 12。</td>
+</tr></tbody></table>
+<h3>两位数字原文位置、字偶与标点转向</h3><table class="data"><thead><tr><th>列</th><th>原文序号</th><th>字符</th><th>原横排起点 mm</th><th>横向字偶 mm</th><th>前进量 mm</th><th>竖向处理/转向</th><th>竖排落点</th></tr></thead><tbody><tr>
+<td>C_PRODUCT</td><td>1</td><td class="digits">1</td>
+<td>0.00</td><td>0.00</td><td>4.96</td>
+<td>数字竖体正立</td><td>组 G_12 共格 / 槽 1 / 墨迹中心 (98.00, 14.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>2</td><td class="digits">2</td>
+<td>4.40</td><td>-0.56</td><td>4.96</td>
+<td>数字竖体正立</td><td>组 G_12 共格 / 槽 1 / 墨迹中心 (98.00, 14.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>3</td><td class="digits">3</td>
+<td>8.96</td><td>-0.40</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 2 / 墨迹中心 (98.00, 22.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>4</td><td class="digits">-</td>
+<td>13.92</td><td>0.00</td><td>4.16</td>
+<td>顺时针 90°</td><td>单字竖格 / 槽 3 / 墨迹中心 (98.00, 30.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>5</td><td class="digits">4</td>
+<td>18.08</td><td>0.00</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 4 / 墨迹中心 (98.00, 38.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>6</td><td class="digits">5</td>
+<td>23.04</td><td>0.00</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 5 / 墨迹中心 (98.00, 46.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>7</td><td class="digits">-</td>
+<td>28.00</td><td>0.00</td><td>4.16</td>
+<td>顺时针 90°</td><td>单字竖格 / 槽 6 / 墨迹中心 (98.00, 54.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>8</td><td class="digits">2</td>
+<td>32.16</td><td>0.00</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 7 / 墨迹中心 (98.00, 62.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>9</td><td class="digits">0</td>
+<td>36.80</td><td>-0.32</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 8 / 墨迹中心 (98.00, 70.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>10</td><td class="digits">2</td>
+<td>41.52</td><td>-0.24</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 9 / 墨迹中心 (98.00, 78.00)</td>
+</tr><tr>
+<td>C_PRODUCT</td><td>11</td><td class="digits">4</td>
+<td>46.00</td><td>-0.48</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 10 / 墨迹中心 (98.00, 86.00)</td>
+</tr></tbody></table>
+<h3>矢量校样 SVG（含回查台账）</h3><div class="svg-frame proof"><svg xmlns="http://www.w3.org/2000/svg" width="680" height="696" viewBox="0 0 180 184.2" role="img" aria-label="馆藏标签竖排分组校样">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#1c1c1a">核查一：三位数 123 中两组互相争用</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">竖排分组校样 · 坐标单位 mm · 先最大化候选优先值，并列按原文组起点；虚线框为原列界</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="120" height="100" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="88" y="10" width="20" height="82" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="88" y="8.6" font-size="2.55" fill="#356a8c">C_PRODUCT · 右→左第 1 列 · 列高 82</text>
+<rect x="88" y="10" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="18" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="26" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="34" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="42" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="50" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="58" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="66" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="74" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="88" y="82" width="20" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+<rect x="88.25" y="10.25" width="19.5" height="7.5" rx="0.9" fill="#16a34a" fill-opacity="0.10" stroke="#166534" stroke-width="0.32"/>
+<g class="ink-block" data-block-id="block:G_12:0" data-column="C_PRODUCT" data-slot="0" data-token-ids="C_PRODUCT#0 C_PRODUCT#1" data-group="G_12" data-orientation="horizontal-pair"><title>G_12｜12｜原文第1位、原文第2位｜横向字偶：1@1 字偶0mm；2@2 字偶-0.56mm</title><path d="M95.44 13.48 L 96.16 13.48 L 96.16 12.16 L 95.44 12.16 Z M95.44 15.84 L 96.16 15.84 L 96.16 14.2 L 95.44 14.2 Z M97.04 12.16 L 100.56 12.16 L 100.56 11.44 L 97.04 11.44 Z M97.04 14.2 L 100.56 14.2 L 100.56 13.48 L 97.04 13.48 Z M97.04 16.56 L 100.56 16.56 L 100.56 15.84 L 97.04 15.84 Z M99.84 13.48 L 100.56 13.48 L 100.56 12.16 L 99.84 12.16 Z M97.04 15.84 L 97.76 15.84 L 97.76 14.2 L 97.04 14.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#2:1" data-column="C_PRODUCT" data-slot="1" data-token-ids="C_PRODUCT#2" data-orientation="vertical-upright"><title>3｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M96.24 20.16 L 99.76 20.16 L 99.76 19.44 L 96.24 19.44 Z M96.24 22.2 L 99.76 22.2 L 99.76 21.48 L 96.24 21.48 Z M96.24 24.56 L 99.76 24.56 L 99.76 23.84 L 96.24 23.84 Z M99.04 21.48 L 99.76 21.48 L 99.76 20.16 L 99.04 20.16 Z M99.04 23.84 L 99.76 23.84 L 99.76 22.2 L 99.04 22.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#3:2" data-column="C_PRODUCT" data-slot="2" data-token-ids="C_PRODUCT#3" data-orientation="cw"><title>-｜原文第4位｜顺时针转向 90°</title><path d="M97.68 28.48 L 97.68 31.52 L 98.32 31.52 L 98.32 28.48 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#4:3" data-column="C_PRODUCT" data-slot="3" data-token-ids="C_PRODUCT#4" data-orientation="vertical-upright"><title>4｜原文第5位｜数字竖体，逐字竖向推进</title><path d="M96.24 38.2 L 99.76 38.2 L 99.76 37.48 L 96.24 37.48 Z M96.24 37.48 L 96.96 37.48 L 96.96 36.16 L 96.24 36.16 Z M99.04 37.48 L 99.76 37.48 L 99.76 36.16 L 99.04 36.16 Z M99.04 39.84 L 99.76 39.84 L 99.76 38.2 L 99.04 38.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#5:4" data-column="C_PRODUCT" data-slot="4" data-token-ids="C_PRODUCT#5" data-orientation="vertical-upright"><title>5｜原文第6位｜数字竖体，逐字竖向推进</title><path d="M96.24 44.16 L 99.76 44.16 L 99.76 43.44 L 96.24 43.44 Z M96.24 46.2 L 99.76 46.2 L 99.76 45.48 L 96.24 45.48 Z M96.24 48.56 L 99.76 48.56 L 99.76 47.84 L 96.24 47.84 Z M96.24 45.48 L 96.96 45.48 L 96.96 44.16 L 96.24 44.16 Z M99.04 47.84 L 99.76 47.84 L 99.76 46.2 L 99.04 46.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#6:5" data-column="C_PRODUCT" data-slot="5" data-token-ids="C_PRODUCT#6" data-orientation="cw"><title>-｜原文第7位｜顺时针转向 90°</title><path d="M97.68 52.48 L 97.68 55.52 L 98.32 55.52 L 98.32 52.48 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#7:6" data-column="C_PRODUCT" data-slot="6" data-token-ids="C_PRODUCT#7" data-orientation="vertical-upright"><title>2｜原文第8位｜数字竖体，逐字竖向推进</title><path d="M96.24 60.16 L 99.76 60.16 L 99.76 59.44 L 96.24 59.44 Z M96.24 62.2 L 99.76 62.2 L 99.76 61.48 L 96.24 61.48 Z M96.24 64.56 L 99.76 64.56 L 99.76 63.84 L 96.24 63.84 Z M99.04 61.48 L 99.76 61.48 L 99.76 60.16 L 99.04 60.16 Z M96.24 63.84 L 96.96 63.84 L 96.96 62.2 L 96.24 62.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#8:7" data-column="C_PRODUCT" data-slot="7" data-token-ids="C_PRODUCT#8" data-orientation="vertical-upright"><title>0｜原文第9位｜数字竖体，逐字竖向推进</title><path d="M96.24 68.16 L 99.76 68.16 L 99.76 67.44 L 96.24 67.44 Z M96.24 72.56 L 99.76 72.56 L 99.76 71.84 L 96.24 71.84 Z M96.24 69.48 L 96.96 69.48 L 96.96 68.16 L 96.24 68.16 Z M99.04 69.48 L 99.76 69.48 L 99.76 68.16 L 99.04 68.16 Z M96.24 71.84 L 96.96 71.84 L 96.96 70.2 L 96.24 70.2 Z M99.04 71.84 L 99.76 71.84 L 99.76 70.2 L 99.04 70.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#9:8" data-column="C_PRODUCT" data-slot="8" data-token-ids="C_PRODUCT#9" data-orientation="vertical-upright"><title>2｜原文第10位｜数字竖体，逐字竖向推进</title><path d="M96.24 76.16 L 99.76 76.16 L 99.76 75.44 L 96.24 75.44 Z M96.24 78.2 L 99.76 78.2 L 99.76 77.48 L 96.24 77.48 Z M96.24 80.56 L 99.76 80.56 L 99.76 79.84 L 96.24 79.84 Z M99.04 77.48 L 99.76 77.48 L 99.76 76.16 L 99.04 76.16 Z M96.24 79.84 L 96.96 79.84 L 96.96 78.2 L 96.24 78.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#10:9" data-column="C_PRODUCT" data-slot="9" data-token-ids="C_PRODUCT#10" data-orientation="vertical-upright"><title>4｜原文第11位｜数字竖体，逐字竖向推进</title><path d="M96.24 86.2 L 99.76 86.2 L 99.76 85.48 L 96.24 85.48 Z M96.24 85.48 L 96.96 85.48 L 96.96 84.16 L 96.24 84.16 Z M99.04 85.48 L 99.76 85.48 L 99.76 84.16 L 99.04 84.16 Z M99.04 87.84 L 99.76 87.84 L 99.76 86.2 L 99.04 86.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<text class="trace-tag group-tag" x="88.8" y="11.55" font-size="1.55" fill="#166534" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_12 [1·2]</text>
+<text class="trace-tag digit-tag" x="107.3" y="25.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#3</text>
+<text class="trace-tag digit-tag" x="107.3" y="33.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#4</text><text class="turn-tag" x="98.67" y="29.98" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">↻90°</text>
+<text class="trace-tag digit-tag" x="107.3" y="41.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#5</text>
+<text class="trace-tag digit-tag" x="107.3" y="49.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#6</text>
+<text class="trace-tag digit-tag" x="107.3" y="57.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#7</text><text class="turn-tag" x="98.67" y="53.98" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">↻90°</text>
+<text class="trace-tag digit-tag" x="107.3" y="65.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#8</text>
+<text class="trace-tag digit-tag" x="107.3" y="73.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#9</text>
+<text class="trace-tag digit-tag" x="107.3" y="81.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#10</text>
+<text class="trace-tag digit-tag" x="107.3" y="89.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#11</text>
+<path class="unselected-link" d="M98 14 C98 18 98 18 98 22" fill="none" stroke="#7c3aed" stroke-width="0.28" stroke-dasharray="1.1 0.75" opacity="0.85"/>
+<text class="unselected-label" x="98.8" y="18" font-size="1.55" fill="#7c3aed" stroke="#fffdf4" stroke-width="0.5" paint-order="stroke">G_23 未选</text>
+
+</g>
+<text x="30" y="146" font-size="3.4" font-weight="700" fill="#1c1c1a">回查台账：两位数字原文位置、标点转向、未获选组</text>
+<text x="30" y="154.5" font-size="2.75" fill="#3f3f46"><tspan fill="#15803d" font-weight="700">已选 +12</tspan>　G_12　C_PRODUCT 原文[1–2] “12” 候选优先值 12</text>
+<text x="30" y="159.05" font-size="2.75" fill="#3f3f46"><tspan fill="#c2410c" font-weight="700">未获选·争用</tspan>　G_23　C_PRODUCT 原文[2–3] “23” 候选优先值 9；争用 G_12</text>
+<text x="30" y="163.6" font-size="2.75" fill="#3f3f46"><tspan fill="#9a3412" font-weight="700">转向</tspan>　标点 “-”　C_PRODUCT 原文第 4 位 → 字库指定转向 顺时针 90°（↻）</text>
+<text x="30" y="168.15" font-size="2.75" fill="#3f3f46"><tspan fill="#9a3412" font-weight="700">转向</tspan>　标点 “-”　C_PRODUCT 原文第 7 位 → 字库指定转向 顺时针 90°（↻）</text>
+</svg></div>
+<details open><summary>干净竖排制版 SVG（仅墨迹与版框）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="378" viewBox="0 0 120 100" role="img" aria-label="馆藏标签竖排制版 SVG">
+<rect x="0" y="0" width="120" height="100" fill="#ffffff"/>
+<rect x="0" y="0" width="120" height="100" fill="none" stroke="#111111" stroke-width="0.25"/>
+<g class="ink-block" data-block-id="block:G_12:0" data-column="C_PRODUCT" data-slot="0" data-token-ids="C_PRODUCT#0 C_PRODUCT#1" data-group="G_12" data-orientation="horizontal-pair"><title>G_12｜12｜原文第1位、原文第2位｜横向字偶：1@1 字偶0mm；2@2 字偶-0.56mm</title><path d="M95.44 13.48 L 96.16 13.48 L 96.16 12.16 L 95.44 12.16 Z M95.44 15.84 L 96.16 15.84 L 96.16 14.2 L 95.44 14.2 Z M97.04 12.16 L 100.56 12.16 L 100.56 11.44 L 97.04 11.44 Z M97.04 14.2 L 100.56 14.2 L 100.56 13.48 L 97.04 13.48 Z M97.04 16.56 L 100.56 16.56 L 100.56 15.84 L 97.04 15.84 Z M99.84 13.48 L 100.56 13.48 L 100.56 12.16 L 99.84 12.16 Z M97.04 15.84 L 97.76 15.84 L 97.76 14.2 L 97.04 14.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#2:1" data-column="C_PRODUCT" data-slot="1" data-token-ids="C_PRODUCT#2" data-orientation="vertical-upright"><title>3｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M96.24 20.16 L 99.76 20.16 L 99.76 19.44 L 96.24 19.44 Z M96.24 22.2 L 99.76 22.2 L 99.76 21.48 L 96.24 21.48 Z M96.24 24.56 L 99.76 24.56 L 99.76 23.84 L 96.24 23.84 Z M99.04 21.48 L 99.76 21.48 L 99.76 20.16 L 99.04 20.16 Z M99.04 23.84 L 99.76 23.84 L 99.76 22.2 L 99.04 22.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#3:2" data-column="C_PRODUCT" data-slot="2" data-token-ids="C_PRODUCT#3" data-orientation="cw"><title>-｜原文第4位｜顺时针转向 90°</title><path d="M97.68 28.48 L 97.68 31.52 L 98.32 31.52 L 98.32 28.48 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#4:3" data-column="C_PRODUCT" data-slot="3" data-token-ids="C_PRODUCT#4" data-orientation="vertical-upright"><title>4｜原文第5位｜数字竖体，逐字竖向推进</title><path d="M96.24 38.2 L 99.76 38.2 L 99.76 37.48 L 96.24 37.48 Z M96.24 37.48 L 96.96 37.48 L 96.96 36.16 L 96.24 36.16 Z M99.04 37.48 L 99.76 37.48 L 99.76 36.16 L 99.04 36.16 Z M99.04 39.84 L 99.76 39.84 L 99.76 38.2 L 99.04 38.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#5:4" data-column="C_PRODUCT" data-slot="4" data-token-ids="C_PRODUCT#5" data-orientation="vertical-upright"><title>5｜原文第6位｜数字竖体，逐字竖向推进</title><path d="M96.24 44.16 L 99.76 44.16 L 99.76 43.44 L 96.24 43.44 Z M96.24 46.2 L 99.76 46.2 L 99.76 45.48 L 96.24 45.48 Z M96.24 48.56 L 99.76 48.56 L 99.76 47.84 L 96.24 47.84 Z M96.24 45.48 L 96.96 45.48 L 96.96 44.16 L 96.24 44.16 Z M99.04 47.84 L 99.76 47.84 L 99.76 46.2 L 99.04 46.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#6:5" data-column="C_PRODUCT" data-slot="5" data-token-ids="C_PRODUCT#6" data-orientation="cw"><title>-｜原文第7位｜顺时针转向 90°</title><path d="M97.68 52.48 L 97.68 55.52 L 98.32 55.52 L 98.32 52.48 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#7:6" data-column="C_PRODUCT" data-slot="6" data-token-ids="C_PRODUCT#7" data-orientation="vertical-upright"><title>2｜原文第8位｜数字竖体，逐字竖向推进</title><path d="M96.24 60.16 L 99.76 60.16 L 99.76 59.44 L 96.24 59.44 Z M96.24 62.2 L 99.76 62.2 L 99.76 61.48 L 96.24 61.48 Z M96.24 64.56 L 99.76 64.56 L 99.76 63.84 L 96.24 63.84 Z M99.04 61.48 L 99.76 61.48 L 99.76 60.16 L 99.04 60.16 Z M96.24 63.84 L 96.96 63.84 L 96.96 62.2 L 96.24 62.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#8:7" data-column="C_PRODUCT" data-slot="7" data-token-ids="C_PRODUCT#8" data-orientation="vertical-upright"><title>0｜原文第9位｜数字竖体，逐字竖向推进</title><path d="M96.24 68.16 L 99.76 68.16 L 99.76 67.44 L 96.24 67.44 Z M96.24 72.56 L 99.76 72.56 L 99.76 71.84 L 96.24 71.84 Z M96.24 69.48 L 96.96 69.48 L 96.96 68.16 L 96.24 68.16 Z M99.04 69.48 L 99.76 69.48 L 99.76 68.16 L 99.04 68.16 Z M96.24 71.84 L 96.96 71.84 L 96.96 70.2 L 96.24 70.2 Z M99.04 71.84 L 99.76 71.84 L 99.76 70.2 L 99.04 70.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#9:8" data-column="C_PRODUCT" data-slot="8" data-token-ids="C_PRODUCT#9" data-orientation="vertical-upright"><title>2｜原文第10位｜数字竖体，逐字竖向推进</title><path d="M96.24 76.16 L 99.76 76.16 L 99.76 75.44 L 96.24 75.44 Z M96.24 78.2 L 99.76 78.2 L 99.76 77.48 L 96.24 77.48 Z M96.24 80.56 L 99.76 80.56 L 99.76 79.84 L 96.24 79.84 Z M99.04 77.48 L 99.76 77.48 L 99.76 76.16 L 99.04 76.16 Z M96.24 79.84 L 96.96 79.84 L 96.96 78.2 L 96.24 78.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_PRODUCT#10:9" data-column="C_PRODUCT" data-slot="9" data-token-ids="C_PRODUCT#10" data-orientation="vertical-upright"><title>4｜原文第11位｜数字竖体，逐字竖向推进</title><path d="M96.24 86.2 L 99.76 86.2 L 99.76 85.48 L 96.24 85.48 Z M96.24 85.48 L 96.96 85.48 L 96.96 84.16 L 96.24 84.16 Z M99.04 85.48 L 99.76 85.48 L 99.76 84.16 L 99.04 84.16 Z M99.04 87.84 L 99.76 87.84 L 99.76 86.2 L 99.04 86.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+</svg></div></details>
+<details open><summary>原横排照常制版 SVG（横向字偶与候选范围）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="265" viewBox="0 0 120 70" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">核查一：三位数 123 中两组互相争用 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_PRODUCT · 原横排 123-45-2024</text>
+<g transform="translate(14 25.2) scale(0.008 -0.008)"><g data-column="C_PRODUCT" data-source-index="0" data-ch="1"><title>C_PRODUCT 原文第 1 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="1" data-ch="2"><title>C_PRODUCT 原文第 2 位「2」；横向字偶调整 -0.56mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(550 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="2" data-ch="3"><title>C_PRODUCT 原文第 3 位「3」；横向字偶调整 -0.4mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(1120 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="3" data-ch="-"><title>C_PRODUCT 原文第 4 位「-」；横向字偶调整 0mm</title><path d="M 120 330 L 500 330 L 500 410 L 120 410 Z" transform="translate(1740 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="4" data-ch="4"><title>C_PRODUCT 原文第 5 位「4」；横向字偶调整 0mm</title><path d="M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(2260 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="5" data-ch="5"><title>C_PRODUCT 原文第 6 位「5」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(2880 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="6" data-ch="-"><title>C_PRODUCT 原文第 7 位「-」；横向字偶调整 0mm</title><path d="M 120 330 L 500 330 L 500 410 L 120 410 Z" transform="translate(3500 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="7" data-ch="2"><title>C_PRODUCT 原文第 8 位「2」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(4020 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="8" data-ch="0"><title>C_PRODUCT 原文第 9 位「0」；横向字偶调整 -0.32mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(4600 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="9" data-ch="2"><title>C_PRODUCT 原文第 10 位「2」；横向字偶调整 -0.24mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(5190 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_PRODUCT" data-source-index="10" data-ch="4"><title>C_PRODUCT 原文第 11 位「4」；横向字偶调整 -0.48mm</title><path d="M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(5750 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="16.48" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="20.88" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="25.44" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text><text x="30" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">4</text><text x="34.56" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">5</text><text x="39.52" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">6</text><text x="44.08" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">7</text><text x="48.64" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">8</text><text x="53.28" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">9</text><text x="58" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">10</text><text x="62.48" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">11</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="9.36" height="7.96" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 28.36 V29.36 H23.36 V28.36" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="18.68" y="31.96" text-anchor="middle" font-size="2.25" fill="#b45309">G_12 P12</text>
+</g><g class="original-group">
+<rect x="18.4" y="19.2" width="9.52" height="7.96" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M18.4 32.56 V33.56 H27.92 V32.56" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="23.16" y="36.16" text-anchor="middle" font-size="2.25" fill="#b45309">G_23 P9</text>
+</g>
+</g>
+</svg></div></details>
+</section>
+<section class="job">
+<header><h2>核查二：列尾年份 24 必须成组才能装入列高</h2><span class="badge ok">竖排可行 · 优先值和 0</span></header>
+<p class="desc">7 个原文字符逐字竖排需要 7 格；列高只允许不分组时末格墨迹越界。尾组 G_YEAR_24 占一格后为 6 格。</p>
+<h3>给定整版与固定列</h3><table class="data"><thead><tr><th>列</th><th>列序</th><th>原文</th><th>x mm</th><th>y mm</th><th>列宽</th><th>列高</th></tr></thead><tbody><tr><td>C_YEAR</td><td>右→左第 1</td><td>45/2024</td><td>74.00</td><td>8.00</td><td>16.00</td><td>52.00</td></tr></tbody></table>
+<h3>无解/约束诊断</h3><p class="muted">所有硬约束通过：必选组保留、墨迹在整版与原列界内、相邻列无接触。</p>
+<h3>候选组裁决与未获选组</h3><table class="data"><thead><tr><th>组 ID</th><th>列</th><th>原文位置</th><th>数字</th><th>必选/优先</th><th>裁决</th><th>回查原因</th></tr></thead><tbody><tr>
+<td>G_YEAR_24</td>
+<td>C_YEAR</td>
+<td>6–7</td>
+<td class="digits">24</td>
+<td>必须成组</td>
+<td><span class="badge ok">必选已保留</span></td>
+<td>必选组已保留。</td>
+</tr></tbody></table>
+<h3>两位数字原文位置、字偶与标点转向</h3><table class="data"><thead><tr><th>列</th><th>原文序号</th><th>字符</th><th>原横排起点 mm</th><th>横向字偶 mm</th><th>前进量 mm</th><th>竖向处理/转向</th><th>竖排落点</th></tr></thead><tbody><tr>
+<td>C_YEAR</td><td>1</td><td class="digits">4</td>
+<td>0.00</td><td>0.00</td><td>4.34</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 1 / 墨迹中心 (82.00, 12.00)</td>
+</tr><tr>
+<td>C_YEAR</td><td>2</td><td class="digits">5</td>
+<td>4.34</td><td>0.00</td><td>4.34</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 2 / 墨迹中心 (82.00, 20.00)</td>
+</tr><tr>
+<td>C_YEAR</td><td>3</td><td class="digits">/</td>
+<td>8.68</td><td>0.00</td><td>4.34</td>
+<td>顺时针 90°</td><td>单字竖格 / 槽 3 / 墨迹中心 (82.00, 28.00)</td>
+</tr><tr>
+<td>C_YEAR</td><td>4</td><td class="digits">2</td>
+<td>13.02</td><td>0.00</td><td>4.34</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 4 / 墨迹中心 (82.00, 36.00)</td>
+</tr><tr>
+<td>C_YEAR</td><td>5</td><td class="digits">0</td>
+<td>17.08</td><td>-0.28</td><td>4.34</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 5 / 墨迹中心 (82.00, 44.00)</td>
+</tr><tr>
+<td>C_YEAR</td><td>6</td><td class="digits">2</td>
+<td>21.21</td><td>-0.21</td><td>4.34</td>
+<td>数字竖体正立</td><td>组 G_YEAR_24 共格 / 槽 6 / 墨迹中心 (82.00, 52.00)</td>
+</tr><tr>
+<td>C_YEAR</td><td>7</td><td class="digits">4</td>
+<td>25.13</td><td>-0.42</td><td>4.34</td>
+<td>数字竖体正立</td><td>组 G_YEAR_24 共格 / 槽 6 / 墨迹中心 (82.00, 52.00)</td>
+</tr></tbody></table>
+<h3>矢量校样 SVG（含回查台账）</h3><div class="svg-frame proof"><svg xmlns="http://www.w3.org/2000/svg" width="607" height="548" viewBox="0 0 160.495 145.1" role="img" aria-label="馆藏标签竖排分组校样">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#1c1c1a">核查二：列尾年份 24 必须成组才能装入列高</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">竖排分组校样 · 坐标单位 mm · 先最大化候选优先值，并列按原文组起点；虚线框为原列界</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="100" height="70" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="74" y="8" width="16" height="52" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="74" y="6.6" font-size="2.55" fill="#356a8c">C_YEAR · 右→左第 1 列 · 列高 52</text>
+<rect x="74" y="8" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="74" y="16" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="74" y="24" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="74" y="32" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="74" y="40" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="74" y="48" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+<rect x="74.25" y="48.25" width="15.5" height="7.5" rx="0.9" fill="#16a34a" fill-opacity="0.10" stroke="#166534" stroke-width="0.32"/>
+<g class="ink-block" data-block-id="block:C_YEAR#0:0" data-column="C_YEAR" data-slot="0" data-token-ids="C_YEAR#0" data-orientation="vertical-upright"><title>4｜原文第1位｜数字竖体，逐字竖向推进</title><path d="M80.46 12.175 L 83.54 12.175 L 83.54 11.545 L 80.46 11.545 Z M80.46 11.545 L 81.09 11.545 L 81.09 10.39 L 80.46 10.39 Z M82.91 11.545 L 83.54 11.545 L 83.54 10.39 L 82.91 10.39 Z M82.91 13.61 L 83.54 13.61 L 83.54 12.175 L 82.91 12.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#1:1" data-column="C_YEAR" data-slot="1" data-token-ids="C_YEAR#1" data-orientation="vertical-upright"><title>5｜原文第2位｜数字竖体，逐字竖向推进</title><path d="M80.46 18.39 L 83.54 18.39 L 83.54 17.76 L 80.46 17.76 Z M80.46 20.175 L 83.54 20.175 L 83.54 19.545 L 80.46 19.545 Z M80.46 22.24 L 83.54 22.24 L 83.54 21.61 L 80.46 21.61 Z M80.46 19.545 L 81.09 19.545 L 81.09 18.39 L 80.46 18.39 Z M82.91 21.61 L 83.54 21.61 L 83.54 20.175 L 82.91 20.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#2:2" data-column="C_YEAR" data-slot="2" data-token-ids="C_YEAR#2" data-orientation="cw"><title>/｜原文第3位｜顺时针转向 90°</title><path d="M79.886 26.46 L 84.366 29.12 L 84.114 29.54 L 79.634 26.88 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#3:3" data-column="C_YEAR" data-slot="3" data-token-ids="C_YEAR#3" data-orientation="vertical-upright"><title>2｜原文第4位｜数字竖体，逐字竖向推进</title><path d="M80.46 34.39 L 83.54 34.39 L 83.54 33.76 L 80.46 33.76 Z M80.46 36.175 L 83.54 36.175 L 83.54 35.545 L 80.46 35.545 Z M80.46 38.24 L 83.54 38.24 L 83.54 37.61 L 80.46 37.61 Z M82.91 35.545 L 83.54 35.545 L 83.54 34.39 L 82.91 34.39 Z M80.46 37.61 L 81.09 37.61 L 81.09 36.175 L 80.46 36.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#4:4" data-column="C_YEAR" data-slot="4" data-token-ids="C_YEAR#4" data-orientation="vertical-upright"><title>0｜原文第5位｜数字竖体，逐字竖向推进</title><path d="M80.46 42.39 L 83.54 42.39 L 83.54 41.76 L 80.46 41.76 Z M80.46 46.24 L 83.54 46.24 L 83.54 45.61 L 80.46 45.61 Z M80.46 43.545 L 81.09 43.545 L 81.09 42.39 L 80.46 42.39 Z M82.91 43.545 L 83.54 43.545 L 83.54 42.39 L 82.91 42.39 Z M80.46 45.61 L 81.09 45.61 L 81.09 44.175 L 80.46 44.175 Z M82.91 45.61 L 83.54 45.61 L 83.54 44.175 L 82.91 44.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:G_YEAR_24:5" data-column="C_YEAR" data-slot="5" data-token-ids="C_YEAR#5 C_YEAR#6" data-group="G_YEAR_24" data-orientation="horizontal-pair"><title>G_YEAR_24｜24｜原文第6位、原文第7位｜横向字偶：2@6 字偶0mm；4@7 字偶-0.42mm</title><path d="M78.5 50.39 L 81.58 50.39 L 81.58 49.76 L 78.5 49.76 Z M78.5 52.175 L 81.58 52.175 L 81.58 51.545 L 78.5 51.545 Z M78.5 54.24 L 81.58 54.24 L 81.58 53.61 L 78.5 53.61 Z M80.95 51.545 L 81.58 51.545 L 81.58 50.39 L 80.95 50.39 Z M78.5 53.61 L 79.13 53.61 L 79.13 52.175 L 78.5 52.175 Z M82.42 52.175 L 85.5 52.175 L 85.5 51.545 L 82.42 51.545 Z M82.42 51.545 L 83.05 51.545 L 83.05 50.39 L 82.42 50.39 Z M84.87 51.545 L 85.5 51.545 L 85.5 50.39 L 84.87 50.39 Z M84.87 53.61 L 85.5 53.61 L 85.5 52.175 L 84.87 52.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<text class="trace-tag digit-tag" x="89.3" y="15.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#1</text>
+<text class="trace-tag digit-tag" x="89.3" y="23.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#2</text>
+<text class="trace-tag digit-tag" x="89.3" y="31.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#3</text><text class="turn-tag" x="84.716" y="27.96" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">↻90°</text>
+<text class="trace-tag digit-tag" x="89.3" y="39.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#4</text>
+<text class="trace-tag digit-tag" x="89.3" y="47.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#5</text>
+<text class="trace-tag group-tag" x="74.8" y="49.55" font-size="1.55" fill="#166534" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_YEAR_24 [6·7]</text>
+
+
+</g>
+<text x="30" y="116" font-size="3.4" font-weight="700" fill="#1c1c1a">回查台账：两位数字原文位置、标点转向、未获选组</text>
+<text x="30" y="124.5" font-size="2.75" fill="#3f3f46"><tspan fill="#166534" font-weight="700">必选已保</tspan>　G_YEAR_24　C_YEAR 原文[6–7] “24” 必选组</text>
+<text x="30" y="129.05" font-size="2.75" fill="#3f3f46"><tspan fill="#9a3412" font-weight="700">转向</tspan>　标点 “/”　C_YEAR 原文第 3 位 → 字库指定转向 顺时针 90°（↻）</text>
+</svg></div>
+<details open><summary>干净竖排制版 SVG（仅墨迹与版框）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="378" height="265" viewBox="0 0 100 70" role="img" aria-label="馆藏标签竖排制版 SVG">
+<rect x="0" y="0" width="100" height="70" fill="#ffffff"/>
+<rect x="0" y="0" width="100" height="70" fill="none" stroke="#111111" stroke-width="0.25"/>
+<g class="ink-block" data-block-id="block:C_YEAR#0:0" data-column="C_YEAR" data-slot="0" data-token-ids="C_YEAR#0" data-orientation="vertical-upright"><title>4｜原文第1位｜数字竖体，逐字竖向推进</title><path d="M80.46 12.175 L 83.54 12.175 L 83.54 11.545 L 80.46 11.545 Z M80.46 11.545 L 81.09 11.545 L 81.09 10.39 L 80.46 10.39 Z M82.91 11.545 L 83.54 11.545 L 83.54 10.39 L 82.91 10.39 Z M82.91 13.61 L 83.54 13.61 L 83.54 12.175 L 82.91 12.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#1:1" data-column="C_YEAR" data-slot="1" data-token-ids="C_YEAR#1" data-orientation="vertical-upright"><title>5｜原文第2位｜数字竖体，逐字竖向推进</title><path d="M80.46 18.39 L 83.54 18.39 L 83.54 17.76 L 80.46 17.76 Z M80.46 20.175 L 83.54 20.175 L 83.54 19.545 L 80.46 19.545 Z M80.46 22.24 L 83.54 22.24 L 83.54 21.61 L 80.46 21.61 Z M80.46 19.545 L 81.09 19.545 L 81.09 18.39 L 80.46 18.39 Z M82.91 21.61 L 83.54 21.61 L 83.54 20.175 L 82.91 20.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#2:2" data-column="C_YEAR" data-slot="2" data-token-ids="C_YEAR#2" data-orientation="cw"><title>/｜原文第3位｜顺时针转向 90°</title><path d="M79.886 26.46 L 84.366 29.12 L 84.114 29.54 L 79.634 26.88 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#3:3" data-column="C_YEAR" data-slot="3" data-token-ids="C_YEAR#3" data-orientation="vertical-upright"><title>2｜原文第4位｜数字竖体，逐字竖向推进</title><path d="M80.46 34.39 L 83.54 34.39 L 83.54 33.76 L 80.46 33.76 Z M80.46 36.175 L 83.54 36.175 L 83.54 35.545 L 80.46 35.545 Z M80.46 38.24 L 83.54 38.24 L 83.54 37.61 L 80.46 37.61 Z M82.91 35.545 L 83.54 35.545 L 83.54 34.39 L 82.91 34.39 Z M80.46 37.61 L 81.09 37.61 L 81.09 36.175 L 80.46 36.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_YEAR#4:4" data-column="C_YEAR" data-slot="4" data-token-ids="C_YEAR#4" data-orientation="vertical-upright"><title>0｜原文第5位｜数字竖体，逐字竖向推进</title><path d="M80.46 42.39 L 83.54 42.39 L 83.54 41.76 L 80.46 41.76 Z M80.46 46.24 L 83.54 46.24 L 83.54 45.61 L 80.46 45.61 Z M80.46 43.545 L 81.09 43.545 L 81.09 42.39 L 80.46 42.39 Z M82.91 43.545 L 83.54 43.545 L 83.54 42.39 L 82.91 42.39 Z M80.46 45.61 L 81.09 45.61 L 81.09 44.175 L 80.46 44.175 Z M82.91 45.61 L 83.54 45.61 L 83.54 44.175 L 82.91 44.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:G_YEAR_24:5" data-column="C_YEAR" data-slot="5" data-token-ids="C_YEAR#5 C_YEAR#6" data-group="G_YEAR_24" data-orientation="horizontal-pair"><title>G_YEAR_24｜24｜原文第6位、原文第7位｜横向字偶：2@6 字偶0mm；4@7 字偶-0.42mm</title><path d="M78.5 50.39 L 81.58 50.39 L 81.58 49.76 L 78.5 49.76 Z M78.5 52.175 L 81.58 52.175 L 81.58 51.545 L 78.5 51.545 Z M78.5 54.24 L 81.58 54.24 L 81.58 53.61 L 78.5 53.61 Z M80.95 51.545 L 81.58 51.545 L 81.58 50.39 L 80.95 50.39 Z M78.5 53.61 L 79.13 53.61 L 79.13 52.175 L 78.5 52.175 Z M82.42 52.175 L 85.5 52.175 L 85.5 51.545 L 82.42 51.545 Z M82.42 51.545 L 83.05 51.545 L 83.05 50.39 L 82.42 50.39 Z M84.87 51.545 L 85.5 51.545 L 85.5 50.39 L 84.87 50.39 Z M84.87 53.61 L 85.5 53.61 L 85.5 52.175 L 84.87 52.175 Z" fill="#24211d" fill-rule="nonzero"/></g>
+</svg></div></details>
+<details open><summary>原横排照常制版 SVG（横向字偶与候选范围）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="265" viewBox="0 0 120 70" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">核查二：列尾年份 24 必须成组才能装入列高 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_YEAR · 原横排 45/2024</text>
+<g transform="translate(14 24.3) scale(0.007 -0.007)"><g data-column="C_YEAR" data-source-index="0" data-ch="4"><title>C_YEAR 原文第 1 位「4」；横向字偶调整 0mm</title><path d="M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_YEAR" data-source-index="1" data-ch="5"><title>C_YEAR 原文第 2 位「5」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(620 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_YEAR" data-source-index="2" data-ch="/"><title>C_YEAR 原文第 3 位「/」；横向字偶调整 0mm</title><path d="M 90 98 L 470 738 L 530 702 L 150 62 Z" transform="translate(1240 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_YEAR" data-source-index="3" data-ch="2"><title>C_YEAR 原文第 4 位「2」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(1860 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_YEAR" data-source-index="4" data-ch="0"><title>C_YEAR 原文第 5 位「0」；横向字偶调整 -0.28mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(2440 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_YEAR" data-source-index="5" data-ch="2"><title>C_YEAR 原文第 6 位「2」；横向字偶调整 -0.21mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(3030 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_YEAR" data-source-index="6" data-ch="4"><title>C_YEAR 原文第 7 位「4」；横向字偶调整 -0.42mm</title><path d="M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(3590 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="16.17" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="20.51" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="24.85" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text><text x="29.19" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">4</text><text x="33.25" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">5</text><text x="37.38" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">6</text><text x="41.3" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">7</text>
+<g class="original-group">
+<rect x="35.21" y="19.2" width="8.26" height="6.94" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M35.21 27.34 V28.34 H43.47 V27.34" fill="none" stroke="#166534" stroke-width="0.28"/>
+<text x="39.34" y="30.94" text-anchor="middle" font-size="2.25" fill="#166534">G_YEAR_24 必选</text>
+</g>
+</g>
+</svg></div></details>
+</section>
+<section class="job">
+<header><h2>核查三：高优先组省高度但横跨到隔壁标点</h2><span class="badge ok">竖排可行 · 优先值和 0</span></header>
+<p class="desc">右列 G_HIGH_20 可把 20 合为一竖格，但其横排墨迹超出窄列并与左列旋转标点 “/” 相交；优化必须拒绝该组。</p>
+<h3>给定整版与固定列</h3><table class="data"><thead><tr><th>列</th><th>列序</th><th>原文</th><th>x mm</th><th>y mm</th><th>列宽</th><th>列高</th></tr></thead><tbody><tr><td>C_RIGHT</td><td>右→左第 1</td><td>202</td><td>100.00</td><td>12.00</td><td>10.00</td><td>52.00</td></tr><tr><td>C_LEFT</td><td>右→左第 2</td><td>/</td><td>90.80</td><td>12.00</td><td>8.20</td><td>52.00</td></tr></tbody></table>
+<h3>无解/约束诊断</h3><p class="muted">所有硬约束通过：必选组保留、墨迹在整版与原列界内、相邻列无接触。</p>
+<h3>候选组裁决与未获选组</h3><table class="data"><thead><tr><th>组 ID</th><th>列</th><th>原文位置</th><th>数字</th><th>必选/优先</th><th>裁决</th><th>回查原因</th></tr></thead><tbody><tr>
+<td>G_HIGH_20</td>
+<td>C_RIGHT</td>
+<td>1–2</td>
+<td class="digits">20</td>
+<td>100</td>
+<td><span class="badge bad">未获选：物理不可行</span></td>
+<td>强制选择该组后无可行排版：物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_HIGH_20（C_RIGHT 原文第 1–2 位「20」，优先值 100）（列 C_RIGHT，竖格槽位 ，原文位置 1–2） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 1 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。</td>
+</tr><tr>
+<td>G_LOW_02</td>
+<td>C_RIGHT</td>
+<td>2–3</td>
+<td class="digits">02</td>
+<td>1</td>
+<td><span class="badge bad">未获选：物理不可行</span></td>
+<td>强制选择该组后无可行排版：物理限制：组 G_LOW_02（C_RIGHT 原文第 2–3 位「02」，优先值 1） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 52.00]mm；左溢 1.18mm、右溢 1.18mm。</td>
+</tr></tbody></table>
+<h3>两位数字原文位置、字偶与标点转向</h3><table class="data"><thead><tr><th>列</th><th>原文序号</th><th>字符</th><th>原横排起点 mm</th><th>横向字偶 mm</th><th>前进量 mm</th><th>竖向处理/转向</th><th>竖排落点</th></tr></thead><tbody><tr>
+<td>C_RIGHT</td><td>1</td><td class="digits">2</td>
+<td>0.00</td><td>0.00</td><td>7.44</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 1 / 墨迹中心 (105.00, 18.00)</td>
+</tr><tr>
+<td>C_RIGHT</td><td>2</td><td class="digits">0</td>
+<td>6.96</td><td>-0.48</td><td>7.44</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 2 / 墨迹中心 (105.00, 30.00)</td>
+</tr><tr>
+<td>C_RIGHT</td><td>3</td><td class="digits">2</td>
+<td>14.04</td><td>-0.36</td><td>7.44</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 3 / 墨迹中心 (105.00, 42.00)</td>
+</tr><tr>
+<td>C_LEFT</td><td>1</td><td class="digits">/</td>
+<td>0.00</td><td>0.00</td><td>7.44</td>
+<td>顺时针 90°</td><td>单字竖格 / 槽 1 / 墨迹中心 (94.90, 18.00)</td>
+</tr></tbody></table>
+<h3>矢量校样 SVG（含回查台账）</h3><div class="svg-frame proof"><svg xmlns="http://www.w3.org/2000/svg" width="680" height="603" viewBox="0 0 180 159.65" role="img" aria-label="馆藏标签竖排分组校样">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#1c1c1a">核查三：高优先组省高度但横跨到隔壁标点</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">竖排分组校样 · 坐标单位 mm · 先最大化候选优先值，并列按原文组起点；虚线框为原列界</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="120" height="80" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="100" y="12" width="10" height="52" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="100" y="10.6" font-size="2.55" fill="#356a8c">C_RIGHT · 右→左第 1 列 · 列高 52</text>
+<rect x="100" y="12" width="10" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="100" y="24" width="10" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="100" y="36" width="10" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+<g class="column-guide">
+<rect x="90.8" y="12" width="8.2" height="52" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="90.8" y="10.6" font-size="2.55" fill="#356a8c">C_LEFT · 右→左第 2 列 · 列高 52</text>
+<rect x="90.8" y="12" width="8.2" height="12" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+
+<g class="ink-block" data-block-id="block:C_RIGHT#0:0" data-column="C_RIGHT" data-slot="0" data-token-ids="C_RIGHT#0" data-orientation="vertical-upright"><title>2｜原文第1位｜数字竖体，逐字竖向推进</title><path d="M102.36 15.24 L 107.64 15.24 L 107.64 14.16 L 102.36 14.16 Z M102.36 18.3 L 107.64 18.3 L 107.64 17.22 L 102.36 17.22 Z M102.36 21.84 L 107.64 21.84 L 107.64 20.76 L 102.36 20.76 Z M106.56 17.22 L 107.64 17.22 L 107.64 15.24 L 106.56 15.24 Z M102.36 20.76 L 103.44 20.76 L 103.44 18.3 L 102.36 18.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_RIGHT#1:1" data-column="C_RIGHT" data-slot="1" data-token-ids="C_RIGHT#1" data-orientation="vertical-upright"><title>0｜原文第2位｜数字竖体，逐字竖向推进</title><path d="M102.36 27.24 L 107.64 27.24 L 107.64 26.16 L 102.36 26.16 Z M102.36 33.84 L 107.64 33.84 L 107.64 32.76 L 102.36 32.76 Z M102.36 29.22 L 103.44 29.22 L 103.44 27.24 L 102.36 27.24 Z M106.56 29.22 L 107.64 29.22 L 107.64 27.24 L 106.56 27.24 Z M102.36 32.76 L 103.44 32.76 L 103.44 30.3 L 102.36 30.3 Z M106.56 32.76 L 107.64 32.76 L 107.64 30.3 L 106.56 30.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_RIGHT#2:2" data-column="C_RIGHT" data-slot="2" data-token-ids="C_RIGHT#2" data-orientation="vertical-upright"><title>2｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M102.36 39.24 L 107.64 39.24 L 107.64 38.16 L 102.36 38.16 Z M102.36 42.3 L 107.64 42.3 L 107.64 41.22 L 102.36 41.22 Z M102.36 45.84 L 107.64 45.84 L 107.64 44.76 L 102.36 44.76 Z M106.56 41.22 L 107.64 41.22 L 107.64 39.24 L 106.56 39.24 Z M102.36 44.76 L 103.44 44.76 L 103.44 42.3 L 102.36 42.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_LEFT#0:0" data-column="C_LEFT" data-slot="0" data-token-ids="C_LEFT#0" data-orientation="cw"><title>/｜原文第1位｜顺时针转向 90°</title><path d="M91.276 15.36 L 98.956 19.92 L 98.524 20.64 L 90.844 16.08 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<text class="trace-tag digit-tag" x="109.3" y="23.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#1</text>
+<text class="trace-tag digit-tag" x="109.3" y="35.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#2</text>
+<text class="trace-tag digit-tag" x="109.3" y="47.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#3</text>
+<text class="trace-tag digit-tag" x="98.3" y="23.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#1</text><text class="turn-tag" x="99.306" y="16.86" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">↻90°</text>
+<path class="unselected-link" d="M105 18 C105 24 105 24 105 30" fill="none" stroke="#b91c1c" stroke-width="0.28" stroke-dasharray="1.1 0.75" opacity="0.85"/>
+<text class="unselected-label" x="105.8" y="24" font-size="1.55" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.5" paint-order="stroke">G_HIGH_20 未选·物理</text>
+<path class="unselected-link" d="M105 30 C105 36 105 36 105 42" fill="none" stroke="#b91c1c" stroke-width="0.28" stroke-dasharray="1.1 0.75" opacity="0.85"/>
+<text class="unselected-label" x="105.8" y="36" font-size="1.55" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.5" paint-order="stroke">G_LOW_02 未选·物理</text>
+<g class="rejected-ghost" data-group="G_HIGH_20">
+<path d="M98.88 15.24 L 104.16 15.24 L 104.16 14.16 L 98.88 14.16 Z M98.88 18.3 L 104.16 18.3 L 104.16 17.22 L 98.88 17.22 Z M98.88 21.84 L 104.16 21.84 L 104.16 20.76 L 98.88 20.76 Z M103.08 17.22 L 104.16 17.22 L 104.16 15.24 L 103.08 15.24 Z M98.88 20.76 L 99.96 20.76 L 99.96 18.3 L 98.88 18.3 Z M105.84 15.24 L 111.12 15.24 L 111.12 14.16 L 105.84 14.16 Z M105.84 21.84 L 111.12 21.84 L 111.12 20.76 L 105.84 20.76 Z M105.84 17.22 L 106.92 17.22 L 106.92 15.24 L 105.84 15.24 Z M110.04 17.22 L 111.12 17.22 L 111.12 15.24 L 110.04 15.24 Z M105.84 20.76 L 106.92 20.76 L 106.92 18.3 L 105.84 18.3 Z M110.04 20.76 L 111.12 20.76 L 111.12 18.3 L 110.04 18.3 Z" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-width="0.32" stroke-dasharray="1.2 0.7"/>
+<text x="98.88" y="13.36" font-size="1.7" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_HIGH_20 假设位置（拦截）</text>
+<circle cx="94.9" cy="18" r="1.1" fill="none" stroke="#dc2626" stroke-width="0.35"/>
+</g>
+</g>
+<text x="30" y="126" font-size="3.4" font-weight="700" fill="#1c1c1a">回查台账：两位数字原文位置、标点转向、未获选组</text>
+<text x="30" y="134.5" font-size="2.75" fill="#3f3f46"><tspan fill="#b91c1c" font-weight="700">未获选·物理拦截</tspan>　G_HIGH_20　C_RIGHT 原文[1–2] “20” 候选优先值 100；物理限制见 JSON/报告</text>
+<text x="30" y="139.05" font-size="2.75" fill="#3f3f46"><tspan fill="#b91c1c" font-weight="700">未获选·物理拦截</tspan>　G_LOW_02　C_RIGHT 原文[2–3] “02” 候选优先值 1；物理限制见 JSON/报告</text>
+<text x="30" y="143.6" font-size="2.75" fill="#3f3f46"><tspan fill="#9a3412" font-weight="700">转向</tspan>　标点 “/”　C_LEFT 原文第 1 位 → 字库指定转向 顺时针 90°（↻）</text>
+</svg></div>
+<details open><summary>干净竖排制版 SVG（仅墨迹与版框）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="302" viewBox="0 0 120 80" role="img" aria-label="馆藏标签竖排制版 SVG">
+<rect x="0" y="0" width="120" height="80" fill="#ffffff"/>
+<rect x="0" y="0" width="120" height="80" fill="none" stroke="#111111" stroke-width="0.25"/>
+<g class="ink-block" data-block-id="block:C_RIGHT#0:0" data-column="C_RIGHT" data-slot="0" data-token-ids="C_RIGHT#0" data-orientation="vertical-upright"><title>2｜原文第1位｜数字竖体，逐字竖向推进</title><path d="M102.36 15.24 L 107.64 15.24 L 107.64 14.16 L 102.36 14.16 Z M102.36 18.3 L 107.64 18.3 L 107.64 17.22 L 102.36 17.22 Z M102.36 21.84 L 107.64 21.84 L 107.64 20.76 L 102.36 20.76 Z M106.56 17.22 L 107.64 17.22 L 107.64 15.24 L 106.56 15.24 Z M102.36 20.76 L 103.44 20.76 L 103.44 18.3 L 102.36 18.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_RIGHT#1:1" data-column="C_RIGHT" data-slot="1" data-token-ids="C_RIGHT#1" data-orientation="vertical-upright"><title>0｜原文第2位｜数字竖体，逐字竖向推进</title><path d="M102.36 27.24 L 107.64 27.24 L 107.64 26.16 L 102.36 26.16 Z M102.36 33.84 L 107.64 33.84 L 107.64 32.76 L 102.36 32.76 Z M102.36 29.22 L 103.44 29.22 L 103.44 27.24 L 102.36 27.24 Z M106.56 29.22 L 107.64 29.22 L 107.64 27.24 L 106.56 27.24 Z M102.36 32.76 L 103.44 32.76 L 103.44 30.3 L 102.36 30.3 Z M106.56 32.76 L 107.64 32.76 L 107.64 30.3 L 106.56 30.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_RIGHT#2:2" data-column="C_RIGHT" data-slot="2" data-token-ids="C_RIGHT#2" data-orientation="vertical-upright"><title>2｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M102.36 39.24 L 107.64 39.24 L 107.64 38.16 L 102.36 38.16 Z M102.36 42.3 L 107.64 42.3 L 107.64 41.22 L 102.36 41.22 Z M102.36 45.84 L 107.64 45.84 L 107.64 44.76 L 102.36 44.76 Z M106.56 41.22 L 107.64 41.22 L 107.64 39.24 L 106.56 39.24 Z M102.36 44.76 L 103.44 44.76 L 103.44 42.3 L 102.36 42.3 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_LEFT#0:0" data-column="C_LEFT" data-slot="0" data-token-ids="C_LEFT#0" data-orientation="cw"><title>/｜原文第1位｜顺时针转向 90°</title><path d="M91.276 15.36 L 98.956 19.92 L 98.524 20.64 L 90.844 16.08 Z" fill="#24211d" fill-rule="nonzero"/></g>
+</svg></div></details>
+<details open><summary>原横排照常制版 SVG（横向字偶与候选范围）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="393" viewBox="0 0 120 104" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">核查三：高优先组省高度但横跨到隔壁标点 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_RIGHT · 原横排 202</text>
+<g transform="translate(14 28.8) scale(0.012 -0.012)"><g data-column="C_RIGHT" data-source-index="0" data-ch="2"><title>C_RIGHT 原文第 1 位「2」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="1" data-ch="0"><title>C_RIGHT 原文第 2 位「0」；横向字偶调整 -0.48mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(580 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="2" data-ch="2"><title>C_RIGHT 原文第 3 位「2」；横向字偶调整 -0.36mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(1170 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="17.72" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="24.68" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="31.76" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="14.4" height="12.04" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 32.44 V33.44 H28.4 V32.44" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="21.2" y="36.04" text-anchor="middle" font-size="2.25" fill="#b45309">G_HIGH_20 P100</text>
+</g><g class="original-group">
+<rect x="20.96" y="19.2" width="14.52" height="12.04" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M20.96 36.64 V37.64 H35.48 V36.64" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="28.22" y="40.24" text-anchor="middle" font-size="2.25" fill="#b45309">G_LOW_02 P1</text>
+</g>
+</g>
+<g>
+<text x="14" y="47" font-size="3.2" font-weight="700" fill="#1c1c1a">C_LEFT · 原横排 /</text>
+<g transform="translate(14 62.8) scale(0.012 -0.012)"><g data-column="C_LEFT" data-source-index="0" data-ch="/"><title>C_LEFT 原文第 1 位「/」；横向字偶调整 0mm</title><path d="M 90 98 L 470 738 L 530 702 L 150 62 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="17.72" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text>
+
+</g>
+</svg></div></details>
+</section>
+<section class="job">
+<header><h2>并列规则：同优先值按原文组起点选择</h2><span class="badge ok">竖排可行 · 优先值和 8</span></header>
+<p class="desc">G_EARLY_12 与 G_LATE_23 优先值均为 8；应按原文起点选择更靠左、更先出现的 G_EARLY_12。</p>
+<h3>给定整版与固定列</h3><table class="data"><thead><tr><th>列</th><th>列序</th><th>原文</th><th>x mm</th><th>y mm</th><th>列宽</th><th>列高</th></tr></thead><tbody><tr><td>C_TIE</td><td>右→左第 1</td><td>123</td><td>62.00</td><td>8.00</td><td>16.00</td><td>30.00</td></tr></tbody></table>
+<h3>无解/约束诊断</h3><p class="muted">所有硬约束通过：必选组保留、墨迹在整版与原列界内、相邻列无接触。</p>
+<h3>候选组裁决与未获选组</h3><table class="data"><thead><tr><th>组 ID</th><th>列</th><th>原文位置</th><th>数字</th><th>必选/优先</th><th>裁决</th><th>回查原因</th></tr></thead><tbody><tr>
+<td>G_EARLY_12</td>
+<td>C_TIE</td>
+<td>1–2</td>
+<td class="digits">12</td>
+<td>8</td>
+<td><span class="badge ok">已选</span></td>
+<td>候选组已选，优先值 8 计入总和。</td>
+</tr><tr>
+<td>G_LATE_23</td>
+<td>C_TIE</td>
+<td>2–3</td>
+<td class="digits">23</td>
+<td>8</td>
+<td><span class="badge warn">未获选：起点并列</span></td>
+<td>与已选组 G_EARLY_12 共用原文数字，且优先值总和并列；按原文组起点顺序选择起点更早的 G_EARLY_12。强制本组的最优优先值为 8。</td>
+</tr></tbody></table>
+<h3>两位数字原文位置、字偶与标点转向</h3><table class="data"><thead><tr><th>列</th><th>原文序号</th><th>字符</th><th>原横排起点 mm</th><th>横向字偶 mm</th><th>前进量 mm</th><th>竖向处理/转向</th><th>竖排落点</th></tr></thead><tbody><tr>
+<td>C_TIE</td><td>1</td><td class="digits">1</td>
+<td>0.00</td><td>0.00</td><td>4.96</td>
+<td>数字竖体正立</td><td>组 G_EARLY_12 共格 / 槽 1 / 墨迹中心 (70.00, 12.00)</td>
+</tr><tr>
+<td>C_TIE</td><td>2</td><td class="digits">2</td>
+<td>4.40</td><td>-0.56</td><td>4.96</td>
+<td>数字竖体正立</td><td>组 G_EARLY_12 共格 / 槽 1 / 墨迹中心 (70.00, 12.00)</td>
+</tr><tr>
+<td>C_TIE</td><td>3</td><td class="digits">3</td>
+<td>8.96</td><td>-0.40</td><td>4.96</td>
+<td>数字竖体正立</td><td>单字竖格 / 槽 2 / 墨迹中心 (70.00, 20.00)</td>
+</tr></tbody></table>
+<h3>矢量校样 SVG（含回查台账）</h3><div class="svg-frame proof"><svg xmlns="http://www.w3.org/2000/svg" width="622" height="511" viewBox="0 0 164.455 135.1" role="img" aria-label="馆藏标签竖排分组校样">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#1c1c1a">并列规则：同优先值按原文组起点选择</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">竖排分组校样 · 坐标单位 mm · 先最大化候选优先值，并列按原文组起点；虚线框为原列界</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="90" height="60" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="62" y="8" width="16" height="30" fill="#e7f0f7" fill-opacity="0.42" stroke="#356a8c" stroke-width="0.28" stroke-dasharray="1.5 0.9"/>
+<text x="62" y="6.6" font-size="2.55" fill="#356a8c">C_TIE · 右→左第 1 列 · 列高 30</text>
+<rect x="62" y="8" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/><rect x="62" y="16" width="16" height="8" fill="none" stroke="#d8e4ec" stroke-width="0.16"/>
+</g>
+<rect x="62.25" y="8.25" width="15.5" height="7.5" rx="0.9" fill="#16a34a" fill-opacity="0.10" stroke="#166534" stroke-width="0.32"/>
+<g class="ink-block" data-block-id="block:G_EARLY_12:0" data-column="C_TIE" data-slot="0" data-token-ids="C_TIE#0 C_TIE#1" data-group="G_EARLY_12" data-orientation="horizontal-pair"><title>G_EARLY_12｜12｜原文第1位、原文第2位｜横向字偶：1@1 字偶0mm；2@2 字偶-0.56mm</title><path d="M67.44 11.48 L 68.16 11.48 L 68.16 10.16 L 67.44 10.16 Z M67.44 13.84 L 68.16 13.84 L 68.16 12.2 L 67.44 12.2 Z M69.04 10.16 L 72.56 10.16 L 72.56 9.44 L 69.04 9.44 Z M69.04 12.2 L 72.56 12.2 L 72.56 11.48 L 69.04 11.48 Z M69.04 14.56 L 72.56 14.56 L 72.56 13.84 L 69.04 13.84 Z M71.84 11.48 L 72.56 11.48 L 72.56 10.16 L 71.84 10.16 Z M69.04 13.84 L 69.76 13.84 L 69.76 12.2 L 69.04 12.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_TIE#2:1" data-column="C_TIE" data-slot="1" data-token-ids="C_TIE#2" data-orientation="vertical-upright"><title>3｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M68.24 18.16 L 71.76 18.16 L 71.76 17.44 L 68.24 17.44 Z M68.24 20.2 L 71.76 20.2 L 71.76 19.48 L 68.24 19.48 Z M68.24 22.56 L 71.76 22.56 L 71.76 21.84 L 68.24 21.84 Z M71.04 19.48 L 71.76 19.48 L 71.76 18.16 L 71.04 18.16 Z M71.04 21.84 L 71.76 21.84 L 71.76 20.2 L 71.04 20.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<text class="trace-tag group-tag" x="62.8" y="9.55" font-size="1.55" fill="#166534" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_EARLY_12 [1·2]</text>
+<text class="trace-tag digit-tag" x="77.3" y="23.3" text-anchor="end" font-size="1.45" fill="#9a3412" stroke="#fffdf4" stroke-width="0.4" paint-order="stroke">#3</text>
+<path class="unselected-link" d="M70 12 C70 16 70 16 70 20" fill="none" stroke="#7c3aed" stroke-width="0.28" stroke-dasharray="1.1 0.75" opacity="0.85"/>
+<text class="unselected-label" x="70.8" y="16" font-size="1.55" fill="#7c3aed" stroke="#fffdf4" stroke-width="0.5" paint-order="stroke">G_LATE_23 未选</text>
+
+</g>
+<text x="30" y="106" font-size="3.4" font-weight="700" fill="#1c1c1a">回查台账：两位数字原文位置、标点转向、未获选组</text>
+<text x="30" y="114.5" font-size="2.75" fill="#3f3f46"><tspan fill="#15803d" font-weight="700">已选 +8</tspan>　G_EARLY_12　C_TIE 原文[1–2] “12” 候选优先值 8</text>
+<text x="30" y="119.05" font-size="2.75" fill="#3f3f46"><tspan fill="#a16207" font-weight="700">未获选·起点并列</tspan>　G_LATE_23　C_TIE 原文[2–3] “23” 候选优先值 8；争用 G_EARLY_12</text>
+</svg></div>
+<details open><summary>干净竖排制版 SVG（仅墨迹与版框）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="340" height="227" viewBox="0 0 90 60" role="img" aria-label="馆藏标签竖排制版 SVG">
+<rect x="0" y="0" width="90" height="60" fill="#ffffff"/>
+<rect x="0" y="0" width="90" height="60" fill="none" stroke="#111111" stroke-width="0.25"/>
+<g class="ink-block" data-block-id="block:G_EARLY_12:0" data-column="C_TIE" data-slot="0" data-token-ids="C_TIE#0 C_TIE#1" data-group="G_EARLY_12" data-orientation="horizontal-pair"><title>G_EARLY_12｜12｜原文第1位、原文第2位｜横向字偶：1@1 字偶0mm；2@2 字偶-0.56mm</title><path d="M67.44 11.48 L 68.16 11.48 L 68.16 10.16 L 67.44 10.16 Z M67.44 13.84 L 68.16 13.84 L 68.16 12.2 L 67.44 12.2 Z M69.04 10.16 L 72.56 10.16 L 72.56 9.44 L 69.04 9.44 Z M69.04 12.2 L 72.56 12.2 L 72.56 11.48 L 69.04 11.48 Z M69.04 14.56 L 72.56 14.56 L 72.56 13.84 L 69.04 13.84 Z M71.84 11.48 L 72.56 11.48 L 72.56 10.16 L 71.84 10.16 Z M69.04 13.84 L 69.76 13.84 L 69.76 12.2 L 69.04 12.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+<g class="ink-block" data-block-id="block:C_TIE#2:1" data-column="C_TIE" data-slot="1" data-token-ids="C_TIE#2" data-orientation="vertical-upright"><title>3｜原文第3位｜数字竖体，逐字竖向推进</title><path d="M68.24 18.16 L 71.76 18.16 L 71.76 17.44 L 68.24 17.44 Z M68.24 20.2 L 71.76 20.2 L 71.76 19.48 L 68.24 19.48 Z M68.24 22.56 L 71.76 22.56 L 71.76 21.84 L 68.24 21.84 Z M71.04 19.48 L 71.76 19.48 L 71.76 18.16 L 71.04 18.16 Z M71.04 21.84 L 71.76 21.84 L 71.76 20.2 L 71.04 20.2 Z" fill="#24211d" fill-rule="nonzero"/></g>
+</svg></div></details>
+<details open><summary>原横排照常制版 SVG（横向字偶与候选范围）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="265" viewBox="0 0 120 70" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">并列规则：同优先值按原文组起点选择 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_TIE · 原横排 123</text>
+<g transform="translate(14 25.2) scale(0.008 -0.008)"><g data-column="C_TIE" data-source-index="0" data-ch="1"><title>C_TIE 原文第 1 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_TIE" data-source-index="1" data-ch="2"><title>C_TIE 原文第 2 位「2」；横向字偶调整 -0.56mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(550 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_TIE" data-source-index="2" data-ch="3"><title>C_TIE 原文第 3 位「3」；横向字偶调整 -0.4mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(1120 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="16.48" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="20.88" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="25.44" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="9.36" height="7.96" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 28.36 V29.36 H23.36 V28.36" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="18.68" y="31.96" text-anchor="middle" font-size="2.25" fill="#b45309">G_EARLY_12 P8</text>
+</g><g class="original-group">
+<rect x="18.4" y="19.2" width="9.52" height="7.96" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M18.4 32.56 V33.56 H27.92 V32.56" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="23.16" y="36.16" text-anchor="middle" font-size="2.25" fill="#b45309">G_LATE_23 P8</text>
+</g>
+</g>
+</svg></div></details>
+</section>
+<section class="job">
+<header><h2>无解诊断 A：两个必选组在三位数中互相妨碍</h2><span class="badge bad">竖排无解 · mandatory-group-conflict</span></header>
+<p class="desc">G_REQ_12 与 G_REQ_23 都标记必须成组并共用数字 2；求解器应指出互相妨碍的原文组和字符，同时仍输出原横排。</p>
+<h3>给定整版与固定列</h3><table class="data"><thead><tr><th>列</th><th>列序</th><th>原文</th><th>x mm</th><th>y mm</th><th>列宽</th><th>列高</th></tr></thead><tbody><tr><td>C_CONFLICT</td><td>右→左第 1</td><td>123</td><td>62.00</td><td>8.00</td><td>16.00</td><td>30.00</td></tr></tbody></table>
+<h3>无解/约束诊断</h3><ul class="diagnostics"><li><code>mutually-obstructing-required-groups</code> 无解：必选 组 G_REQ_12（C_CONFLICT 原文第 1–2 位「12」，必须成组） 与 组 G_REQ_23（C_CONFLICT 原文第 2–3 位「23」，必须成组） 共用 C_CONFLICT 原文第 2 位「2」；每个字符最多属于一组，两个原文组互相妨碍。</li></ul>
+<h3>候选组裁决与未获选组</h3><table class="data"><thead><tr><th>组 ID</th><th>列</th><th>原文位置</th><th>数字</th><th>必选/优先</th><th>裁决</th><th>回查原因</th></tr></thead><tbody><tr>
+<td>G_REQ_12</td>
+<td>C_CONFLICT</td>
+<td>1–2</td>
+<td class="digits">12</td>
+<td>必须成组</td>
+<td><span class="badge warn">—</span></td>
+<td>无解：必选 组 G_REQ_12（C_CONFLICT 原文第 1–2 位「12」，必须成组） 与 组 G_REQ_23（C_CONFLICT 原文第 2–3 位「23」，必须成组） 共用 C_CONFLICT 原文第 2 位「2」；每个字符最多属于一组，两个原文组互相妨碍。</td>
+</tr><tr>
+<td>G_REQ_23</td>
+<td>C_CONFLICT</td>
+<td>2–3</td>
+<td class="digits">23</td>
+<td>必须成组</td>
+<td><span class="badge warn">—</span></td>
+<td>无解：必选 组 G_REQ_12（C_CONFLICT 原文第 1–2 位「12」，必须成组） 与 组 G_REQ_23（C_CONFLICT 原文第 2–3 位「23」，必须成组） 共用 C_CONFLICT 原文第 2 位「2」；每个字符最多属于一组，两个原文组互相妨碍。</td>
+</tr></tbody></table>
+<h3>两位数字原文位置、字偶与标点转向</h3><table class="data"><thead><tr><th>列</th><th>原文序号</th><th>字符</th><th>原横排起点 mm</th><th>横向字偶 mm</th><th>前进量 mm</th><th>竖向处理/转向</th><th>竖排落点</th></tr></thead><tbody><tr>
+<td>C_CONFLICT</td><td>1</td><td class="digits">1</td>
+<td>0.00</td><td>0.00</td><td>4.96</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_CONFLICT</td><td>2</td><td class="digits">2</td>
+<td>4.40</td><td>-0.56</td><td>4.96</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_CONFLICT</td><td>3</td><td class="digits">3</td>
+<td>8.96</td><td>-0.40</td><td>4.96</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr></tbody></table>
+<h3>矢量校样 SVG（含回查台账）</h3><div class="svg-frame proof"><svg xmlns="http://www.w3.org/2000/svg" width="718" height="533" viewBox="0 0 190 140.9" role="img" aria-label="无解诊断 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#7f1d1d">无解诊断 A：两个必选组在三位数中互相妨碍 · 竖排无解诊断</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">红色虚线为被物理/组冲突拦截的假设组；原横排仍可按 renderHorizontalSvg 照常制版</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="90" height="60" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="62" y="8" width="16" height="30" fill="#fef2f2" fill-opacity="0.55" stroke="#b91c1c" stroke-width="0.3" stroke-dasharray="1.5 0.9"/>
+<text x="62" y="6.6" font-size="2.55" fill="#991b1b">C_CONFLICT · 原列界 16×30</text>
+</g>
+<g class="rejected-ghost" data-group="G_REQ_12">
+<path d="M67.44 11.48 L 68.16 11.48 L 68.16 10.16 L 67.44 10.16 Z M67.44 13.84 L 68.16 13.84 L 68.16 12.2 L 67.44 12.2 Z M69.04 10.16 L 72.56 10.16 L 72.56 9.44 L 69.04 9.44 Z M69.04 12.2 L 72.56 12.2 L 72.56 11.48 L 69.04 11.48 Z M69.04 14.56 L 72.56 14.56 L 72.56 13.84 L 69.04 13.84 Z M71.84 11.48 L 72.56 11.48 L 72.56 10.16 L 71.84 10.16 Z M69.04 13.84 L 69.76 13.84 L 69.76 12.2 L 69.04 12.2 Z" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-width="0.32" stroke-dasharray="1.2 0.7"/>
+<text x="67.44" y="8.64" font-size="1.7" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_REQ_12 假设位置（拦截）</text>
+
+</g>
+</g>
+<text x="30" y="107" font-size="3.4" font-weight="700" fill="#7f1d1d">互相妨碍的原文组与物理限制</text>
+<text x="30" y="116" font-size="2.8" fill="#7f1d1d">无解：必选 组 G_REQ_12（C_CONFLICT 原文第 1–2 位「12」，必须成组） 与 组 G_REQ_23（C_CONFLICT 原文</text>
+<text x="30" y="120.3" font-size="2.8" fill="#7f1d1d">第 2–3 位「23」，必须成组） 共用 C_CONFLICT 原文第 2 位「2」；每个字符最多属于一组，两个原文组互相妨碍</text>
+<text x="30" y="124.6" font-size="2.8" fill="#7f1d1d">。</text>
+</svg></div>
+
+<details open><summary>原横排照常制版 SVG（横向字偶与候选范围）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="265" viewBox="0 0 120 70" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">无解诊断 A：两个必选组在三位数中互相妨碍 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_CONFLICT · 原横排 123</text>
+<g transform="translate(14 25.2) scale(0.008 -0.008)"><g data-column="C_CONFLICT" data-source-index="0" data-ch="1"><title>C_CONFLICT 原文第 1 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_CONFLICT" data-source-index="1" data-ch="2"><title>C_CONFLICT 原文第 2 位「2」；横向字偶调整 -0.56mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(550 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_CONFLICT" data-source-index="2" data-ch="3"><title>C_CONFLICT 原文第 3 位「3」；横向字偶调整 -0.4mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(1120 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="16.48" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="20.88" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="25.44" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="9.36" height="7.96" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 28.36 V29.36 H23.36 V28.36" fill="none" stroke="#166534" stroke-width="0.28"/>
+<text x="18.68" y="31.96" text-anchor="middle" font-size="2.25" fill="#166534">G_REQ_12 必选</text>
+</g><g class="original-group">
+<rect x="18.4" y="19.2" width="9.52" height="7.96" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M18.4 32.56 V33.56 H27.92 V32.56" fill="none" stroke="#166534" stroke-width="0.28"/>
+<text x="23.16" y="36.16" text-anchor="middle" font-size="2.25" fill="#166534">G_REQ_23 必选</text>
+</g>
+</g>
+</svg></div></details>
+</section>
+<section class="job">
+<header><h2>无解诊断 B：列尾必选组既需省高度又横跨标点</h2><span class="badge bad">竖排无解 · no-feasible-layout</span></header>
+<p class="desc">右列 2020 的列高使尾组 G_TAIL_20 必须成组；但该组横排越界并与左列第三槽旋转标点 “/” 相碰，故竖排无解。</p>
+<h3>给定整版与固定列</h3><table class="data"><thead><tr><th>列</th><th>列序</th><th>原文</th><th>x mm</th><th>y mm</th><th>列宽</th><th>列高</th></tr></thead><tbody><tr><td>C_RIGHT</td><td>右→左第 1</td><td>2020</td><td>100.00</td><td>12.00</td><td>10.00</td><td>34.00</td></tr><tr><td>C_LEFT</td><td>右→左第 2</td><td>11/</td><td>90.80</td><td>12.00</td><td>8.20</td><td>52.00</td></tr></tbody></table>
+<h3>无解/约束诊断</h3><ul class="diagnostics"><li><code>ink-outside-column</code> 物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。</li><li><code>ink-outside-column</code> 物理限制：组 G_EARLY_20（C_RIGHT 原文第 1–2 位「20」，优先值 5） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。</li><li><code>cross-column-ink-contact</code> 物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组）（列 C_RIGHT，竖格槽位 ，原文位置 3–4） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 3 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。</li></ul>
+<h3>候选组裁决与未获选组</h3><table class="data"><thead><tr><th>组 ID</th><th>列</th><th>原文位置</th><th>数字</th><th>必选/优先</th><th>裁决</th><th>回查原因</th></tr></thead><tbody><tr>
+<td>G_EARLY_20</td>
+<td>C_RIGHT</td>
+<td>1–2</td>
+<td class="digits">20</td>
+<td>5</td>
+<td><span class="badge warn">—</span></td>
+<td>物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_EARLY_20（C_RIGHT 原文第 1–2 位「20」，优先值 5） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组）（列 C_RIGHT，竖格槽位 ，原文位置 3–4） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 3 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。</td>
+</tr><tr>
+<td>G_TAIL_20</td>
+<td>C_RIGHT</td>
+<td>3–4</td>
+<td class="digits">20</td>
+<td>必须成组</td>
+<td><span class="badge warn">—</span></td>
+<td>物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_EARLY_20（C_RIGHT 原文第 1–2 位「20」，优先值 5） 的实际墨迹越过原列界 C_RIGHT=[x 100.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。 物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组）（列 C_RIGHT，竖格槽位 ，原文位置 3–4） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 3 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能同时保住该组和相邻列墨迹。</td>
+</tr></tbody></table>
+<h3>两位数字原文位置、字偶与标点转向</h3><table class="data"><thead><tr><th>列</th><th>原文序号</th><th>字符</th><th>原横排起点 mm</th><th>横向字偶 mm</th><th>前进量 mm</th><th>竖向处理/转向</th><th>竖排落点</th></tr></thead><tbody><tr>
+<td>C_RIGHT</td><td>1</td><td class="digits">2</td>
+<td>0.00</td><td>0.00</td><td>7.44</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_RIGHT</td><td>2</td><td class="digits">0</td>
+<td>6.96</td><td>-0.48</td><td>7.44</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_RIGHT</td><td>3</td><td class="digits">2</td>
+<td>14.04</td><td>-0.36</td><td>7.44</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_RIGHT</td><td>4</td><td class="digits">0</td>
+<td>21.00</td><td>-0.48</td><td>7.44</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_LEFT</td><td>1</td><td class="digits">1</td>
+<td>0.00</td><td>0.00</td><td>7.44</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_LEFT</td><td>2</td><td class="digits">1</td>
+<td>7.44</td><td>0.00</td><td>7.44</td>
+<td>数字竖体正立</td><td>未进入可行竖排（无解诊断）</td>
+</tr><tr>
+<td>C_LEFT</td><td>3</td><td class="digits">/</td>
+<td>14.88</td><td>0.00</td><td>7.44</td>
+<td>顺时针 90°</td><td>未进入可行竖排（无解诊断）</td>
+</tr></tbody></table>
+<h3>矢量校样 SVG（含回查台账）</h3><div class="svg-frame proof"><svg xmlns="http://www.w3.org/2000/svg" width="718" height="673" viewBox="0 0 190 178.1" role="img" aria-label="无解诊断 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="30" y="17" font-size="5.2" font-weight="700" fill="#7f1d1d">无解诊断 B：列尾必选组既需省高度又横跨标点 · 竖排无解诊断</text>
+<text x="30" y="25.5" font-size="2.7" fill="#666666">红色虚线为被物理/组冲突拦截的假设组；原横排仍可按 renderHorizontalSvg 照常制版</text>
+<g transform="translate(30 36)">
+<rect x="0" y="0" width="120" height="80" fill="#ffffff" stroke="#1c1c1a" stroke-width="0.38"/>
+<g class="column-guide">
+<rect x="100" y="12" width="10" height="34" fill="#fef2f2" fill-opacity="0.55" stroke="#b91c1c" stroke-width="0.3" stroke-dasharray="1.5 0.9"/>
+<text x="100" y="10.6" font-size="2.55" fill="#991b1b">C_RIGHT · 原列界 10×34</text>
+</g>
+<g class="column-guide">
+<rect x="90.8" y="12" width="8.2" height="52" fill="#fef2f2" fill-opacity="0.55" stroke="#b91c1c" stroke-width="0.3" stroke-dasharray="1.5 0.9"/>
+<text x="90.8" y="10.6" font-size="2.55" fill="#991b1b">C_LEFT · 原列界 8.2×52</text>
+</g>
+<g class="rejected-ghost" data-group="G_EARLY_20">
+<path d="M98.88 15.24 L 104.16 15.24 L 104.16 14.16 L 98.88 14.16 Z M98.88 18.3 L 104.16 18.3 L 104.16 17.22 L 98.88 17.22 Z M98.88 21.84 L 104.16 21.84 L 104.16 20.76 L 98.88 20.76 Z M103.08 17.22 L 104.16 17.22 L 104.16 15.24 L 103.08 15.24 Z M98.88 20.76 L 99.96 20.76 L 99.96 18.3 L 98.88 18.3 Z M105.84 15.24 L 111.12 15.24 L 111.12 14.16 L 105.84 14.16 Z M105.84 21.84 L 111.12 21.84 L 111.12 20.76 L 105.84 20.76 Z M105.84 17.22 L 106.92 17.22 L 106.92 15.24 L 105.84 15.24 Z M110.04 17.22 L 111.12 17.22 L 111.12 15.24 L 110.04 15.24 Z M105.84 20.76 L 106.92 20.76 L 106.92 18.3 L 105.84 18.3 Z M110.04 20.76 L 111.12 20.76 L 111.12 18.3 L 110.04 18.3 Z" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-width="0.32" stroke-dasharray="1.2 0.7"/>
+<text x="98.88" y="13.36" font-size="1.7" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_EARLY_20 假设位置（拦截）</text>
+
+</g>
+<g class="rejected-ghost" data-group="G_TAIL_20">
+<path d="M98.88 39.24 L 104.16 39.24 L 104.16 38.16 L 98.88 38.16 Z M98.88 42.3 L 104.16 42.3 L 104.16 41.22 L 98.88 41.22 Z M98.88 45.84 L 104.16 45.84 L 104.16 44.76 L 98.88 44.76 Z M103.08 41.22 L 104.16 41.22 L 104.16 39.24 L 103.08 39.24 Z M98.88 44.76 L 99.96 44.76 L 99.96 42.3 L 98.88 42.3 Z M105.84 39.24 L 111.12 39.24 L 111.12 38.16 L 105.84 38.16 Z M105.84 45.84 L 111.12 45.84 L 111.12 44.76 L 105.84 44.76 Z M105.84 41.22 L 106.92 41.22 L 106.92 39.24 L 105.84 39.24 Z M110.04 41.22 L 111.12 41.22 L 111.12 39.24 L 110.04 39.24 Z M105.84 44.76 L 106.92 44.76 L 106.92 42.3 L 105.84 42.3 Z M110.04 44.76 L 111.12 44.76 L 111.12 42.3 L 110.04 42.3 Z" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-width="0.32" stroke-dasharray="1.2 0.7"/>
+<text x="98.88" y="37.36" font-size="1.7" fill="#b91c1c" stroke="#fffdf4" stroke-width="0.45" paint-order="stroke">G_TAIL_20 假设位置（拦截）</text>
+
+</g>
+</g>
+<text x="30" y="127" font-size="3.4" font-weight="700" fill="#7f1d1d">互相妨碍的原文组与物理限制</text>
+<text x="30" y="136" font-size="2.8" fill="#7f1d1d">物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组） 的实际墨迹越过原列界 C_RIGHT=[x 100.</text>
+<text x="30" y="140.3" font-size="2.8" fill="#7f1d1d">00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。</text>
+<text x="30" y="144.6" font-size="2.8" fill="#7f1d1d">物理限制：组 G_EARLY_20（C_RIGHT 原文第 1–2 位「20」，优先值 5） 的实际墨迹越过原列界 C_RIGHT=[x 100</text>
+<text x="30" y="148.9" font-size="2.8" fill="#7f1d1d">.00, y 12.00, 宽 10.00, 高 34.00]mm；左溢 1.12mm、右溢 1.12mm。</text>
+<text x="30" y="153.2" font-size="2.8" fill="#7f1d1d">物理限制：组 G_TAIL_20（C_RIGHT 原文第 3–4 位「20」，必须成组）（列 C_RIGHT，竖格槽位 ，原文位置 3–4</text>
+<text x="30" y="157.5" font-size="2.8" fill="#7f1d1d">） 与相邻列的 标点/字符「/」（列 C_LEFT 原文第 3 位，字库转向 顺时针 90°） 实际轮廓相碰；给定列距下不能</text>
+<text x="30" y="161.8" font-size="2.8" fill="#7f1d1d">同时保住该组和相邻列墨迹。</text>
+</svg></div>
+
+<details open><summary>原横排照常制版 SVG（横向字偶与候选范围）</summary><div class="svg-frame"><svg xmlns="http://www.w3.org/2000/svg" width="454" height="393" viewBox="0 0 120 104" role="img" aria-label="原横排制版 SVG">
+<rect width="100%" height="100%" fill="#fffdf4"/>
+<text x="14" y="11" font-size="4.2" font-weight="700" fill="#1c1c1a">无解诊断 B：列尾必选组既需省高度又横跨标点 · 原横排照常制版（保留横向字偶与候选范围重合）</text>
+<g>
+<text x="14" y="13" font-size="3.2" font-weight="700" fill="#1c1c1a">C_RIGHT · 原横排 2020</text>
+<g transform="translate(14 28.8) scale(0.012 -0.012)"><g data-column="C_RIGHT" data-source-index="0" data-ch="2"><title>C_RIGHT 原文第 1 位「2」；横向字偶调整 0mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="1" data-ch="0"><title>C_RIGHT 原文第 2 位「0」；横向字偶调整 -0.48mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(580 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="2" data-ch="2"><title>C_RIGHT 原文第 3 位「2」；横向字偶调整 -0.36mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 355 L 520 355 L 520 445 L 80 445 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z" transform="translate(1170 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_RIGHT" data-source-index="3" data-ch="0"><title>C_RIGHT 原文第 4 位「0」；横向字偶调整 -0.48mm</title><path d="M 80 610 L 520 610 L 520 700 L 80 700 Z M 80 60 L 520 60 L 520 150 L 80 150 Z M 80 445 L 170 445 L 170 610 L 80 610 Z M 430 445 L 520 445 L 520 610 L 430 610 Z M 80 150 L 170 150 L 170 355 L 80 355 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(1750 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="17.72" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="24.68" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="31.76" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text><text x="38.72" y="16.8" text-anchor="middle" font-size="1.7" fill="#6b7280">4</text>
+<g class="original-group">
+<rect x="14" y="19.2" width="14.4" height="12.04" fill="#b45309" fill-opacity="0.08" stroke="#b45309" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M14 32.44 V33.44 H28.4 V32.44" fill="none" stroke="#b45309" stroke-width="0.28"/>
+<text x="21.2" y="36.04" text-anchor="middle" font-size="2.25" fill="#b45309">G_EARLY_20 P5</text>
+</g><g class="original-group">
+<rect x="28.04" y="19.2" width="14.4" height="12.04" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="0.22" stroke-dasharray="1 0.6"/>
+<path d="M28.04 36.64 V37.64 H42.44 V36.64" fill="none" stroke="#166534" stroke-width="0.28"/>
+<text x="35.24" y="40.24" text-anchor="middle" font-size="2.25" fill="#166534">G_TAIL_20 必选</text>
+</g>
+</g>
+<g>
+<text x="14" y="47" font-size="3.2" font-weight="700" fill="#1c1c1a">C_LEFT · 原横排 11/</text>
+<g transform="translate(14 62.8) scale(0.012 -0.012)"><g data-column="C_LEFT" data-source-index="0" data-ch="1"><title>C_LEFT 原文第 1 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(0 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_LEFT" data-source-index="1" data-ch="1"><title>C_LEFT 原文第 2 位「1」；横向字偶调整 0mm</title><path d="M 430 445 L 520 445 L 520 610 L 430 610 Z M 430 150 L 520 150 L 520 355 L 430 355 Z" transform="translate(620 0)" fill="#24211d" fill-rule="evenodd"/></g><g data-column="C_LEFT" data-source-index="2" data-ch="/"><title>C_LEFT 原文第 3 位「/」；横向字偶调整 0mm</title><path d="M 90 98 L 470 738 L 530 702 L 150 62 Z" transform="translate(1240 0)" fill="#24211d" fill-rule="evenodd"/></g></g>
+<text x="17.72" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">1</text><text x="25.16" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">2</text><text x="32.6" y="50.8" text-anchor="middle" font-size="1.7" fill="#6b7280">3</text>
+
+</g>
+</svg></div></details>
+</section></div>
+</main></body></html>
