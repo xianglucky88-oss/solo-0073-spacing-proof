@@ -57,6 +57,15 @@ button,input,select,textarea {
 input[type=number] {
   width: 4.5ch;
 }
+input[name=measure] {
+  width: 6ch;
+}
+small {
+  display: block;
+  margin-top: .3rem;
+  color: #6d594a;
+  font-size: .8rem;
+}
 input[type=file] {
   max-width: 14rem;
 }
@@ -64,8 +73,12 @@ button[type=submit] {
   background: #713e29;
   color: #fff8e7;
 }
-button: disabled {
+button:disabled {
   opacity: .55;
+}
+input:disabled {
+  opacity: .45;
+  background: #ece3d0;
 }
 #sheet {
   background: #fffdf4;

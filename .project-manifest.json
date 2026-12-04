@@ -67,6 +67,33 @@
       ]
     },
     {
+      "id": "typecase/tokenize.js",
+      "path": "typecase/tokenize.js",
+      "symbols": [
+        "tokenize",
+        "prepareSection",
+        "SOFT_BREAK"
+      ]
+    },
+    {
+      "id": "typecase/ink.js",
+      "path": "typecase/ink.js",
+      "symbols": [
+        "makeInkCache",
+        "rowInk",
+        "lineInkBox",
+        "inkFits",
+        "rowsTouch"
+      ]
+    },
+    {
+      "id": "typecase/reflow.js",
+      "path": "typecase/reflow.js",
+      "symbols": [
+        "reflow"
+      ]
+    },
+    {
       "id": "typecase/collisions.js",
       "path": "typecase/collisions.js",
       "symbols": [
@@ -215,6 +242,30 @@
         "typecase/guides-svg.js",
         "typecase/path-svg.js",
         "typecase/proof-svg.js"
+      ]
+    },
+    {
+      "id": "reflow",
+      "name": "固定栏宽重排",
+      "entry": "浏览器中的「固定栏宽重排」流程",
+      "success": "按版心宽度与固定基线步距软换行，墨迹与前进量共同判容，行间墨迹不碰",
+      "failure": "区分不可断文字超栏、超出五行与宽度足够但行间碰撞，且保留上一版可印 SVG",
+      "verification": "node tools/reflow-check.js",
+      "steps": [
+        "typecase/tokenize.js (tokenize, prepareSection)",
+        "typecase/position.js (placeLine)",
+        "typecase/align.js (alignLine)",
+        "typecase/ink.js (inkFits, rowsTouch)",
+        "typecase/reflow.js (reflow)",
+        "typecase/layout.js (layout)"
+      ],
+      "module_ids": [
+        "typecase/tokenize.js",
+        "typecase/position.js",
+        "typecase/align.js",
+        "typecase/ink.js",
+        "typecase/reflow.js",
+        "typecase/layout.js"
       ]
     }
   ],
