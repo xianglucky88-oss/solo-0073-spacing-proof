@@ -23,7 +23,45 @@ TO VA</textarea></label>
 <div class="table">
 <table>
 <thead><tr><th>行</th><th>输入</th><th>起点</th><th>字偶调整</th><th>前进量</th></tr></thead>
-<tbody id="run"></tbody></table></div></section></aside></main>
+<tbody id="run"></tbody></table></div></section></aside>
+<section id="merge-lab" class="merge-lab">
+<h2>字偶合并台</h2>
+<p class="merge-intro">把逐字手调字偶并入「字模侧类别 × 类对共享偏移」：先最少普通例外（例外只保留原偏移），再最少相对原表的总改变量，并列按输入次序。锁定手调（含显式零）不可改；保护条件无法兼顾时保留原校样并列出冲突字偶与印宽。</p>
+<div class="merge-controls">
+<button type="button" id="merge-demo">载入复查案例</button>
+<button type="button" id="merge-conflict">载入冲突案例</button>
+<label>合并案例 JSON <input id="merge-upload" type="file" accept=".json"></label>
+<label><input id="merge-mode" type="checkbox" checked> 用发布合并表</label>
+<label><input id="merge-guides" type="checkbox" checked> 显示基线</label>
+<button type="button" id="merge-save" disabled>下载合并校样 SVG</button>
+</div>
+<p id="merge-status" role="status"></p>
+<ul id="merge-conflicts" class="merge-conflicts" hidden></ul>
+<div class="merge-grid">
+<div class="merge-proof-col">
+<h3>合并校样 <span id="merge-mode-tag" class="mode-tag"></span></h3>
+<div id="merge-sheet" class="sheet merge-sheet"></div>
+<p id="merge-contacts" class="merge-contacts"></p>
+</div>
+<div class="merge-plan-col">
+<h3>选中的类别归属与共享偏移</h3>
+<div id="merge-plan" class="merge-plan"></div>
+</div>
+</div>
+<h3>字偶生效谱系（本字偶生效 / 被例外遮住 / 自身改动）</h3>
+<div class="table merge-table">
+<table>
+<thead><tr><th>行</th><th>字偶</th><th>原偏移</th><th>发布偏移</th><th>改变</th><th>来源</th><th>类对 / 遮住说明</th></tr></thead>
+<tbody id="merge-edges"></tbody>
+</table></div>
+<h3>字形位置与前文推移（字体单位）</h3>
+<div class="table merge-table">
+<table>
+<thead><tr><th>行</th><th>字</th><th>旧起点</th><th>新起点</th><th>位移</th><th>左缘调整 旧→新</th></tr></thead>
+<tbody id="merge-tokens"></tbody>
+</table></div>
+</section>
+</main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

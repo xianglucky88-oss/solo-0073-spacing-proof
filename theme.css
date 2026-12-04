@@ -127,3 +127,189 @@ li {
     font-size: 2.3rem;
   }
 }
+
+/* 字偶合并台 */
+.merge-lab {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid #cabda4;
+}
+.merge-intro {
+  color: #6d594a;
+  max-width: 92ch;
+  line-height: 1.6;
+}
+.merge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem;
+  margin: .8rem 0;
+}
+.merge-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .95rem;
+}
+#merge-status {
+  min-height: 1.4em;
+  color: #713e29;
+  font-weight: 600;
+}
+.merge-conflicts {
+  border: 1px solid #b5482f;
+  background: #fbe9e2;
+  border-radius: 4px;
+  padding: .7rem 1rem .7rem 2.2rem;
+  margin: .6rem 0 1rem;
+  list-style: none;
+}
+.merge-conflicts li {
+  color: #8a2c18;
+  margin: .3rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+  list-style: none;
+}
+.merge-conflicts li::before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+}
+.merge-contacts {
+  margin: .5rem .2rem 0;
+  font-size: .86rem;
+  color: #5c4d38;
+}
+.merge-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.4rem;
+  align-items: start;
+}
+.merge-sheet {
+  max-height: 420px;
+}
+.mode-tag {
+  font-size: .8rem;
+  font-weight: 400;
+  color: #fff8e7;
+  background: #713e29;
+  border-radius: 999px;
+  padding: .1rem .6rem;
+  vertical-align: middle;
+}
+.merge-plan {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid #d4c6ac;
+  border-radius: 4px;
+  background: #fffdf4;
+  padding: .6rem .8rem;
+  font-size: .9rem;
+}
+.plan-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .6rem;
+}
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: .12rem .62rem;
+  font-size: .82rem;
+  border: 1px solid #ae9d80;
+  background: #fff8e7;
+  white-space: nowrap;
+}
+.chip-class { background: #e7efe4; border-color: #7d9b72; color: #33502b; }
+.chip-exc { background: #fdeed3; border-color: #c08a3e; color: #7a4d12; }
+.chip-lock { background: #e7e9f2; border-color: #6d78a8; color: #2f3a6b; }
+.chip-change { background: #f3e7e2; border-color: #b07a66; color: #6b3320; }
+.badge-class { background: #e7efe4; color: #33502b; border-color: #7d9b72; }
+.badge-exc { background: #fdeed3; color: #7a4d12; border-color: #c08a3e; }
+.badge-lock { background: #e7e9f2; color: #2f3a6b; border-color: #6d78a8; }
+.badge-old { background: #efe9da; color: #5c4d38; }
+.badge-none { background: #f1f1f1; color: #666; }
+.merge-plan details {
+  margin: .5rem 0;
+}
+.merge-plan summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #5a3a28;
+}
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: .4rem;
+  font-size: .84rem;
+}
+.mini-table th, .mini-table td {
+  padding: .24rem .3rem;
+  border-bottom: 1px solid #e0d5bd;
+  text-align: left;
+  vertical-align: top;
+}
+.mini-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.member-chip {
+  display: inline-block;
+  margin: .1rem .25rem .1rem 0;
+  padding: .05rem .4rem;
+  border-radius: 3px;
+  background: #f4edda;
+  border: 1px solid #d4c6ac;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.member-chip.m-exc { background: #fdeed3; border-color: #c08a3e; }
+.member-chip.m-lock { background: #e7e9f2; border-color: #6d78a8; }
+.protect-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6rem;
+  margin-top: .5rem;
+}
+.protect-lists h4 {
+  margin: .3rem 0;
+  font-size: .9rem;
+}
+.protect-item {
+  margin: .25rem 0;
+}
+.plan-empty {
+  color: #8a6f52;
+  font-size: .88rem;
+}
+.merge-table {
+  max-height: 22rem;
+}
+.merge-table td, .merge-table th {
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+.merge-table tr.token-pushed td {
+  background: #fbf3df;
+}
+.mask-note {
+  color: #8a2c18;
+}
+.merge-data-only {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .85rem;
+  margin: 0;
+}
+.sheet-error {
+  color: #8a2c18;
+}
+@media(max-width:900px) {
+  .merge-grid, .protect-lists {
+    grid-template-columns: 1fr;
+  }
+}

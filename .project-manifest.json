@@ -114,6 +114,30 @@
       "symbols": [
         "proofSvg"
       ]
+    },
+    {
+      "id": "typecase/merge.js",
+      "path": "typecase/merge.js",
+      "symbols": [
+        "normalizeMergeCase",
+        "solveMerge",
+        "kerningLookup",
+        "traceProof",
+        "diagnoseMerge",
+        "solutionToJSON"
+      ]
+    },
+    {
+      "id": "typecase/merge-case.js",
+      "path": "typecase/merge-case.js",
+      "symbols": [
+        "mergeCase",
+        "mergeFontDocument",
+        "mergeConflictCase",
+        "mergeTinyConflictCase",
+        "mergeWidthChoiceCase",
+        "mergeOldPairs"
+      ]
     }
   ],
   "workflows": [
@@ -216,6 +240,28 @@
         "typecase/path-svg.js",
         "typecase/proof-svg.js"
       ]
+    },
+    {
+      "id": "merge",
+      "name": "合并逐字字偶",
+      "entry": "浏览器中的「字偶合并台」流程",
+      "success": "选择字模左右侧类别归属与类对共享偏移，普通例外最少且总改变量最小，区间与印宽全部满足，发布表接入排版/碰墨/导出",
+      "failure": "保护条件不可兼顾时返回冲突字偶与印宽，界面回退逐字旧表校印",
+      "verification": "node tools/merge-check.js",
+      "steps": [
+        "typecase/merge-case.js (mergeCase)",
+        "typecase/merge.js (solveMerge)",
+        "typecase/merge.js (traceProof)",
+        "typecase/merge.js (kerningLookup)",
+        "typecase/position.js (placeLine)",
+        "typecase/layout.js (layout)"
+      ],
+      "module_ids": [
+        "typecase/merge.js",
+        "typecase/merge-case.js",
+        "typecase/position.js",
+        "typecase/layout.js"
+      ]
     }
   ],
   "complexity": {
@@ -223,7 +269,9 @@
       "state_machine",
       "policy_rules",
       "lineage",
-      "export_freeze"
+      "export_freeze",
+      "lexicographic_optimization",
+      "constraint_satisfaction"
     ]
   }
 }

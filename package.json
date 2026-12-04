@@ -8,6 +8,9 @@
   },
   "scripts": {
     "build": "node tools/build.js",
-    "start": "node server/start.js"
+    "start": "node server/start.js",
+    "check": "node tools/preview-check.js",
+    "merge-check": "node tools/merge-check.js",
+    "merge-solve": "node tools/merge-solve.js"
   }
 }

@@ -13,5 +13,6 @@
 | 处理缺字 | 以约定的替补轮廓参与排版并保存来源字符 | 无法把替补字误当原字无声消失 | `node tools/preview-check.js fallback` |
 | 检查相邻轮廓 | 将曲线近似成轮廓，检测字形交叉与包含 | 单靠边界矩形会误报真实间隙 | `node tools/preview-check.js contours` |
 | 输出可审阅的矢量校样 | 把当前字形位置和可选基线冻结成 SVG | 去掉引导时轮廓位置保持不动 | `node tools/preview-check.js export` |
+| 合并逐字字偶 | 选择字模侧类别归属与类对共享偏移，最小化普通例外与总改变量，校验区间与印宽 | 保护条件不可兼顾时回退原校样并列出冲突字偶与印宽 | `node tools/merge-check.js` |
 
-可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。
+可运行 `node tools/preview-check.js` 一次检查上表全部操作（含合并复查）。数据合同和显示限制见 `README.md`。
