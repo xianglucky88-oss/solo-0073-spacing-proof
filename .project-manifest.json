@@ -7,7 +7,8 @@
       "id": "typecase/font.js",
       "path": "typecase/font.js",
       "symbols": [
-        "compileFont"
+        "compileFont",
+        "lineage"
       ]
     },
     {
@@ -114,6 +115,37 @@
       "symbols": [
         "proofSvg"
       ]
+    },
+    {
+      "id": "typecase/convert.js",
+      "path": "typecase/convert.js",
+      "symbols": [
+        "scaleGlyph",
+        "scaleContours",
+        "scaleAdjustment",
+        "scaleNumber"
+      ]
+    },
+    {
+      "id": "typecase/merge-model.js",
+      "path": "typecase/merge-model.js",
+      "symbols": [
+        "buildMergeModel"
+      ]
+    },
+    {
+      "id": "typecase/merge-solve.js",
+      "path": "typecase/merge-solve.js",
+      "symbols": [
+        "solveMerge"
+      ]
+    },
+    {
+      "id": "typecase/merge-build.js",
+      "path": "typecase/merge-build.js",
+      "symbols": [
+        "mergeFonts"
+      ]
     }
   ],
   "workflows": [
@@ -215,6 +247,28 @@
         "typecase/guides-svg.js",
         "typecase/path-svg.js",
         "typecase/proof-svg.js"
+      ]
+    },
+    {
+      "id": "merge",
+      "name": "多源补字合成",
+      "entry": "浏览器中的「多源补字」流程",
+      "success": "按优先顺序与指定约束为缺字选来源，换算轮廓与字偶，产出含字源谱系的单份字库",
+      "failure": "指定字源或同源字偶无法保留时点出涉及的字，校样仍可用",
+      "verification": "node tools/preview-check.js merge",
+      "steps": [
+        "typecase/merge-model.js (buildMergeModel)",
+        "typecase/merge-solve.js (solveMerge)",
+        "typecase/convert.js (scaleGlyph)",
+        "typecase/merge-build.js (mergeFonts)",
+        "typecase/font.js (compileFont)"
+      ],
+      "module_ids": [
+        "typecase/merge-model.js",
+        "typecase/merge-solve.js",
+        "typecase/convert.js",
+        "typecase/merge-build.js",
+        "typecase/font.js"
       ]
     }
   ],

@@ -10,6 +10,26 @@
 <header>
 <h1>字距校样房</h1>
 <div><label>导入字形轮廓 <input id="upload" type="file" accept=".json"></label><button id="demo">演示轮廓</button></div><p id="font">演示轮廓</p></header>
+
+<section id="merge-panel" class="merge">
+<h2>多源补字</h2>
+<p class="hint">按优先顺序添加补充字库；靠前的字源优先覆盖最多缺字。主库已有字与缺字占位会保留。</p>
+<div class="merge-row">
+<label class="grow">补充字库（可多选，顺序即优先级）<input id="sources" type="file" accept=".json" multiple></label>
+<ol id="source-list" class="source-list"></ol>
+</div>
+<form id="merge-form">
+<label class="text">缺字列表（按补字顺序，连续书写即可）<input name="missing" type="text" placeholder="例如：BCD"></label>
+<div class="grid2">
+<label class="text">个别指定字源，每行「字 来源标识」<textarea name="sourcesFor" rows="3" placeholder="F source-2"></textarea></label>
+<label class="text">必须同源的相邻字偶，每行两字<textarea name="locks" rows="3" placeholder="BC"></textarea></label>
+</div>
+<label class="text">跨来源字偶（按主库单位），每行「左 右 调整量」，仅两字来源不同时生效<textarea name="crossPairs" rows="2" placeholder="A B -40"></textarea>
+<div class="tools"><button type="submit">合成补字</button><button type="button" id="save-font" disabled>下载合成字库</button></div>
+</form>
+<ul id="merge-report" class="merge-report"></ul>
+</section>
+
 <form id="settings"><label class="text">校样文字 <textarea name="text" rows="3" maxlength="160">AVAVA
 TO VA</textarea></label>
 <div class="tools"><label>字号 <input name="size" type="number" value="92" min="18" max="160"></label><label>行距倍数 <input name="spacing" type="number" min=".8" max="2.2" step=".05" value="1.15"></label><label>对齐 <select name="align"><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select></label><label><input name="kerning" type="checkbox" checked> 应用字偶调整</label><label><input id="guides" type="checkbox" checked> 显示基线</label><button type="submit">更新校样</button></div></form>
@@ -22,7 +42,7 @@ TO VA</textarea></label>
 <h2>字形定位（字体单位）</h2>
 <div class="table">
 <table>
-<thead><tr><th>行</th><th>输入</th><th>起点</th><th>字偶调整</th><th>前进量</th></tr></thead>
+<thead><tr><th>行</th><th>输入</th><th>字源</th><th>起点</th><th>字偶调整</th><th>前进量</th></tr></thead>
 <tbody id="run"></tbody></table></div></section></aside></main>
 <script type="module" src="web/app.js"></script>
 </body>
