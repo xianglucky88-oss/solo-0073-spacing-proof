@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="152" height="212" viewBox="-160 -160 1520 2120" data-revision-format="spacing-proof-revision-manifest/1"><metadata id="revision-manifest" data-format="spacing-proof-revision-manifest/1">{
+  &quot;format&quot;: &quot;spacing-proof-revision-manifest/1&quot;,
+  &quot;proof&quot;: {
+    &quot;text&quot;: &quot;上\n邻改&quot;,
+    &quot;kerning&quot;: false,
+    &quot;spacing&quot;: 0.8,
+    &quot;align&quot;: &quot;left&quot;,
+    &quot;size&quot;: 100
+  },
+  &quot;font&quot;: {
+    &quot;units&quot;: 1000,
+    &quot;ascent&quot;: 800,
+    &quot;descent&quot;: 200,
+    &quot;fallback&quot;: &quot;□&quot;,
+    &quot;glyphCount&quot;: 4
+  },
+  &quot;history&quot;: {
+    &quot;sequence&quot;: 1,
+    &quot;appliedIds&quot;: [
+      &quot;rev-001&quot;
+    ],
+    &quot;undoneIds&quot;: []
+  },
+  &quot;plates&quot;: [
+    {
+      &quot;id&quot;: &quot;plate-b40b00ee&quot;,
+      &quot;inkKey&quot;: &quot;[[\&quot;M\&quot;,100,100],[\&quot;L\&quot;,100,700],[\&quot;L\&quot;,500,700],[\&quot;L\&quot;,500,100],[\&quot;L\&quot;,100,100]]&quot;,
+      &quot;pathD&quot;: &quot;M 100 100 L 100 700 L 500 700 L 500 100 L 100 100 Z&quot;,
+      &quot;characters&quot;: [
+        &quot;上&quot;,
+        &quot;邻&quot;
+      ],
+      &quot;occurrenceIds&quot;: [
+        &quot;r1c1&quot;,
+        &quot;r2c1&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;plate-9c16f0b2&quot;,
+      &quot;inkKey&quot;: &quot;[[\&quot;M\&quot;,-260,700],[\&quot;L\&quot;,-260,900],[\&quot;L\&quot;,-360,900],[\&quot;L\&quot;,-360,700],[\&quot;L\&quot;,-260,700]]\u001f[[\&quot;M\&quot;,100,100],[\&quot;L\&quot;,100,300],[\&quot;L\&quot;,300,300],[\&quot;L\&quot;,300,100],[\&quot;L\&quot;,100,100]]&quot;,
+      &quot;pathD&quot;: &quot;M 100 100 L 100 300 L 300 300 L 300 100 L 100 100 Z M -260 700 L -260 900 L -360 900 L -360 700 L -260 700 Z&quot;,
+      &quot;characters&quot;: [
+        &quot;改&quot;
+      ],
+      &quot;occurrenceIds&quot;: [
+        &quot;r2c2&quot;
+      ]
+    }
+  ],
+  &quot;instances&quot;: [
+    {
+      &quot;id&quot;: &quot;r1c1&quot;,
+      &quot;row&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;char&quot;: &quot;上&quot;,
+      &quot;missing&quot;: false,
+      &quot;penX&quot;: 0,
+      &quot;lineOffset&quot;: 0,
+      &quot;x&quot;: 0,
+      &quot;baseline&quot;: 800,
+      &quot;advance&quot;: 700,
+      &quot;adjust&quot;: 0,
+      &quot;plateId&quot;: &quot;plate-b40b00ee&quot;,
+      &quot;inkKey&quot;: &quot;[[\&quot;M\&quot;,100,100],[\&quot;L\&quot;,100,700],[\&quot;L\&quot;,500,700],[\&quot;L\&quot;,500,100],[\&quot;L\&quot;,100,100]]&quot;
+    },
+    {
+      &quot;id&quot;: &quot;r2c1&quot;,
+      &quot;row&quot;: 2,
+      &quot;index&quot;: 1,
+      &quot;char&quot;: &quot;邻&quot;,
+      &quot;missing&quot;: false,
+      &quot;penX&quot;: 0,
+      &quot;lineOffset&quot;: 0,
+      &quot;x&quot;: 0,
+      &quot;baseline&quot;: 1600,
+      &quot;advance&quot;: 600,
+      &quot;adjust&quot;: 0,
+      &quot;plateId&quot;: &quot;plate-b40b00ee&quot;,
+      &quot;inkKey&quot;: &quot;[[\&quot;M\&quot;,100,100],[\&quot;L\&quot;,100,700],[\&quot;L\&quot;,500,700],[\&quot;L\&quot;,500,100],[\&quot;L\&quot;,100,100]]&quot;
+    },
+    {
+      &quot;id&quot;: &quot;r2c2&quot;,
+      &quot;row&quot;: 2,
+      &quot;index&quot;: 2,
+      &quot;char&quot;: &quot;改&quot;,
+      &quot;missing&quot;: false,
+      &quot;penX&quot;: 600,
+      &quot;lineOffset&quot;: 0,
+      &quot;x&quot;: 600,
+      &quot;baseline&quot;: 1600,
+      &quot;advance&quot;: 600,
+      &quot;adjust&quot;: 0,
+      &quot;plateId&quot;: &quot;plate-9c16f0b2&quot;,
+      &quot;inkKey&quot;: &quot;[[\&quot;M\&quot;,-260,700],[\&quot;L\&quot;,-260,900],[\&quot;L\&quot;,-360,900],[\&quot;L\&quot;,-360,700],[\&quot;L\&quot;,-260,700]]\u001f[[\&quot;M\&quot;,100,100],[\&quot;L\&quot;,100,300],[\&quot;L\&quot;,300,300],[\&quot;L\&quot;,300,100],[\&quot;L\&quot;,100,100]]&quot;
+    }
+  ],
+  &quot;revisions&quot;: [
+    {
+      &quot;id&quot;: &quot;rev-001&quot;,
+      &quot;targetInstanceId&quot;: &quot;r2c2&quot;,
+      &quot;row&quot;: 2,
+      &quot;index&quot;: 2,
+      &quot;sourceChar&quot;: &quot;改&quot;,
+      &quot;advance&quot;: 600,
+      &quot;position&quot;: {
+        &quot;row&quot;: 2,
+        &quot;index&quot;: 2,
+        &quot;x&quot;: 600,
+        &quot;baseline&quot;: 1600
+      },
+      &quot;note&quot;: &quot;将第二行“改”的墨迹替换为带上行修正笔画的修订字模；该笔画按实际奇偶墨迹同时接触本行“邻”和上一行“上”。&quot;,
+      &quot;fromPlateId&quot;: &quot;plate-d1a7f336&quot;,
+      &quot;toPlateId&quot;: &quot;plate-9c16f0b2&quot;,
+      &quot;matchedExistingPlate&quot;: false,
+      &quot;matchedPlateId&quot;: null,
+      &quot;independentPlate&quot;: true,
+      &quot;revisedInkKey&quot;: &quot;[[\&quot;M\&quot;,-260,700],[\&quot;L\&quot;,-260,900],[\&quot;L\&quot;,-360,900],[\&quot;L\&quot;,-360,700],[\&quot;L\&quot;,-260,700]]\u001f[[\&quot;M\&quot;,100,100],[\&quot;L\&quot;,100,300],[\&quot;L\&quot;,300,300],[\&quot;L\&quot;,300,100],[\&quot;L\&quot;,100,100]]&quot;,
+      &quot;revisedPathD&quot;: &quot;M 100 100 L 100 300 L 300 300 L 300 100 L 100 100 Z M -260 700 L -260 900 L -360 900 L -360 700 L -260 700 Z&quot;,
+      &quot;contactsBefore&quot;: [],
+      &quot;contactsAfter&quot;: [
+        {
+          &quot;kind&quot;: &quot;inline&quot;,
+          &quot;row&quot;: 2,
+          &quot;index&quot;: 1,
+          &quot;instanceId&quot;: &quot;r2c1&quot;,
+          &quot;char&quot;: &quot;邻&quot;,
+          &quot;otherRow&quot;: 2,
+          &quot;otherIndex&quot;: 2,
+          &quot;otherInstanceId&quot;: &quot;r2c2&quot;,
+          &quot;otherChar&quot;: &quot;改&quot;,
+          &quot;pair&quot;: &quot;邻改&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;cross-line&quot;,
+          &quot;row&quot;: 1,
+          &quot;index&quot;: 1,
+          &quot;instanceId&quot;: &quot;r1c1&quot;,
+          &quot;char&quot;: &quot;上&quot;,
+          &quot;otherRow&quot;: 2,
+          &quot;otherIndex&quot;: 2,
+          &quot;otherInstanceId&quot;: &quot;r2c2&quot;,
+          &quot;otherChar&quot;: &quot;改&quot;,
+          &quot;pair&quot;: &quot;上改&quot;
+        }
+      ]
+    }
+  ],
+  &quot;contactState&quot;: [
+    {
+      &quot;kind&quot;: &quot;inline&quot;,
+      &quot;row&quot;: 2,
+      &quot;index&quot;: 1,
+      &quot;instanceId&quot;: &quot;r2c1&quot;,
+      &quot;char&quot;: &quot;邻&quot;,
+      &quot;otherRow&quot;: 2,
+      &quot;otherIndex&quot;: 2,
+      &quot;otherInstanceId&quot;: &quot;r2c2&quot;,
+      &quot;otherChar&quot;: &quot;改&quot;,
+      &quot;pair&quot;: &quot;邻改&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;cross-line&quot;,
+      &quot;row&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;instanceId&quot;: &quot;r1c1&quot;,
+      &quot;char&quot;: &quot;上&quot;,
+      &quot;otherRow&quot;: 2,
+      &quot;otherIndex&quot;: 2,
+      &quot;otherInstanceId&quot;: &quot;r2c2&quot;,
+      &quot;otherChar&quot;: &quot;改&quot;,
+      &quot;pair&quot;: &quot;上改&quot;
+    }
+  ]
+}</metadata><rect x="-160" y="-160" width="1520" height="2120" fill="#fffdf4"/><path d="M0 0H1200" stroke="#adaca9" stroke-width="10" stroke-dasharray="30 30"/><path d="M0 800H1200" stroke="#bf5b33" stroke-width="10" stroke-dasharray="30 30"/><path d="M0 1000H1200" stroke="#adaca9" stroke-width="10" stroke-dasharray="30 30"/><path d="M0 800H1200" stroke="#adaca9" stroke-width="10" stroke-dasharray="30 30"/><path d="M0 1600H1200" stroke="#bf5b33" stroke-width="10" stroke-dasharray="30 30"/><path d="M0 1800H1200" stroke="#adaca9" stroke-width="10" stroke-dasharray="30 30"/><defs><path id="plate-b40b00ee" d="M 100 100 L 100 700 L 500 700 L 500 100 L 100 100 Z" fill-rule="evenodd" data-ink-key="[[&quot;M&quot;,100,100],[&quot;L&quot;,100,700],[&quot;L&quot;,500,700],[&quot;L&quot;,500,100],[&quot;L&quot;,100,100]]" data-characters="上邻" data-instances="r1c1 r2c1"/><path id="plate-9c16f0b2" d="M 100 100 L 100 300 L 300 300 L 300 100 L 100 100 Z M -260 700 L -260 900 L -360 900 L -360 700 L -260 700 Z" fill-rule="evenodd" data-ink-key="[[&quot;M&quot;,-260,700],[&quot;L&quot;,-260,900],[&quot;L&quot;,-360,900],[&quot;L&quot;,-360,700],[&quot;L&quot;,-260,700]]\u001f[[&quot;M&quot;,100,100],[&quot;L&quot;,100,300],[&quot;L&quot;,300,300],[&quot;L&quot;,300,100],[&quot;L&quot;,100,100]]" data-characters="改" data-instances="r2c2"/></defs><use id="r1c1" class="glyph-instance" xmlns:xlink="http://www.w3.org/1999/xlink" href="#plate-b40b00ee" xlink:href="#plate-b40b00ee" transform="translate(0 800) scale(1 -1)" fill="#282625" fill-rule="evenodd" aria-label="第1行第1字 上，字模 plate-b40b00ee" data-instance-id="r1c1" data-row="1" data-index="1" data-char="上" data-missing="false" data-line-offset="0" data-pen-x="0" data-x="0" data-baseline="800" data-advance="700" data-adjust="0" data-plate-id="plate-b40b00ee"  ></use><use id="r2c1" class="glyph-instance" xmlns:xlink="http://www.w3.org/1999/xlink" href="#plate-b40b00ee" xlink:href="#plate-b40b00ee" transform="translate(0 1600) scale(1 -1)" fill="#282625" fill-rule="evenodd" aria-label="第2行第1字 邻，字模 plate-b40b00ee" data-instance-id="r2c1" data-row="2" data-index="1" data-char="邻" data-missing="false" data-line-offset="0" data-pen-x="0" data-x="0" data-baseline="1600" data-advance="600" data-adjust="0" data-plate-id="plate-b40b00ee"  ></use><use id="r2c2" class="glyph-instance selected revised" xmlns:xlink="http://www.w3.org/1999/xlink" href="#plate-9c16f0b2" xlink:href="#plate-9c16f0b2" transform="translate(600 1600) scale(1 -1)" fill="#282625" fill-rule="evenodd" aria-label="第2行第2字 改，字模 plate-9c16f0b2" data-instance-id="r2c2" data-row="2" data-index="2" data-char="改" data-missing="false" data-line-offset="0" data-pen-x="600" data-x="600" data-baseline="1600" data-advance="600" data-adjust="0" data-plate-id="plate-9c16f0b2" data-revision-id="rev-001" data-revision-from-plate="plate-d1a7f336" data-revision-to-plate="plate-9c16f0b2" data-revision-match="independent" data-selected="true"></use></svg>

@@ -87,6 +87,73 @@ button: disabled {
   justify-content: space-between;
   margin: .6rem 0;
 }
+#revision-panel {
+  margin: .8rem 0 1.2rem;
+  padding: .9rem 1rem 1rem;
+  border: 1px solid #cabda4;
+  border-radius: 5px;
+  background: #fff8e7;
+}
+#revision-panel h2 {
+  margin: 0 0 .7rem;
+  font-size: 1.05rem;
+}
+.revision-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, .95fr) minmax(280px, 1.35fr) minmax(11rem, .65fr);
+  gap: 1rem;
+  align-items: start;
+}
+.revision-selection {
+  margin: 0 0 .45rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.revision-state {
+  margin: 0;
+  color: #6d594a;
+  font-size: .88rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.revision-editor {
+  display: block;
+  font-size: .9rem;
+}
+.revision-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: .3rem;
+  min-height: 7.2rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .76rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.revision-actions {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.sample-picker {
+  display: block;
+  font-size: .84rem;
+}
+.sample-picker select {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  box-sizing: border-box;
+}
+#sheet use.glyph-instance {
+  cursor: pointer;
+}
+#sheet use.glyph-instance[data-selected="true"] {
+  filter: drop-shadow(0 0 2px #b45309) drop-shadow(0 0 5px rgba(180, 83, 9, .45));
+}
+#sheet use.glyph-instance.revised:not([data-selected="true"]) {
+  filter: drop-shadow(0 0 2px #1d4ed8) drop-shadow(0 0 4px rgba(29, 78, 216, .35));
+}
 aside {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
@@ -122,6 +189,16 @@ li {
   }
   form,header,aside {
     grid-template-columns: 1fr;
+  }
+  .revision-grid {
+    grid-template-columns: 1fr;
+  }
+  .revision-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .revision-actions button {
+    flex: 1 1 10rem;
   }
   h1 {
     font-size: 2.3rem;

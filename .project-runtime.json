@@ -32,6 +32,10 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "revision",
+      "command": "node tools/revision-check.js"
     }
   ]
 }

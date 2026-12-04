@@ -15,6 +15,31 @@ TO VA</textarea></label>
 <div class="tools"><label>字号 <input name="size" type="number" value="92" min="18" max="160"></label><label>行距倍数 <input name="spacing" type="number" min=".8" max="2.2" step=".05" value="1.15"></label><label>对齐 <select name="align"><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select></label><label><input name="kerning" type="checkbox" checked> 应用字偶调整</label><label><input id="guides" type="checkbox" checked> 显示基线</label><button type="submit">更新校样</button></div></form>
 <div id="sheet" aria-label="矢量校样"></div>
 <div id="toolbar"><output id="status" role="status"></output><button id="save">下载 SVG 校样</button></div>
+<section id="revision-panel" aria-labelledby="revision-title">
+  <h2 id="revision-title">局部改版 · 字模复用与撤销</h2>
+  <div class="revision-grid">
+    <div class="revision-location">
+      <p id="revision-selection" class="revision-selection">点击校样中的任意字形，选择本次改印实例。</p>
+      <p id="revision-state" class="revision-state" role="status">当前为原始字模共享状态。</p>
+    </div>
+    <label class="revision-editor">修订字模轮廓 JSON（M/L/Q，沿用原字模坐标）
+      <textarea id="revision-contours" rows="5" spellcheck="false" placeholder='[["M",0,0],["L",100,0],["L",100,100],["L",0,100]]'></textarea>
+    </label>
+    <div class="revision-actions">
+      <button id="apply-revision" type="button" disabled>应用到选中实例</button>
+      <button id="undo-revision" type="button" disabled>撤销上次改印</button>
+      <button id="redo-revision" type="button" disabled>重做</button>
+      <label class="sample-picker">核对样本
+        <select id="revision-sample">
+          <option value="cross" selected>跨两行：改第二行同时触到两行</option>
+          <option value="shared">同墨迹：两个字符进宽不同</option>
+          <option value="hole">近形：两处相差一个孔</option>
+        </select>
+      </label>
+      <button id="load-revision-sample" type="button">载入所选样本</button>
+    </div>
+  </div>
+</section>
 <aside>
 <section>
 <h2>校对意见</h2><ul id="issues"></ul></section>

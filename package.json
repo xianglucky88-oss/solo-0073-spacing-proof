@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build": "node tools/build.js",
-    "start": "node server/start.js"
+    "start": "node server/start.js",
+    "check": "node tools/preview-check.js && node tools/revision-check.js",
+    "revision-check": "node tools/revision-check.js"
   }
 }

@@ -114,6 +114,50 @@
       "symbols": [
         "proofSvg"
       ]
+    },
+    {
+      "id": "typecase/ink-signature.js",
+      "path": "typecase/ink-signature.js",
+      "symbols": [
+        "inkKey",
+        "sameInk",
+        "canonicalContours",
+        "hashInkKey"
+      ]
+    },
+    {
+      "id": "typecase/plates.js",
+      "path": "typecase/plates.js",
+      "symbols": [
+        "buildProofModel",
+        "findLayoutInstance"
+      ]
+    },
+    {
+      "id": "typecase/revision.js",
+      "path": "typecase/revision.js",
+      "symbols": [
+        "createRevisionHistory",
+        "applyOperation",
+        "buildRevisionTrace",
+        "buildRevisionManifest"
+      ]
+    },
+    {
+      "id": "typecase/revision-proof.js",
+      "path": "typecase/revision-proof.js",
+      "symbols": [
+        "renderRevisionProof"
+      ]
+    },
+    {
+      "id": "typecase/revision-sample.js",
+      "path": "typecase/revision-sample.js",
+      "symbols": [
+        "sharedAdvanceSample",
+        "extraHoleSample",
+        "crossLineRevisionSample"
+      ]
     }
   ],
   "workflows": [
@@ -215,6 +259,32 @@
         "typecase/guides-svg.js",
         "typecase/path-svg.js",
         "typecase/proof-svg.js"
+      ]
+    },
+    {
+      "id": "revision",
+      "name": "局部改印与字模共享",
+      "entry": "浏览器中的「局部改版 · 字模复用与撤销」流程或 node tools/revision-check.js",
+      "success": "按实际奇偶墨迹归并可复用字模，只替换选中实例；保留原字符、字偶、进宽和位置，并按改印后的实际轮廓重算本行与跨行接触",
+      "failure": "把共享字模整体替换、丢失实例度量/定位、未按真实墨迹报告接触，或撤销后不能恢复共享关系",
+      "verification": "node tools/revision-check.js",
+      "steps": [
+        "typecase/ink-signature.js (inkKey/sameInk)",
+        "typecase/plates.js (buildProofModel)",
+        "typecase/revision.js (createRevisionHistory/buildRevisionTrace)",
+        "typecase/collisions.js (collisions)",
+        "typecase/proof-svg.js (proofSvg)",
+        "typecase/revision-proof.js (renderRevisionProof)"
+      ],
+      "module_ids": [
+        "typecase/ink-signature.js",
+        "typecase/plates.js",
+        "typecase/revision.js",
+        "typecase/revision-proof.js",
+        "typecase/revision-sample.js",
+        "typecase/collisions.js",
+        "typecase/proof-svg.js",
+        "web/app.js"
       ]
     }
   ],

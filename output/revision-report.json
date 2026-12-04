@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "name": "奇偶墨迹规范：起笔/闭环顺序/反向/直边拆分仍同字模",
+      "ok": true
+    },
+    {
+      "name": "样本一：两个字符共享字模但进宽不同",
+      "ok": true
+    },
+    {
+      "name": "样本二：几乎相同但多一个孔的字形独立保留",
+      "ok": true
+    },
+    {
+      "name": "改印匹配旧字模时复用，且原字符/进宽/位置不变",
+      "ok": true
+    },
+    {
+      "name": "样本三基线：第二行改印前无跨/本行接触",
+      "ok": true
+    },
+    {
+      "name": "样本三改印：仅 r2c2 换墨，同时接触本行 r2c1 与上一行 r1c1",
+      "ok": true
+    },
+    {
+      "name": "撤销后恢复旧共享关系及先前接触状态",
+      "ok": true
+    },
+    {
+      "name": "重做恢复同一改印与两处实际接触",
+      "ok": true
+    }
+  ],
+  "samples": {
+    "sharedAdvance": {
+      "plateId": "plate-bdff1372",
+      "instances": [
+        {
+          "id": "r1c1",
+          "char": "同",
+          "advance": 420,
+          "x": 0,
+          "plateId": "plate-bdff1372"
+        },
+        {
+          "id": "r1c2",
+          "char": "形",
+          "advance": 760,
+          "x": 420,
+          "plateId": "plate-bdff1372"
+        }
+      ]
+    },
+    "extraHole": {
+      "plates": [
+        {
+          "id": "plate-f3b148b4",
+          "occurrenceIds": [
+            "r1c1"
+          ]
+        },
+        {
+          "id": "plate-165d4566",
+          "occurrenceIds": [
+            "r1c2"
+          ]
+        }
+      ],
+      "sameInk": false
+    },
+    "crossLineRevision": {
+      "target": {
+        "instanceId": "r2c2",
+        "row": 2,
+        "index": 2,
+        "source": "改"
+      },
+      "note": "将第二行“改”的墨迹替换为带上行修正笔画的修订字模；该笔画按实际奇偶墨迹同时接触本行“邻”和上一行“上”。",
+      "initialContacts": [],
+      "revisedContacts": [
+        {
+          "kind": "inline",
+          "row": 2,
+          "index": 1,
+          "instanceId": "r2c1",
+          "char": "邻",
+          "otherRow": 2,
+          "otherIndex": 2,
+          "otherInstanceId": "r2c2",
+          "otherChar": "改",
+          "pair": "邻改",
+          "left": 0,
+          "right": 1
+        },
+        {
+          "kind": "cross-line",
+          "row": 1,
+          "index": 1,
+          "instanceId": "r1c1",
+          "char": "上",
+          "otherRow": 2,
+          "otherIndex": 2,
+          "otherInstanceId": "r2c2",
+          "otherChar": "改",
+          "pair": "上改",
+          "left": 0,
+          "right": 1
+        }
+      ],
+      "revision": {
+        "id": "rev-001",
+        "targetInstanceId": "r2c2",
+        "row": 2,
+        "index": 2,
+        "sourceChar": "改",
+        "advance": 600,
+        "position": {
+          "row": 2,
+          "index": 2,
+          "x": 600,
+          "baseline": 1600
+        },
+        "note": "将第二行“改”的墨迹替换为带上行修正笔画的修订字模；该笔画按实际奇偶墨迹同时接触本行“邻”和上一行“上”。",
+        "fromPlateId": "plate-d1a7f336",
+        "toPlateId": "plate-9c16f0b2",
+        "matchedExistingPlate": false,
+        "matchedPlateId": null,
+        "independentPlate": true,
+        "revisedInkKey": "[[\"M\",-260,700],[\"L\",-260,900],[\"L\",-360,900],[\"L\",-360,700],[\"L\",-260,700]]\u001f[[\"M\",100,100],[\"L\",100,300],[\"L\",300,300],[\"L\",300,100],[\"L\",100,100]]",
+        "revisedPathD": "M 100 100 L 100 300 L 300 300 L 300 100 L 100 100 Z M -260 700 L -260 900 L -360 900 L -360 700 L -260 700 Z",
+        "contactsBefore": [],
+        "contactsAfter": [
+          {
+            "kind": "inline",
+            "row": 2,
+            "index": 1,
+            "instanceId": "r2c1",
+            "char": "邻",
+            "otherRow": 2,
+            "otherIndex": 2,
+            "otherInstanceId": "r2c2",
+            "otherChar": "改",
+            "pair": "邻改"
+          },
+          {
+            "kind": "cross-line",
+            "row": 1,
+            "index": 1,
+            "instanceId": "r1c1",
+            "char": "上",
+            "otherRow": 2,
+            "otherIndex": 2,
+            "otherInstanceId": "r2c2",
+            "otherChar": "改",
+            "pair": "上改"
+          }
+        ]
+      },
+      "plates": [
+        {
+          "id": "plate-b40b00ee",
+          "characters": [
+            "上",
+            "邻"
+          ],
+          "occurrenceIds": [
+            "r1c1",
+            "r2c1"
+          ]
+        },
+        {
+          "id": "plate-9c16f0b2",
+          "characters": [
+            "改"
+          ],
+          "occurrenceIds": [
+            "r2c2"
+          ]
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "revisedSvg": "output/revision-proof.svg",
+    "restoredSvg": "output/revision-proof-restored.svg",
+    "report": "output/revision-report.json"
+  }
+}
