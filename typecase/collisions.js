@@ -5,11 +5,16 @@ export function collisions(lines,font){
   function outline(item){
     const glyph=item.glyph;
     if(!cache.has(glyph))cache.set(glyph,flatten(glyph,font.units*.006));
-    return cache.get(glyph).map(path=>path.map(([x,y])=>[x+item.x,y]));
+    return cache.get(glyph).map(path=>path.map(([x,y])=>[x+item.x,y+(item.y??0)]));
   }
   return lines.flatMap((line,row)=>{
     const paths=line.glyphs.map(outline);
-    return line.glyphs.slice(1).flatMap((item,i)=>contact(paths[i],paths[i+1])?
-      [{row,left:i,right:i+1,pair:line.glyphs[i].source+item.source}]:[]);
+    const clusters=[];
+    for(const [i,item] of line.glyphs.entries()){
+      if(item.glyph.mark&&clusters.length)clusters.at(-1).push(i);
+      else clusters.push([i]);
+    }
+    return clusters.slice(1).flatMap((cluster,c)=>clusters[c].flatMap(i=>cluster.flatMap(j=>
+      contact(paths[i],paths[j])?[{row,left:i,right:j,pair:line.glyphs[i].source+line.glyphs[j].source}]:[])));
   });
 }

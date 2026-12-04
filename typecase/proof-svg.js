@@ -6,7 +6,7 @@ export function proofSvg(layout,guides){
   const {scale,width,height,lines}=layout;
   let x0=0,x1=width,y0=0,y1=height;
   const glyphs=lines.flatMap(line=>line.glyphs.map(item=>{
-    const x=line.offset+item.x,y=line.baseline;
+    const x=line.offset+item.x,y=line.baseline-(item.y??0);
     const box=bounds(flatten(item.glyph,layout.font.units*.006));
     if(box){x0=Math.min(x0,x+box[0]);x1=Math.max(x1,x+box[2]);y0=Math.min(y0,y-box[3]);y1=Math.max(y1,y-box[1]);}
     return `<path d="${pathSvg(item.glyph)}" fill="${item.missing?'#a82c1c':'#282625'}" fill-rule="evenodd" transform="translate(${x} ${y}) scale(1 -1)"/>`;
