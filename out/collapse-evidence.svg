@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="220" viewBox="0 0 780 220"><rect width="780" height="220" fill="#f4edda"/><g transform="translate(20 30)">
+      <rect x="-6" y="-6" width="140" height="170" fill="#fffdf4" stroke="#cabda4" stroke-width="1"/>
+      <g transform="translate(8 150) scale(0.19 -0.19)"><path d="M 355 705 L 590 0 L 455 0 L 405 175 L 195 175 L 140 0 L 10 0 L 245 705 Z M 425 310 L 300 575 L 175 310 Z" fill="#282625" fill-rule="evenodd"/></g>
+      <text x="64" y="160" font-size="12" text-anchor="middle" fill="#6d594a" font-family="system-ui">u=0 · 24px</text>
+    </g><g transform="translate(170 30)">
+      <rect x="-6" y="-6" width="140" height="170" fill="#fffdf4" stroke="#cabda4" stroke-width="1"/>
+      <g transform="translate(8 150) scale(0.19 -0.19)"><path d="M 266.25 528.75 L 497.5 175 L 436.25 175 L 453.75 131.25 L 263.75 131.25 L 203.75 47.5 L 58.75 47.5 L 216.25 528.75 Z M 366.25 307.5 L 327.5 506.25 L 206.25 372.5 Z" fill="#282625" fill-rule="evenodd"/></g>
+      <text x="64" y="160" font-size="12" text-anchor="middle" fill="#6d594a" font-family="system-ui">u=0.25 · 54px</text>
+    </g><g transform="translate(320 30)">
+      <rect x="-6" y="-6" width="140" height="170" fill="#fbe3dc" stroke="#a82c1c" stroke-width="2"/>
+      <g transform="translate(8 150) scale(0.19 -0.19)"><path d="M 182.399 362.229 L 410.106 340.34 L 418.535 340.34 L 499.809 89.915 L 328.705 89.915 L 263.981 92.378 L 104.809 92.378 L 189.087 362.229 Z M 310.743 305.138 L 353.482 441.295 L 235.775 431.55 Z" fill="#282625" fill-rule="evenodd"/></g>
+      <text x="64" y="160" font-size="12" text-anchor="middle" fill="#a82c1c" font-family="system-ui">u=0.4862 · 82px 坍缩</text>
+    </g><g transform="translate(470 30)">
+      <rect x="-6" y="-6" width="140" height="170" fill="#fffdf4" stroke="#cabda4" stroke-width="1"/>
+      <g transform="translate(8 150) scale(0.19 -0.19)"><path d="M 88.75 176.25 L 312.5 525 L 398.75 525 L 551.25 43.75 L 401.25 43.75 L 331.25 142.5 L 156.25 142.5 L 158.75 176.25 Z M 248.75 302.5 L 382.5 368.75 L 268.75 497.5 Z" fill="#282625" fill-rule="evenodd"/></g>
+      <text x="64" y="160" font-size="12" text-anchor="middle" fill="#6d594a" font-family="system-ui">u=0.75 · 114px</text>
+    </g><g transform="translate(620 30)">
+      <rect x="-6" y="-6" width="140" height="170" fill="#fffdf4" stroke="#cabda4" stroke-width="1"/>
+      <g transform="translate(8 150) scale(0.19 -0.19)"><path d="M 0 0 L 220 700 L 380 700 L 600 0 L 470 0 L 395 190 L 205 190 L 130 0 Z M 190 300 L 410 300 L 300 560 Z" fill="#282625" fill-rule="evenodd"/></g>
+      <text x="64" y="160" font-size="12" text-anchor="middle" fill="#6d594a" font-family="system-ui">u=1 · 144px</text>
+    </g></svg>

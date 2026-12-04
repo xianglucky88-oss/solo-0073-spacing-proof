@@ -7,6 +7,7 @@ import {readFont} from './font-file.js';
 import {report} from './diagnostics.js';
 import {showRuns} from './run-table.js';
 import {saveProof} from './download.js';
+import {initRoutePanel} from './route-panel.js';
 const $=id=>document.getElementById(id);
 let font=compileFont(demo),svg,load=0;
 function render(){
@@ -26,3 +27,4 @@ $('settings').onchange=render;
 $('settings').oninput=()=>{$('save').disabled=true;$('status').textContent='更新校样后可下载。';};
 $('save').onclick=()=>saveProof(svg);
 render();
+initRoutePanel();

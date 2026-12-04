@@ -23,7 +23,23 @@ TO VA</textarea></label>
 <div class="table">
 <table>
 <thead><tr><th>行</th><th>输入</th><th>起点</th><th>字偶调整</th><th>前进量</th></tr></thead>
-<tbody id="run"></tbody></table></div></section></aside></main>
+<tbody id="run"></tbody></table></div></section></aside>
+<section id="route-panel" class="route-panel" aria-labelledby="route-panel-title">
+<h2 id="route-panel-title">母稿路线 · 试印批发布核查（AV 样本）</h2>
+<p class="route-intro">用小/大字号母稿与各中间档试印批挑选整套路线：同一字号只选同一次试印批、受约束字全覆盖、规定字偶随批同用；发布前对整个字号区间核查外圈自交、内孔碰外圈与归属。校样和 SVG 只使用发布路线冻结的进宽、字形与位置。</p>
+<div class="route-controls">
+<button id="route-run" type="button">发布 AV 样本路线</button>
+<button id="route-blocked" type="button">核查无共同路线样本</button>
+<label>发布字号 <input id="route-size" type="number" value="72" min="24" max="144" step="1"></label>
+<label><input id="route-mixed" type="checkbox"> 混用字号基线校样</label>
+<button id="route-refresh-proof" type="button">更新路线校样</button>
+<button id="route-save-svg" type="button">下载路线 SVG</button>
+</div>
+<p id="route-status" class="route-status" role="status">尚未发布。</p>
+<div id="route-summary" class="route-summary"></div>
+<div id="route-sheet" class="route-sheet" aria-label="发布路线矢量校样"></div>
+</section>
+</main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

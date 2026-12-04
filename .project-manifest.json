@@ -114,6 +114,50 @@
       "symbols": [
         "proofSvg"
       ]
+    },
+    {
+      "id": "typecase/interval-check.js",
+      "path": "typecase/interval-check.js",
+      "symbols": [
+        "checkInterval",
+        "clearanceAt"
+      ]
+    },
+    {
+      "id": "typecase/route-model.js",
+      "path": "typecase/route-model.js",
+      "symbols": [
+        "compileRouteProgram",
+        "routeAt",
+        "routeFont",
+        "routeMetricTable"
+      ]
+    },
+    {
+      "id": "typecase/route-solve.js",
+      "path": "typecase/route-solve.js",
+      "symbols": [
+        "publishRoute",
+        "firstChoiceAssignments",
+        "auditGradeAssignment"
+      ]
+    },
+    {
+      "id": "typecase/route-proof.js",
+      "path": "typecase/route-proof.js",
+      "symbols": [
+        "layoutMixedLine",
+        "mixedContactReport",
+        "mixedProofSvg"
+      ]
+    },
+    {
+      "id": "typecase/route-sample.js",
+      "path": "typecase/route-sample.js",
+      "symbols": [
+        "sampleProgram",
+        "blockedProgram"
+      ]
     }
   ],
   "workflows": [
@@ -215,6 +259,30 @@
         "typecase/guides-svg.js",
         "typecase/path-svg.js",
         "typecase/proof-svg.js"
+      ]
+    },
+    {
+      "id": "route",
+      "name": "母稿路线与试印批发布核查",
+      "entry": "浏览器中的「母稿路线发布」面板或 node tools/route-check.js",
+      "success": "混批被拒、共享次选批路线全程几何通过并冻结发布度量与 SVG；无共同路线时给出字×区间冲突并保留上一套字样",
+      "failure": "同档混批、批次不全或区间几何坍缩时不得发布新路线",
+      "verification": "node tools/route-check.js",
+      "steps": [
+        "typecase/route-sample.js (sampleProgram/blockedProgram)",
+        "typecase/route-model.js (compileRouteProgram/routeAt/routeFont)",
+        "typecase/interval-check.js (checkInterval)",
+        "typecase/route-solve.js (publishRoute)",
+        "typecase/route-proof.js (mixedProofSvg/mixedContactReport)",
+        "tools/route-check.js"
+      ],
+      "module_ids": [
+        "typecase/route-sample.js",
+        "typecase/route-model.js",
+        "typecase/interval-check.js",
+        "typecase/route-solve.js",
+        "typecase/route-proof.js",
+        "web/route-panel.js"
       ]
     }
   ],

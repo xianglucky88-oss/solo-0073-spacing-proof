@@ -1,0 +1,1897 @@
+{
+  "generatedBy": "tools/route-check.js",
+  "sample": {
+    "id": "av-wordmark",
+    "title": "AV 字标 · 小/大母稿中间字号路线样本",
+    "wordmark": [
+      "A",
+      "V"
+    ],
+    "requiredPairs": [
+      {
+        "left": "A",
+        "right": "V"
+      }
+    ]
+  },
+  "batchAudits": [
+    {
+      "gradeId": "g36",
+      "size": 36,
+      "picks": {
+        "A": "b36",
+        "V": "b36"
+      },
+      "mixed": false,
+      "commonBatchIds": [
+        "b36"
+      ],
+      "legalSingleBatch": true
+    },
+    {
+      "gradeId": "g48",
+      "size": 48,
+      "picks": {
+        "A": "b48",
+        "V": "b48"
+      },
+      "mixed": false,
+      "commonBatchIds": [
+        "b48"
+      ],
+      "legalSingleBatch": true
+    },
+    {
+      "gradeId": "g72",
+      "size": 72,
+      "picks": {
+        "A": "bA1",
+        "V": "bV1"
+      },
+      "mixed": true,
+      "commonBatchIds": [
+        "bS2"
+      ],
+      "legalSingleBatch": false
+    },
+    {
+      "gradeId": "g120",
+      "size": 120,
+      "picks": {
+        "A": "b120",
+        "V": "b120"
+      },
+      "mixed": false,
+      "commonBatchIds": [
+        "b120"
+      ],
+      "legalSingleBatch": true
+    }
+  ],
+  "published": {
+    "status": "published",
+    "releaseId": "REL-av-wordmark-ROUTE",
+    "cost": 6,
+    "intervalOk": true,
+    "routeNodes": [
+      {
+        "ref": "small",
+        "kind": "end",
+        "gradeId": null,
+        "batchId": null,
+        "size": 24
+      },
+      {
+        "ref": "g48/b48",
+        "kind": "grade",
+        "gradeId": "g48",
+        "batchId": "b48",
+        "size": 48
+      },
+      {
+        "ref": "g72/bS2",
+        "kind": "grade",
+        "gradeId": "g72",
+        "batchId": "bS2",
+        "size": 72
+      },
+      {
+        "ref": "large",
+        "kind": "end",
+        "gradeId": null,
+        "batchId": null,
+        "size": 144
+      }
+    ],
+    "decisions": [
+      {
+        "gradeId": "g36",
+        "size": 36,
+        "mandatory": false,
+        "selectedBatchId": null,
+        "skipped": true,
+        "reason": "非必经档：跳过可在不破坏区间几何与偏好目标的情况下缩短路线。",
+        "batches": [
+          {
+            "batchId": "b36",
+            "covered": true,
+            "missingChars": [],
+            "missingPairs": [],
+            "preferenceCost": 2,
+            "ranks": {
+              "A": 1,
+              "V": 1
+            }
+          }
+        ]
+      },
+      {
+        "gradeId": "g48",
+        "size": 48,
+        "mandatory": true,
+        "selectedBatchId": "b48",
+        "skipped": false,
+        "reason": "同档唯一满足全覆盖且全程几何通过的偏好最优批次（偏好名次合计 2）。",
+        "batches": [
+          {
+            "batchId": "b48",
+            "covered": true,
+            "missingChars": [],
+            "missingPairs": [],
+            "preferenceCost": 2,
+            "ranks": {
+              "A": 1,
+              "V": 1
+            }
+          }
+        ]
+      },
+      {
+        "gradeId": "g72",
+        "size": 72,
+        "mandatory": true,
+        "selectedBatchId": "bS2",
+        "skipped": false,
+        "reason": "同档唯一满足全覆盖且全程几何通过的偏好最优批次（偏好名次合计 4）。",
+        "batches": [
+          {
+            "batchId": "bA1",
+            "covered": false,
+            "missingChars": [
+              "V"
+            ],
+            "missingPairs": [
+              "A\u0000V"
+            ],
+            "preferenceCost": 4,
+            "ranks": {
+              "A": 1,
+              "V": 3
+            }
+          },
+          {
+            "batchId": "bV1",
+            "covered": false,
+            "missingChars": [
+              "A"
+            ],
+            "missingPairs": [
+              "A\u0000V"
+            ],
+            "preferenceCost": 4,
+            "ranks": {
+              "A": 3,
+              "V": 1
+            }
+          },
+          {
+            "batchId": "bS2",
+            "covered": true,
+            "missingChars": [],
+            "missingPairs": [],
+            "preferenceCost": 4,
+            "ranks": {
+              "A": 2,
+              "V": 2
+            }
+          }
+        ]
+      },
+      {
+        "gradeId": "g120",
+        "size": 120,
+        "mandatory": false,
+        "selectedBatchId": null,
+        "skipped": true,
+        "reason": "非必经档：跳过可在不破坏区间几何与偏好目标的情况下缩短路线。",
+        "batches": [
+          {
+            "batchId": "b120",
+            "covered": true,
+            "missingChars": [],
+            "missingPairs": [],
+            "preferenceCost": 2,
+            "ranks": {
+              "A": 1,
+              "V": 1
+            }
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge": [
+          "small",
+          "g48/b48"
+        ],
+        "sizes": [
+          24,
+          48
+        ],
+        "ok": true,
+        "minClearance": 58.5,
+        "minClearanceSize": 24,
+        "hardEvents": [],
+        "windows": []
+      },
+      {
+        "edge": [
+          "g48/b48",
+          "g72/bS2"
+        ],
+        "sizes": [
+          48,
+          72
+        ],
+        "ok": true,
+        "minClearance": 57.91,
+        "minClearanceSize": 68.3,
+        "hardEvents": [],
+        "windows": []
+      },
+      {
+        "edge": [
+          "g72/bS2",
+          "large"
+        ],
+        "sizes": [
+          72,
+          144
+        ],
+        "ok": true,
+        "minClearance": 52.21,
+        "minClearanceSize": 111.1,
+        "hardEvents": [],
+        "windows": []
+      }
+    ],
+    "metricTable": [
+      {
+        "size": 24,
+        "exactBatch": "small",
+        "ascent": 720,
+        "descent": 200,
+        "advances": {
+          "A": 600,
+          "V": 600
+        },
+        "pairs": {
+          "A\u0000V": -70
+        }
+      },
+      {
+        "size": 36,
+        "exactBatch": "interpolated",
+        "ascent": 725,
+        "descent": 195,
+        "advances": {
+          "A": 598,
+          "V": 598
+        },
+        "pairs": {
+          "A\u0000V": -79
+        }
+      },
+      {
+        "size": 48,
+        "exactBatch": "g48/b48",
+        "ascent": 730,
+        "descent": 190,
+        "advances": {
+          "A": 596,
+          "V": 596
+        },
+        "pairs": {
+          "A\u0000V": -88
+        }
+      },
+      {
+        "size": 60,
+        "exactBatch": "interpolated",
+        "ascent": 736,
+        "descent": 198,
+        "advances": {
+          "A": 594,
+          "V": 594
+        },
+        "pairs": {
+          "A\u0000V": -92
+        }
+      },
+      {
+        "size": 72,
+        "exactBatch": "g72/bS2",
+        "ascent": 742,
+        "descent": 205,
+        "advances": {
+          "A": 592,
+          "V": 592
+        },
+        "pairs": {
+          "A\u0000V": -96
+        }
+      },
+      {
+        "size": 84,
+        "exactBatch": "interpolated",
+        "ascent": 745,
+        "descent": 211,
+        "advances": {
+          "A": 591.67,
+          "V": 591.67
+        },
+        "pairs": {
+          "A\u0000V": -97.5
+        }
+      },
+      {
+        "size": 96,
+        "exactBatch": "interpolated",
+        "ascent": 748,
+        "descent": 217,
+        "advances": {
+          "A": 591.33,
+          "V": 591.33
+        },
+        "pairs": {
+          "A\u0000V": -99
+        }
+      },
+      {
+        "size": 120,
+        "exactBatch": "interpolated",
+        "ascent": 754,
+        "descent": 228,
+        "advances": {
+          "A": 590.67,
+          "V": 590.67
+        },
+        "pairs": {
+          "A\u0000V": -102
+        }
+      },
+      {
+        "size": 144,
+        "exactBatch": "large",
+        "ascent": 760,
+        "descent": 240,
+        "advances": {
+          "A": 590,
+          "V": 590
+        },
+        "pairs": {
+          "A\u0000V": -105
+        }
+      }
+    ],
+    "controlPoints": {
+      "24": {
+        "A": [
+          [
+            [
+              "M",
+              355,
+              705
+            ],
+            [
+              "L",
+              590,
+              0
+            ],
+            [
+              "L",
+              455,
+              0
+            ],
+            [
+              "L",
+              405,
+              175
+            ],
+            [
+              "L",
+              195,
+              175
+            ],
+            [
+              "L",
+              140,
+              0
+            ],
+            [
+              "L",
+              10,
+              0
+            ],
+            [
+              "L",
+              245,
+              705
+            ]
+          ],
+          [
+            [
+              "M",
+              425,
+              310
+            ],
+            [
+              "L",
+              300,
+              575
+            ],
+            [
+              "L",
+              175,
+              310
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              0,
+              700
+            ],
+            [
+              "L",
+              128,
+              700
+            ],
+            [
+              "L",
+              300,
+              170
+            ],
+            [
+              "L",
+              472,
+              700
+            ],
+            [
+              "L",
+              600,
+              700
+            ],
+            [
+              "L",
+              350,
+              0
+            ],
+            [
+              "L",
+              250,
+              0
+            ]
+          ]
+        ]
+      },
+      "36": {
+        "A": [
+          [
+            [
+              "M",
+              353.5,
+              702.5
+            ],
+            [
+              "L",
+              591,
+              0
+            ],
+            [
+              "L",
+              456.5,
+              0
+            ],
+            [
+              "L",
+              403.5,
+              177.5
+            ],
+            [
+              "L",
+              196.5,
+              177.5
+            ],
+            [
+              "L",
+              139,
+              0
+            ],
+            [
+              "L",
+              11,
+              0
+            ],
+            [
+              "L",
+              244,
+              702.5
+            ]
+          ],
+          [
+            [
+              "M",
+              423.5,
+              308
+            ],
+            [
+              "L",
+              300,
+              572.5
+            ],
+            [
+              "L",
+              176.5,
+              308
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              0.5,
+              695
+            ],
+            [
+              "L",
+              124,
+              695
+            ],
+            [
+              "L",
+              298,
+              169
+            ],
+            [
+              "L",
+              471.5,
+              695
+            ],
+            [
+              "L",
+              594,
+              695
+            ],
+            [
+              "L",
+              347,
+              0
+            ],
+            [
+              "L",
+              248,
+              0
+            ]
+          ]
+        ]
+      },
+      "48": {
+        "A": [
+          [
+            [
+              "M",
+              352,
+              700
+            ],
+            [
+              "L",
+              592,
+              0
+            ],
+            [
+              "L",
+              458,
+              0
+            ],
+            [
+              "L",
+              402,
+              180
+            ],
+            [
+              "L",
+              198,
+              180
+            ],
+            [
+              "L",
+              138,
+              0
+            ],
+            [
+              "L",
+              12,
+              0
+            ],
+            [
+              "L",
+              243,
+              700
+            ]
+          ],
+          [
+            [
+              "M",
+              422,
+              306
+            ],
+            [
+              "L",
+              300,
+              570
+            ],
+            [
+              "L",
+              178,
+              306
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              1,
+              690
+            ],
+            [
+              "L",
+              120,
+              690
+            ],
+            [
+              "L",
+              296,
+              168
+            ],
+            [
+              "L",
+              471,
+              690
+            ],
+            [
+              "L",
+              588,
+              690
+            ],
+            [
+              "L",
+              344,
+              0
+            ],
+            [
+              "L",
+              246,
+              0
+            ]
+          ]
+        ]
+      },
+      "60": {
+        "A": [
+          [
+            [
+              "M",
+              296,
+              697.5
+            ],
+            [
+              "L",
+              468.5,
+              347.5
+            ],
+            [
+              "L",
+              523,
+              0
+            ],
+            [
+              "L",
+              432,
+              90
+            ],
+            [
+              "L",
+              299,
+              182.5
+            ],
+            [
+              "L",
+              169,
+              92.5
+            ],
+            [
+              "L",
+              73.5,
+              0
+            ],
+            [
+              "L",
+              125.5,
+              350
+            ]
+          ],
+          [
+            [
+              "M",
+              302,
+              303
+            ],
+            [
+              "L",
+              359,
+              435
+            ],
+            [
+              "L",
+              239,
+              435.5
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              1.5,
+              687
+            ],
+            [
+              "L",
+              116,
+              687
+            ],
+            [
+              "L",
+              293,
+              166
+            ],
+            [
+              "L",
+              470.5,
+              687
+            ],
+            [
+              "L",
+              583,
+              687
+            ],
+            [
+              "L",
+              340,
+              0
+            ],
+            [
+              "L",
+              243.5,
+              0
+            ]
+          ]
+        ]
+      },
+      "72": {
+        "A": [
+          [
+            [
+              "M",
+              240,
+              695
+            ],
+            [
+              "L",
+              345,
+              695
+            ],
+            [
+              "L",
+              588,
+              0
+            ],
+            [
+              "L",
+              462,
+              0
+            ],
+            [
+              "L",
+              400,
+              185
+            ],
+            [
+              "L",
+              200,
+              185
+            ],
+            [
+              "L",
+              135,
+              0
+            ],
+            [
+              "L",
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              "M",
+              182,
+              300
+            ],
+            [
+              "L",
+              418,
+              300
+            ],
+            [
+              "L",
+              300,
+              565
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              2,
+              684
+            ],
+            [
+              "L",
+              112,
+              684
+            ],
+            [
+              "L",
+              290,
+              164
+            ],
+            [
+              "L",
+              470,
+              684
+            ],
+            [
+              "L",
+              578,
+              684
+            ],
+            [
+              "L",
+              336,
+              0
+            ],
+            [
+              "L",
+              241,
+              0
+            ]
+          ]
+        ]
+      },
+      "84": {
+        "A": [
+          [
+            [
+              "M",
+              200,
+              579.167
+            ],
+            [
+              "L",
+              324.167,
+              695.833
+            ],
+            [
+              "L",
+              553.333,
+              116.667
+            ],
+            [
+              "L",
+              485,
+              0
+            ],
+            [
+              "L",
+              411.667,
+              154.167
+            ],
+            [
+              "L",
+              232.5,
+              185.833
+            ],
+            [
+              "L",
+              146.667,
+              31.667
+            ],
+            [
+              "L",
+              28.333,
+              0
+            ]
+          ],
+          [
+            [
+              "M",
+              183.333,
+              300
+            ],
+            [
+              "L",
+              416.667,
+              300
+            ],
+            [
+              "L",
+              300,
+              564.167
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              2,
+              683.333
+            ],
+            [
+              "L",
+              111.333,
+              683.333
+            ],
+            [
+              "L",
+              289.333,
+              163.667
+            ],
+            [
+              "L",
+              470,
+              683.333
+            ],
+            [
+              "L",
+              577.167,
+              683.333
+            ],
+            [
+              "L",
+              335,
+              0
+            ],
+            [
+              "L",
+              240.5,
+              0
+            ]
+          ]
+        ]
+      },
+      "96": {
+        "A": [
+          [
+            [
+              "M",
+              160,
+              463.333
+            ],
+            [
+              "L",
+              303.333,
+              696.667
+            ],
+            [
+              "L",
+              518.667,
+              233.333
+            ],
+            [
+              "L",
+              508,
+              0
+            ],
+            [
+              "L",
+              423.333,
+              123.333
+            ],
+            [
+              "L",
+              265,
+              186.667
+            ],
+            [
+              "L",
+              158.333,
+              63.333
+            ],
+            [
+              "L",
+              48.667,
+              0
+            ]
+          ],
+          [
+            [
+              "M",
+              184.667,
+              300
+            ],
+            [
+              "L",
+              415.333,
+              300
+            ],
+            [
+              "L",
+              300,
+              563.333
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              2,
+              682.667
+            ],
+            [
+              "L",
+              110.667,
+              682.667
+            ],
+            [
+              "L",
+              288.667,
+              163.333
+            ],
+            [
+              "L",
+              470,
+              682.667
+            ],
+            [
+              "L",
+              576.333,
+              682.667
+            ],
+            [
+              "L",
+              334,
+              0
+            ],
+            [
+              "L",
+              240,
+              0
+            ]
+          ]
+        ]
+      },
+      "120": {
+        "A": [
+          [
+            [
+              "M",
+              80,
+              231.667
+            ],
+            [
+              "L",
+              261.667,
+              698.333
+            ],
+            [
+              "L",
+              449.333,
+              466.667
+            ],
+            [
+              "L",
+              554,
+              0
+            ],
+            [
+              "L",
+              446.667,
+              61.667
+            ],
+            [
+              "L",
+              330,
+              188.333
+            ],
+            [
+              "L",
+              181.667,
+              126.667
+            ],
+            [
+              "L",
+              89.333,
+              0
+            ]
+          ],
+          [
+            [
+              "M",
+              187.333,
+              300
+            ],
+            [
+              "L",
+              412.667,
+              300
+            ],
+            [
+              "L",
+              300,
+              561.667
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              2,
+              681.333
+            ],
+            [
+              "L",
+              109.333,
+              681.333
+            ],
+            [
+              "L",
+              287.333,
+              162.667
+            ],
+            [
+              "L",
+              470,
+              681.333
+            ],
+            [
+              "L",
+              574.667,
+              681.333
+            ],
+            [
+              "L",
+              332,
+              0
+            ],
+            [
+              "L",
+              239,
+              0
+            ]
+          ]
+        ]
+      },
+      "144": {
+        "A": [
+          [
+            [
+              "M",
+              0,
+              0
+            ],
+            [
+              "L",
+              220,
+              700
+            ],
+            [
+              "L",
+              380,
+              700
+            ],
+            [
+              "L",
+              600,
+              0
+            ],
+            [
+              "L",
+              470,
+              0
+            ],
+            [
+              "L",
+              395,
+              190
+            ],
+            [
+              "L",
+              205,
+              190
+            ],
+            [
+              "L",
+              130,
+              0
+            ]
+          ],
+          [
+            [
+              "M",
+              190,
+              300
+            ],
+            [
+              "L",
+              410,
+              300
+            ],
+            [
+              "L",
+              300,
+              560
+            ]
+          ]
+        ],
+        "V": [
+          [
+            [
+              "M",
+              2,
+              680
+            ],
+            [
+              "L",
+              108,
+              680
+            ],
+            [
+              "L",
+              286,
+              162
+            ],
+            [
+              "L",
+              470,
+              680
+            ],
+            [
+              "L",
+              573,
+              680
+            ],
+            [
+              "L",
+              330,
+              0
+            ],
+            [
+              "L",
+              238,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "counterfactualDirect": {
+    "edge": [
+      "small",
+      "large"
+    ],
+    "ok": false,
+    "minClearance": 0.12,
+    "minClearanceU": 0.59,
+    "minClearanceSize": 95.2,
+    "hardEvents": [
+      {
+        "kind": "hole-outer-contact",
+        "ch": "A",
+        "u": 0.19,
+        "size": 46.8,
+        "detail": "内孔第 2 条轮廓与外圈第 1 条在 u=0.190034 相碰（内孔碰外圈）。"
+      },
+      {
+        "kind": "hole-outer-contact",
+        "ch": "A",
+        "u": 0.22,
+        "size": 49.8,
+        "detail": "内孔第 2 条轮廓与外圈第 1 条在 u=0.215397 相碰（内孔碰外圈）。"
+      },
+      {
+        "kind": "hole-outer-contact",
+        "ch": "A",
+        "u": 0.49,
+        "size": 82.3,
+        "detail": "内孔第 2 条轮廓与外圈第 1 条在 u=0.486200 相碰（内孔碰外圈）。"
+      },
+      {
+        "kind": "hole-ownership",
+        "ch": "A",
+        "u": 0,
+        "size": 24,
+        "detail": "内孔归属在区间内发生变化或无法唯一归属（0）。"
+      }
+    ],
+    "windows": [
+      {
+        "ch": "A",
+        "u0": 0.18,
+        "u1": 0.79,
+        "size0": 45.3,
+        "size1": 118.6
+      }
+    ]
+  },
+  "trialOnlyAnchors": [
+    {
+      "label": "小母稿@24",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "大母稿@144",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "g36/b36@36",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "g48/b48@48",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "g72/bA1@72",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "g72/bV1@72",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "g72/bS2@72",
+      "ok": true,
+      "hard": []
+    },
+    {
+      "label": "g120/b120@120",
+      "ok": true,
+      "hard": []
+    }
+  ],
+  "mixedSizeProof": {
+    "rows": [
+      [
+        {
+          "ch": "A",
+          "size": 72
+        },
+        {
+          "ch": "V",
+          "size": 72
+        }
+      ],
+      [
+        {
+          "ch": "A",
+          "size": 48
+        },
+        {
+          "ch": "V",
+          "size": 72
+        }
+      ],
+      [
+        {
+          "ch": "A",
+          "size": 96
+        },
+        {
+          "ch": "V",
+          "size": 96
+        }
+      ],
+      [
+        {
+          "ch": "A",
+          "size": 24
+        },
+        {
+          "ch": "V",
+          "size": 144
+        }
+      ]
+    ],
+    "contacts": [
+      {
+        "row": 0,
+        "left": "A",
+        "right": "V",
+        "leftSize": 72,
+        "rightSize": 72,
+        "sameSize": true,
+        "kernAdjustPx": -6.911999999999999,
+        "kernKey": "A\u0000V",
+        "contact": false,
+        "gap": 10.13
+      },
+      {
+        "row": 1,
+        "left": "A",
+        "right": "V",
+        "leftSize": 48,
+        "rightSize": 72,
+        "sameSize": false,
+        "kernAdjustPx": 0,
+        "kernKey": null,
+        "contact": false,
+        "gap": 16.35
+      },
+      {
+        "row": 2,
+        "left": "A",
+        "right": "V",
+        "leftSize": 96,
+        "rightSize": 96,
+        "sameSize": true,
+        "kernAdjustPx": -9.504,
+        "kernKey": "A\u0000V",
+        "contact": false,
+        "gap": 11.99
+      },
+      {
+        "row": 3,
+        "left": "A",
+        "right": "V",
+        "leftSize": 24,
+        "rightSize": 144,
+        "sameSize": false,
+        "kernAdjustPx": 0,
+        "kernKey": null,
+        "contact": false,
+        "gap": 32.38
+      }
+    ],
+    "svg": "wordmark-mixed-baseline.svg"
+  },
+  "blocked": {
+    "status": "blocked",
+    "message": "没有共同发布路线：保留上一套已发布字样 REL-AV-2026-05，本次不发布新路线。",
+    "conflicts": [
+      {
+        "kind": "batch-coverage",
+        "gradeId": "g72",
+        "chars": [
+          "A",
+          "V"
+        ],
+        "edge": null,
+        "eventKind": null,
+        "interval": null,
+        "message": "必经档 g72（字号 72）没有任何一次试印批能同时覆盖字标全部受约束字并携带规定字偶；各字首选分属不同批次（{\"A\":\"bA1\",\"V\":\"bV1\"}），按印厂规则不能混批。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          46.8,
+          46.8
+        ],
+        "message": "沿 small→large 的整个插值区间，字「A」在字号约 46.8 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          49.8,
+          49.8
+        ],
+        "message": "沿 small→large 的整个插值区间，字「A」在字号约 49.8 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          45.3,
+          118.6
+        ],
+        "message": "沿 small→large 的整个插值区间，字「A」在字号约 82.3 处发生 hole-outer-contact，坍缩窗口约 [45.3, 118.6]。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "large"
+        ],
+        "eventKind": "hole-ownership",
+        "interval": [
+          24,
+          24
+        ],
+        "message": "沿 small→large 的整个插值区间，字「A」在字号约 24.0 处发生 hole-ownership。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g36/b36",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          56.1,
+          56.1
+        ],
+        "message": "沿 g36/b36→large 的整个插值区间，字「A」在字号约 56.1 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g36/b36",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          58.9,
+          58.9
+        ],
+        "message": "沿 g36/b36→large 的整个插值区间，字「A」在字号约 58.9 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g36/b36",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          55,
+          121.1
+        ],
+        "message": "沿 g36/b36→large 的整个插值区间，字「A」在字号约 87.7 处发生 hole-outer-contact，坍缩窗口约 [55.0, 121.0]。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g36/b36",
+          "large"
+        ],
+        "eventKind": "hole-ownership",
+        "interval": [
+          36,
+          36
+        ],
+        "message": "沿 g36/b36→large 的整个插值区间，字「A」在字号约 36.0 处发生 hole-ownership。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g48/b48",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          65.6,
+          65.6
+        ],
+        "message": "沿 g48/b48→large 的整个插值区间，字「A」在字号约 65.6 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g48/b48",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          68.3,
+          68.3
+        ],
+        "message": "沿 g48/b48→large 的整个插值区间，字「A」在字号约 68.3 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g48/b48",
+          "large"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          64.8,
+          123.6
+        ],
+        "message": "沿 g48/b48→large 的整个插值区间，字「A」在字号约 93.3 处发生 hole-outer-contact，坍缩窗口约 [64.8, 123.6]。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "g48/b48",
+          "large"
+        ],
+        "eventKind": "hole-ownership",
+        "interval": [
+          48,
+          48
+        ],
+        "message": "沿 g48/b48→large 的整个插值区间，字「A」在字号约 48.0 处发生 hole-ownership。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "g120/b120"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          42.3,
+          42.3
+        ],
+        "message": "沿 small→g120/b120 的整个插值区间，字「A」在字号约 42.3 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "g120/b120"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          44.8,
+          44.8
+        ],
+        "message": "沿 small→g120/b120 的整个插值区间，字「A」在字号约 44.8 处发生 hole-outer-contact。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "g120/b120"
+        ],
+        "eventKind": "hole-outer-contact",
+        "interval": [
+          41.1,
+          100.7
+        ],
+        "message": "沿 small→g120/b120 的整个插值区间，字「A」在字号约 70.1 处发生 hole-outer-contact，坍缩窗口约 [41.1, 100.7]。"
+      },
+      {
+        "kind": "interval-geometry",
+        "gradeId": null,
+        "chars": [
+          "A"
+        ],
+        "edge": [
+          "small",
+          "g120/b120"
+        ],
+        "eventKind": "hole-ownership",
+        "interval": [
+          24,
+          24
+        ],
+        "message": "沿 small→g120/b120 的整个插值区间，字「A」在字号约 24.0 处发生 hole-ownership。"
+      }
+    ],
+    "charIntervals": [
+      {
+        "ch": "A",
+        "intervals": [
+          [
+            45.3,
+            118.6
+          ]
+        ]
+      }
+    ],
+    "previousReleaseId": "REL-AV-2026-05",
+    "previousReleaseSvg": "wordmark-previous-release.svg"
+  },
+  "artifacts": [
+    "route-release.json",
+    "route-release-report.md",
+    "wordmark-av-72.svg",
+    "wordmark-av-96.svg",
+    "wordmark-mixed-baseline.svg",
+    "collapse-evidence.svg",
+    "wordmark-previous-release.svg"
+  ],
+  "checks": [
+    {
+      "name": "g72 两字各自首选（A→bA1、V→bV1）构成混批",
+      "ok": true
+    },
+    {
+      "name": "g72 唯一共同合法批次是共享次选批 bS2",
+      "ok": true
+    },
+    {
+      "name": "其余档位首选一致且为单一共同批",
+      "ok": true
+    },
+    {
+      "name": "样本路线发布成功",
+      "ok": true
+    },
+    {
+      "name": "选中路线为 S24→g48/b48→g72/bS2→L144，跳过 g36/g120",
+      "ok": true
+    },
+    {
+      "name": "路线每条相邻母稿段通过全程几何核查且孔圈保持余量",
+      "ok": true
+    },
+    {
+      "name": "直连 S24→L144 在中段 u≈0.486（字号≈82）内孔碰外圈",
+      "ok": true
+    },
+    {
+      "name": "直连区间给出坍缩字号窗口（覆盖中段）",
+      "ok": true
+    },
+    {
+      "name": "所有母稿/试印批在各自试印字号上单独核查都合格（试印点核查不足）",
+      "ok": true
+    },
+    {
+      "name": "A 首选批 bA1 与小母稿的相邻段仍有相位坍缩（首选不等于可发布）",
+      "ok": true
+    },
+    {
+      "name": "发布路线在关键字号的字宽/字偶/竖向度量正确且连续均匀",
+      "ok": true
+    },
+    {
+      "name": "72px 正常排版使用发布路线进宽与路线字偶（V 起点=592-96=496）",
+      "ok": true
+    },
+    {
+      "name": "72px SVG 冻结为 bS2 共享批字形（含其过渡相位控制点 M 240 695 L 345 695），而非 A 首选 bA1",
+      "ok": true
+    },
+    {
+      "name": "96px 插值校样使用路线段内字偶 -99（V 起点=591.33-99≈492.33）",
+      "ok": true
+    },
+    {
+      "name": "同字号 72/72 行应用发布路线字偶（像素调整 -96*0.072=-6.912）",
+      "ok": true
+    },
+    {
+      "name": "跨字号 48/72 行不计字偶（调整=0）但完成实际墨迹接触检测",
+      "ok": true
+    },
+    {
+      "name": "同字号 96/96 行使用段内插值字偶 -99（像素 -9.504）",
+      "ok": true
+    },
+    {
+      "name": "混用字号 SVG 生成且每行基线 guide 存在",
+      "ok": true
+    },
+    {
+      "name": "去掉共享批后样本判定 blocked",
+      "ok": true
+    },
+    {
+      "name": "blocked 诊断包含 g72 混批覆盖冲突",
+      "ok": true
+    },
+    {
+      "name": "blocked 给出 A 的字号区间冲突（合并窗口覆盖中段 82px）且 V 无几何区间冲突",
+      "ok": true
+    },
+    {
+      "name": "blocked 保留上一套已发布字样 REL-AV-2026-05",
+      "ok": true
+    }
+  ]
+}
